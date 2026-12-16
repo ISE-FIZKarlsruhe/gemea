@@ -1,10 +1,11 @@
 # GEMEA: German Memory Atlas
 
-GEMEA /ɡəˈmeɪ.jə/ is a knowledge graph over approximately 27.5 million digitised objects from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB), aligned to the [mocho](https://github.com/ISE-FIZKarlsruhe/mocho) mid-level ontology and indexed in [QLever](https://github.com/ad-freiburg/qlever) for high-performance SPARQL querying.
-The alignment of DDB metadata to mocho classes and properties is documented in the [GEMEA Alignment Writeup](https://gemea.ise.fiz-karlsruhe.de/05-alignment).
+GEMEA /ɡəˈmeɪ.jə/ is a knowledge graph over approximately 27.5 million digitised objects from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB), aligned to the [MOCHO](https://github.com/ISE-FIZKarlsruhe/mocho) mid-level ontology and indexed in [QLever](https://github.com/ad-freiburg/qlever) for high-performance SPARQL querying.
+The alignment of DDB metadata to MOCHO classes and properties is documented in the [GEMEA Alignment Writeup](https://gemea.ise.fiz-karlsruhe.de/05-alignment).
 The corpus is served through [SHMARQL](https://github.com/epoz/shmarql) as a dereferenceable Linked Data browser and SPARQL endpoint, and is queryable by AI agents via [mcp-server-qlever](https://github.com/xorwell/mcp-server-qlever).
 
 > Presented at: Mary Ann Tan. **GEMEA: Germany's Cultural Memory as a Linked Knowledge Graph.** *SWIB26: Semantic Web in Libraries*, online, 18 November 2026.
+<!-- TODO: add the ESWC 2027 resource paper once submitted, and the release DOI -->
 
 ---
 
@@ -14,6 +15,8 @@ The corpus is served through [SHMARQL](https://github.com/epoz/shmarql) as a der
 |---|---|
 | GEMEA N-Quads dump | <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea> |
 | Goethe-Faust corpus (JSON + N-Quads) | <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/> |
+| GEMEA graphs v2.0 (Goethe-Faust corpus, MOCHO v2.0): checksums, manifest, VoID/DCAT, object IDs, SHACL summaries | [`releases/graphs-v2.0/`](releases/graphs-v2.0/); N-Quads and SHACL reports: <!-- TODO: Zenodo DOI or download URL --> |
+| Example SPARQL and SQL queries | [`queries/`](queries/) |
 | SHMARQL Linked Data browser | <https://gemea.ise.fiz-karlsruhe.de/> |
 | SPARQL endpoint | <https://gemea.ise.fiz-karlsruhe.de/sparql> |
 
@@ -63,9 +66,12 @@ The QLever index is organised into four named graphs:
 | Named graph | Contents |
 |---|---|
 | `graph/ddbedm` | Verbatim EDM passthrough |
-| `graph/mocho` | mocho-aligned triples |
+| `graph/mocho` | MOCHO-aligned triples |
 | `graph/prov` | PROV-O provenance |
 | `graph/work` | GND work links |
+
+The counts above describe the full-corpus release served at the endpoint.
+Release [graphs v2.0](releases/graphs-v2.0/) is the Goethe-Faust corpus (115,432 records) converted for MOCHO v2.0: 6,261,035 quads in `graph/ddbedm`, 3,162,672 in `graph/mocho` and 1,803,480 in `graph/prov`.
 
 ---
 
@@ -80,7 +86,7 @@ DDB Search API ──► fetch IDs ──► fetch JSON records
                               SQLite (per sector)
                                        │
                          scripts/transform/ (Phase 1)
-                         EDM → mocho alignment
+                         EDM → MOCHO alignment
                                        │
                                        ▼
                               N-Quads (named graphs)
@@ -103,42 +109,9 @@ Steps, inputs and evaluation scripts: [`scripts/README.md`](scripts/README.md).
 
 **Access (runtime)**
 
-```mermaid
-flowchart LR
-    User([User])
+![Access paths to GEMEA: users browse and query through SHMARQL, which forwards SPARQL to the QLever endpoint; LLM clients, commercial or self-hosted, reach the same endpoint through mcp-server-qlever.](docs/images/gemea-access.svg)
 
-    subgraph SPARQL["SPARQL Backend\n(gemea.ise.fiz-karlsruhe.de)"]
-        direction TB
-        QL[QLever\nSPARQL endpoint]
-        SHMARQL[SHMARQL\nLinked Data browser]
-        SHMARQL -->|SPARQL proxy| QL
-    end
-
-    subgraph COM["Commercial client"]
-        CL[Claude]
-        TC[mcp-server-qlever]
-        CL -->|MCP| TC
-    end
-
-    subgraph OSS["Open-source client\n(self-hosted)"]
-        OW[OpenWebUI]
-        OL[Ollama]
-        MCPO[MCPO]
-        T[mcp-server-qlever]
-        OW -->|inference| OL
-        OL -->|open-source LLM| OW
-        OW -->|tool call| MCPO
-        MCPO -->|MCP stdio| T
-    end
-
-    User -->|chat| CL
-    User -->|chat| OW
-    User -->|browse| SHMARQL
-    TC -->|SPARQL GET /sparql| SHMARQL
-    SHMARQL -->|JSON results| TC
-    T -->|SPARQL GET /sparql| SHMARQL
-    SHMARQL -->|JSON results| T
-```
+*Users browse and query through SHMARQL, which forwards SPARQL to the QLever endpoint; LLM clients, commercial or self-hosted, reach the same endpoint through mcp-server-qlever.*
 
 **Goethe-Faust POC.** The alignment and dispatch logic were developed and validated on the [Goethe-Faust corpus](goethe-faust/) (115,432 DDB records retrieved via the keywords *Goethe* and *Faust*) before scaling to the full 27.5M-object collection. The corpus analysis scripts, outputs, and design decisions are in [`goethe-faust/`](goethe-faust/).
 
@@ -154,11 +127,15 @@ gemea/
 ├── config/transform/            Lookup tables consumed by the transform
 ├── scripts/
 │   ├── README.md                Both pipelines, script by script
-│   ├── transform/               EDM → mocho transform package, drivers, config generators
+│   ├── transform/               EDM → MOCHO transform package, drivers, config generators
 │   ├── py/                      GND Werk linking: steps 0 to 2 and evaluation
 │   ├── werk-linking/            GND Werk links and their provenance as RDF; QLever loader
 │   ├── sh/                      Local GND SPARQL server
 │   └── tests/                   Tests of scripts/py/
+├── queries/                     Example SPARQL queries and the SQL behind the published counts
+├── quality/shacl/               SHACL shapes per quality-inventory row, fixtures, test and validation runners
+├── releases/graphs-v2.0/        Release metadata: checksums, manifest, VoID/DCAT, object IDs, SHACL summaries
+├── docs/                        Site pages and images
 ├── goethe-faust/                Goethe-Faust reference corpus
 │   ├── config.env.example       Settings template for the Goethe-Faust compose files
 │   ├── docker-compose.qlever.yml    QLever + SHMARQL for the Goethe-Faust corpus
@@ -329,7 +306,7 @@ docker compose --env-file config.env -f docker-compose.qlever.yml logs qlever
 - The Goethe-Faust POC covers 115,432 records; the full GEMEA corpus covers 27.5M objects.
 - GND Werk linking (Phase 1b) is partial; the `graph/work` named graph may be incomplete.
 - NER enrichment (Phase 2) is deferred and not included in this release.
-- Resource metadata (VoID descriptor, DCAT record, persistent URI) is not yet available.
+- VoID and DCAT ship with graphs v2.0 ([`releases/graphs-v2.0/void.ttl`](releases/graphs-v2.0/void.ttl)); a persistent URI is not yet available. <!-- TODO: w3id URI -->
 
 ---
 
