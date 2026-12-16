@@ -312,6 +312,19 @@ docker compose --env-file config.env -f docker-compose.qlever.yml logs qlever
 
 ## 9. Citation
 
+Please cite the resource paper:
+
+```bibtex
+@misc{tan2027gemea,
+  author       = {Tan, Mary Ann and Posthumus, Etienne and Gesese, Genet Asefa and Sack, Harald},
+  year         = {2027},
+  title        = {{GEMEA: An Open Knowledge Graph Infrastructure for German Cultural Heritage Metadata}},
+  note         = {Submitted to the Resources Track of the 24th Extended Semantic Web Conference (ESWC 2027), Limassol, Cyprus, under review}
+}
+```
+
+The first presentation of GEMEA:
+
 ```bibtex
 @misc{tan2026swib,
   author       = {Tan, Mary Ann},
