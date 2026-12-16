@@ -1,20 +1,23 @@
 # scripts/
 
-Two pipelines build GEMEA from the DDB metadata:
+Two pipelines build GEMEA from the DDB metadata; release and quality tools package and check their output:
 
-- **Transform** (`transform/`): DDB-EDM records → mocho-aligned N-Quads in the named graphs `graph/ddbedm`, `graph/mocho` and `graph/prov`.
+- **Transform** (`transform/`): DDB-EDM records → MOCHO-aligned N-Quads in the named graphs `graph/ddbedm`, `graph/mocho` and `graph/prov`.
 - **GND Werk linking** (`py/`, `werk-linking/`): titles of library records → GND Works → N-Quads in `graph/work`, with the provenance of each linking run in `graph/prov`.
+- **Release and quality** (`py/`, [`../quality/shacl/`](../quality/shacl/)): release files with checksums and VoID/DCAT, counts of the N-Quads, and the SHACL shapes of the quality inventory.
 
 | Requirements | For |
 |---|---|
 | [`../requirements-transform.txt`](../requirements-transform.txt) | the transform runtime |
 | [`../requirements-linking.txt`](../requirements-linking.txt) | GND Werk linking (Flair and torch for step 1) |
 | [`../requirements.txt`](../requirements.txt) | the config generators and the Goethe-Faust scripts |
+<!-- TODO: requirements file for quality/shacl (rdflib >= 7, pyshacl; the graphs v2.0 reports used pyshacl 0.40.2 with rdflib 7.6.0) -->
 
 Run every script from the repository root. Tests:
 
 ```bash
-python -m pytest scripts/transform/tests scripts/tests scripts/werk-linking/tests -q
+python -m pytest scripts/transform/tests scripts/tests scripts/py/tests scripts/werk-linking/tests quality/shacl/tests -q
+bash scripts/tests/test_run_gemea_transform.sh
 ```
 
 ---
@@ -37,14 +40,13 @@ The Goethe-Faust test corpus is in [`../goethe-faust/`](../goethe-faust/). The t
 
 | File | Purpose |
 |---|---|
-| `lookup_dctype_to_class.csv` | dc:type string → mocho class dispatch |
-| `lookup_htype_doco_rico.csv`, `.json` | hierarchy type → mocho, DoCO or RiC-O class |
+| `lookup_htype_doco_rico.csv`, `.json` | hierarchy type → MOCHO, RDA or RiC-O class (the name is historical: MOCHO v2.0 writes no DoCO classes) |
 | `lookup_mediatype_class.csv` | (sector, media type) → whether the hierarchy type decides, and the W and M classes |
 | `lookup_class_prop_alignment.csv` | (target class, EDM property) → target property |
-| `image_type2class.json` | image dc:type → class |
+| `lookup_agent_role.csv` | role string of an agent → RDA property, WEMI level and MOCHO hub fallback |
 | `audio_type2class.json` | audio dc:type → class |
-| `video_type2class.json` | video dc:type → class |
 | `lido_event_types.csv` | LIDO event type → agent and place predicates (RDA, VRA, RiC-O, DC fallback) |
+| `lookup_ereignis_event_type.csv` | label of the DDB view field "Ereignis" → LIDO event type |
 | `lookup_vocnet.csv` | DDB vocnet IRIs (sectors, media types, hierarchy types) with English and German labels |
 
 ### Config generators (`transform/config_gen/`)
@@ -52,12 +54,8 @@ The Goethe-Faust test corpus is in [`../goethe-faust/`](../goethe-faust/). The t
 | Script | Writes |
 |---|---|
 | `profile_edm_fields.py` | which EDM and DC properties the Goethe-Faust records use (input of the alignment) |
-| `align_ddbedm_to_mocho.py` | the DDB-EDM → mocho property alignment |
+| `align_ddbedm_to_mocho.py` | the DDB-EDM → MOCHO property alignment |
 | `gen_agent_alignment_rows.py` | the agent rows of `lookup_class_prop_alignment.csv` |
-| `gen_dctype_class_mapping.py` | `lookup_dctype_to_class.csv` |
-| `gen_htype_doco_mapping.py` | `lookup_htype_doco_rico.csv` and `.json` |
-| `gen_image_type2class.py` | `image_type2class.json` |
-| `gen_video_type2class.py` | `video_type2class.json` |
 
 ---
 
@@ -133,3 +131,26 @@ Each script's header gives its usage, inputs, outputs and assumptions. Every scr
 | Script | Purpose |
 |---|---|
 | `setup_gnd_qlever.sh` | Converts the GND JSON-LD authority files to N-Triples, builds a QLever index and starts a local SPARQL server on port 7001 |
+
+---
+
+## Release and quality
+
+### Release files and counts (`py/`)
+
+| Script | Purpose |
+|---|---|
+| `build_graphs_release.py` | One transform run → the files of a graphs release: one gzipped N-Quads file per named graph, `SHA256SUMS`, `MANIFEST.json` (transform commit, input checksum, MOCHO version, checksums), `void.ttl` (VoID and DCAT), the run statistics and, with `--ids`, the sorted object IDs; example: [`../releases/graphs-v2.0/README.md`](../releases/graphs-v2.0/README.md) |
+| `nq_graph_class_counts.py` | Lines per named graph and `rdf:type` classes per graph of an N-Quads file, to record a run and compare it with an earlier one |
+| `nq_predicate_object_kinds.py` | Lines of chosen predicates per named graph and object kind (IRI, blank node, literal), to measure the output before and after a fix |
+| `inventory_vocab_terms.py` | The vocabulary terms an N-Quads file uses as properties and classes, with the vocabulary files that define each |
+
+Tests: `scripts/py/tests/` and `scripts/tests/test_inventory_vocab_terms.py`.
+
+### Quality shapes ([`../quality/shacl/`](../quality/shacl/))
+
+| File | Purpose |
+|---|---|
+| `ddb-quality-shapes.shacl.ttl` | One SHACL shape per row of the quality inventory: `CORTEX-NN` for wrong values, `DDBEDM-NN` for wrong or missing connections |
+| `run_shacl_tests.py` | Checks every shape against its fixtures in `fixtures/` (conforming and violating examples) |
+| `validate_records.py` | Validates every record on its own, `graph/ddbedm` and `graph/mocho` separately, in resumable shards; `merge` writes the reports and the per-row summaries of a release |
