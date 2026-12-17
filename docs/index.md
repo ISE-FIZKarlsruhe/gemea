@@ -120,11 +120,11 @@ The first presentation of GEMEA:
 **Model**: how GEMEA represents them
 
 - [Aligning DDB Metadata to MOCHO](/05-alignment)
-- [Provenance in GEMEA](/07-provenance)
+- [Provenance in GEMEA](/06-provenance)
 
 **Stories**
 
-- [Data Story: How to Become Immortal](/06-german-writers-EN)
+- [Data Story: How to Become Immortal](/99-german-writers-EN)
 
 **Use**
 
