@@ -31,7 +31,7 @@ The menu at the top leads to four tools:
 
 GEMEA v2.0 covers the whole corpus, converted for MOCHO v2.0; the SPARQL endpoint serves it since 17 December 2026.
 The object count below is queried live from the endpoint each time this page is opened.
-Links to GND Works are being added in a fourth named graph, `graph/work`.
+Links to GND Works are kept in a fourth named graph, `graph/work`.
 
 ### Objects in GEMEA
 
@@ -72,7 +72,7 @@ Triples written by the v2.0 transform, per named graph:
 | **Total** | **2,254,219,887** |
 
 `graph/prov` includes 50,531,502 triples of provenance shared across sectors.
-The endpoint serves 2,031,360,268 triples, since its index removes duplicates; `graph/work` is not yet included.
+The endpoint serves 2,031,360,268 triples, since its index removes duplicates.
 
 ## Explore
 
