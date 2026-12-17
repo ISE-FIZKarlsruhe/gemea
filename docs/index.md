@@ -33,9 +33,9 @@ GEMEA v2.0 covers the whole corpus, converted for MOCHO v2.0; the SPARQL endpoin
 The figures below are queried live from the endpoint each time this page is opened.
 Links to GND Works are being added in a fourth named graph, `graph/work`.
 
-```shmarql
-# shmarql-label: Objects in GEMEA
+### Objects in GEMEA
 
+```shmarql
 PREFIX edm: <http://www.europeana.eu/schemas/edm/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
