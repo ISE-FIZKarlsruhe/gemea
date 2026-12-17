@@ -6,45 +6,63 @@ title: "Provenance in GEMEA"
 Every triple in GEMEA comes from somewhere: a provider's record, DDB's mapping of that record, or a linking run that GEMEA added.
 Provenance in GEMEA answers three questions:
 
-1. **Where does a record come from?** Which institution delivered it, in which dataset, and which DDB mapping turned it into DDB-EDM.
+1. **Where does a record come from?** Which institution delivered it, in which dataset and source format, and which DDB mapping turned it into DDB-EDM.
 2. **When was it produced?** The DDB ingest time and the record's DDB revision.
 3. **How was a GND Work link made?** Which method found the title, which software linked it, with which settings and against which GND snapshot.
 
 All provenance is written in [PROV-O](https://www.w3.org/TR/prov-o/) to the named graph `https://gemea.ise.fiz-karlsruhe.de/graph/prov`.
-The GND links themselves are described with PROV-CRED ([Tan et al., 2026](https://ceur-ws.org/Vol-4293/paper67.pdf)), an extension of PROV-O for enrichment activities.
+The GND links are described with PROV-CRED ([Tan et al., 2026](https://ceur-ws.org/Vol-4293/paper67.pdf)), an extension of PROV-O for enrichment activities.
+
+This page describes what the SPARQL endpoint serves: GEMEA v2.0 of the full corpus with MOCHO v2.0, served since 17 December 2026.
+The Goethe-Faust reference build of the v2.0 transform, a separate download, was built earlier and has the earlier record model (§2.3).
 
 ## 1. Provenance per pipeline step
 
-![The GEMEA data pipeline and its named graphs](https://raw.githubusercontent.com/ISE-FIZKarlsruhe/gemea/main/docs/images/gemea-resource.svg)
+![The GEMEA data pipeline and its named graphs](/public/img/gemea-resource.svg)
 
 | Pipeline step | Output | Provenance recorded |
 | --- | --- | --- |
-| 1. cortex → DDB-EDM (DDB's XSLT mapping) | `graph/ddbedm` | Per record: dataset, mapping version, ingest time, revision, provider (§2) |
-| 2. DDB-EDM → MOCHO (GEMEA transform) | `graph/mocho` | The MOCHO object is linked to its DDB-EDM record by `owl:sameAs`; no run provenance yet (§4) |
-| 3. → GND (Work linking) | `graph/work` | Per run: one activity per method, the software and model used, settings, inputs and the graph each run wrote (§3) |
+| 1. cortex → DDB-EDM (DDB's XSLT mapping) | `graph/ddbedm` | Per record: source record, dataset, DDB mapping (source format and version), revision, ingest time, provider (§2) |
+| 2. DDB-EDM → MOCHO (GEMEA transform) | `graph/mocho` | `graph/mocho` as a whole is derived from `graph/ddbedm`; each MOCHO object is linked to its DDB-EDM record by `owl:sameAs`; no run provenance yet (§5) |
+| 3. → GND (Work linking) | `graph/work` | Per run: one activity per method, the software and model used, settings, inputs and the graph each run wrote (§3, work in progress) |
 
 ## 2. Record provenance
 
 Each DDB record carries the metadata of its own delivery.
-GEMEA keeps it in five kinds of nodes, without a separate activity per record: a per-record activity would add one node per record and no information the ingest time does not already give.
+GEMEA keeps it in seven kinds of nodes, without a separate activity per record: a per-record activity would add one node per record and no information that the ingest time does not already give.
 
 ```
-CHO ──prov:wasDerivedFrom──► Dataset ──prov:wasAttributedTo──► Provider
-    ──prov:wasAttributedTo─► XSLT mapping ──prov:actedOnBehalfOf──► DDB
+CHO ──prov:wasDerivedFrom──► source record ──dcterms:isPartOf──► Dataset ──prov:wasAttributedTo──► Provider
+    ──dcterms:isPartOf─────► edm-set ──prov:wasDerivedFrom──► Dataset
+                                     ──prov:wasAttributedTo─► XSLT mapping ──prov:actedOnBehalfOf──► DDB
+                                     ──owl:versionInfo──────► DDB revision
     ──prov:generatedAtTime─► ingest time
-    ──dcterms:hasVersion───► DDB revision
 ```
+
+### 2.1 Nodes
 
 | Node | Type | URI pattern |
 | --- | --- | --- |
-| CHO | `prov:Entity` | `http://www.deutsche-digitale-bibliothek.de/item/<item-id>` |
+| CHO | (typed in `graph/ddbedm`) | `http://www.deutsche-digitale-bibliothek.de/item/<item-id>` |
+| Source record | `prov:Entity` | `https://api.deutsche-digitale-bibliothek.de/2/items/<item-id>/source/record` |
+| edm-set | `prov:Entity` | `urn:ddbedm:edm-set:<dataset-id>:<format>:<mapping-version>:<revision>` |
 | Dataset | `dcat:Dataset`, `prov:Entity` | `urn:ddbedm:dataset:<dataset-id>` |
-| XSLT mapping | `prov:SoftwareAgent` | `urn:ddbedm:xslt:<mapping-version>` |
+| XSLT mapping | `prov:SoftwareAgent` | `urn:ddbedm:xslt:<format>:<mapping-version>` |
 | Provider | `prov:Agent`, `foaf:Organization` | `urn:ddbedm:provider:<provider-id>` |
 | DDB | `prov:Agent`, `foaf:Organization` | `http://www.deutsche-digitale-bibliothek.de` |
 
-Dataset, mapping, provider and DDB are shared by many records and described once.
-The source record that DDB keeps for each item (`https://api.deutsche-digitale-bibliothek.de/2/items/<item-id>/source/record`) is a `prov:Entity` with the rights statement and the location of its digital copy.
+- The **source record** is the provider's original record, which DDB keeps for each item.
+  It conforms to its source format (for example LIDO), is part of the dataset, and carries the rights statement and the location of the item's digital copies.
+  Several DDB items can share one source record; it is written once.
+- The **edm-set** stands for the records that one DDB mapping made from one dataset at one revision.
+  The mapping is identified by source format and mapping version, so the mapping and the revision are written once per set, not on every record.
+  A record with an unknown source format gets the format `unknown`.
+  A record without dataset, mapping version or revision gets no edm-set and keeps its mapping and revision on the CHO.
+- `prov:generatedAtTime` is DDB's ingest time.
+  `dcterms:references` names another DDB item when that item holds the record's source description.
+- Dataset, edm-set, mapping, provider and DDB are shared by many records and described once.
+
+### 2.2 Example
 
 A photograph from the Deutsche Fotothek, as written to `graph/prov`:
 
@@ -61,24 +79,38 @@ A photograph from the Deutsche Fotothek, as written to `graph/prov`:
 @prefix ddb-item: <http://www.deutsche-digitale-bibliothek.de/item/> .
 
 ddb-item:222NZKK63TNRLC2VETRV722VKBDSUVGL
+    prov:wasDerivedFrom  <https://api.deutsche-digitale-bibliothek.de/2/items/222NZKK63TNRLC2VETRV722VKBDSUVGL/source/record> ;
+    dcterms:isPartOf     <urn:ddbedm:edm-set:76409877634279609sQOu:lido:6.18:43> ;
+    prov:generatedAtTime "2026-01-07T15:40:43+0100"^^xsd:dateTime .
+
+<https://api.deutsche-digitale-bibliothek.de/2/items/222NZKK63TNRLC2VETRV722VKBDSUVGL/source/record>
     a prov:Entity ;
-    prov:wasDerivedFrom  <urn:ddbedm:dataset:76409877634279609sQOu> ;
-    prov:wasAttributedTo <urn:ddbedm:xslt:6.18> ;
-    prov:generatedAtTime "2026-01-07T15:40:43+0100"^^xsd:dateTime ;
-    dcterms:hasVersion   "43" ;
-    dcterms:references   ddb-item:222NZKK63TNRLC2VETRV722VKBDSUVGL .
+    dcterms:isPartOf   <urn:ddbedm:dataset:76409877634279609sQOu> ;
+    dcterms:conformsTo <http://www.lido-schema.org/> .
+    # plus dcterms:rights and dcterms:source for each digital copy
+
+<urn:ddbedm:edm-set:76409877634279609sQOu:lido:6.18:43>
+    a prov:Entity ;
+    prov:wasAttributedTo <urn:ddbedm:xslt:lido:6.18> ;
+    owl:versionInfo      "43" ;
+    prov:wasDerivedFrom  <urn:ddbedm:dataset:76409877634279609sQOu> .
 
 <urn:ddbedm:dataset:76409877634279609sQOu>
     a dcat:Dataset, prov:Entity ;
-    dcterms:identifier "76409877634279609sQOu" ;
-    rdfs:label         "Gesamtlieferung: Deutsche Fotothek - LIDO"@de ;
-    dcterms:type       <http://www.lido-schema.org/> ;
+    dcterms:identifier   "76409877634279609sQOu" ;
+    rdfs:label           "Gesamtlieferung: Deutsche Fotothek - LIDO"@de ;
+    dcterms:type         <http://www.lido-schema.org/> ;
     prov:wasAttributedTo <urn:ddbedm:provider:CJY7MSLPOPB7FTPC7JM5K2GGM5PBGLYI> .
 
-<urn:ddbedm:xslt:6.18>
+<urn:ddbedm:xslt:lido:6.18>
     a prov:SoftwareAgent ;
-    dcterms:hasVersion   "6.18" ;
+    rdfs:label           "DDB XSLT LIDO 6.18" ;
+    owl:versionInfo      "6.18" ;
     prov:actedOnBehalfOf <http://www.deutsche-digitale-bibliothek.de> .
+
+<http://www.deutsche-digitale-bibliothek.de>
+    a prov:Agent, foaf:Organization ;
+    foaf:name "Deutsche Digitale Bibliothek" .
 
 <urn:ddbedm:provider:CJY7MSLPOPB7FTPC7JM5K2GGM5PBGLYI>
     a prov:Agent, foaf:Organization ;
@@ -89,29 +121,44 @@ ddb-item:222NZKK63TNRLC2VETRV722VKBDSUVGL
     owl:sameAs         <http://ld.zdb-services.de/resource/organisations/DE-2396> .
 ```
 
-The provider's ISIL is given as `wdt:P791` (Wikidata "ISIL") and linked to its record in the ZDB organisation database.
+The provider's ISIL is given with `wdt:P791` (Wikidata "ISIL") and linked to its record in the ZDB organisation database.
+The ingest time is written with the offset as DDB delivers it (`+0100`); a valid `xsd:dateTime` needs `+01:00`, which is planned (§5).
 
-## 3. GND Work link provenance
+### 2.3 The Goethe-Faust reference build
+
+The Goethe-Faust reference build has the earlier record model:
+
+- the CHO is a `prov:Entity` derived from the dataset directly, with no link to its source record;
+- the CHO is attributed to the mapping `urn:ddbedm:xslt:<mapping-version>` (without the source format) and carries its revision as `dcterms:hasVersion`;
+- the mapping carries its version as `dcterms:hasVersion`, and there is no edm-set.
+
+Its dataset, provider and DDB nodes are the same as above.
+
+## 3. GND Work link provenance (work in progress)
+
+GND Work linking is being rerun on the v2.0 corpus, and GEMEA v2.0 does not serve `graph/work` yet.
+This section describes the provenance model of the current linking runs.
 
 GND Work links are made by GEMEA, not by DDB, so their provenance records the full activity: what ran, with what, and on which input.
-Each linking run writes its links to a timestamped sub-graph of `graph/work`, split by the method that found the title span:
+`graph/work` stands for the links and Works of the latest run.
+Their triples sit in graphs of that run, `graph/work/<run>`, split by the method that found the title span:
 
-- `graph/work/<run>/rule-span`: spans found by rules over the ISBD title fields;
-- `graph/work/<run>/model-span`: spans found by a named-entity recognition model.
+- `graph/work/<run>/rule-span`: spans found by rules (ISBD title, ISBD other title, volume);
+- `graph/work/<run>/model-span`: spans found by a named-entity recognition (NER) model.
 
 Keeping the methods in separate graphs lets a query use only rule-based links, or compare the two.
 
 | Activity | PROV-CRED type | Order | Used | Associated with |
 | --- | --- | --- | --- | --- |
-| Span extraction by rules | `provcred:DeterministicEnrichment` | 1 | the input records (SHA-256) | span extractor and rule set (versioned) |
-| Span extraction by model | `provcred:ModelEnrichment` | 1 | the input records | span extractor and the NER model |
-| Linking | `provcred:HeuristicEnrichment`, `mls:Run` | 2 | both span sets, the GND snapshot (SHA-256, date) | the linker (versioned), with its settings as `mls:HyperParameterSetting` |
+| Span extraction by rules | `provcred:DeterministicEnrichment` | 1 | the input records (by SHA-256) | the span extractor and the rule baseline, each by version |
+| Span extraction by model | `provcred:ModelEnrichment` | 1 | the input records | the span extractor and the NER model |
+| Linking | `provcred:HeuristicEnrichment`, `mls:Run` | 2 | both span sets, the GND snapshot (by SHA-256) | the linker (by version), with its settings as `mls:HyperParameterSetting` |
 
 `provcred:refinementOrder` numbers the steps of one enrichment chain, so the order in which the links were refined can be read from the graph.
-The NER model is a `provcred:Model` with its identifier, version, model card, snapshot date, the domain it was trained on and the domain it is used in, and its published evaluation scores.
-Each sub-graph is a `void:Dataset` with `prov:wasGeneratedBy` the linking run, `prov:wasDerivedFrom` its span set and the GND snapshot, its triple count, and the affected predicates (`mocho:manifests` among them).
-
-To see one sub-graph, open it in **Browse**: [model-span graph of the run of 10 November 2026](https://gemea.ise.fiz-karlsruhe.de/spo?s=https%3A%2F%2Fgemea.ise.fiz-karlsruhe.de%2Fgraph%2Fwork%2F20261110T090205Z%2Fmodel-span&p=&o=&profile=4de3d4f3decb).
+The linking run names the predicates it adds with `provcred:affectedPredicate`: `mocho:manifests`, `crm:P70_documents` and `lrmoo:R80_performed`.
+The NER model is a `provcred:Model` with its identifier, version, model card, snapshot date, the domain it was evaluated on and the domain it is used in, and its published evaluation scores.
+The run graph `graph/work/<run>` is a `void:Dataset`, a `prov:specializationOf` of `graph/work`, with its triple count and the method graphs as `void:subset`.
+Each method graph is a `void:Dataset` with `prov:wasGeneratedBy` the linking run, `prov:wasDerivedFrom` its span set and the GND snapshot, and its triple count.
 
 ## 4. Querying provenance
 
@@ -126,37 +173,39 @@ SELECT ?p ?o WHERE {
 }
 ```
 
-The provider and dataset of a record, one hop further:
+The dataset, provider and DDB mapping of a record, via its source record and edm-set:
 
 ```sparql
 PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
 PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
 PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX ddb-item: <http://www.deutsche-digitale-bibliothek.de/item/>
-SELECT ?dataset ?datasetLabel ?providerName WHERE {
+SELECT ?datasetLabel ?providerName ?mapping WHERE {
   GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/prov> {
-    ddb-item:222NZKK63TNRLC2VETRV722VKBDSUVGL prov:wasDerivedFrom ?dataset .
+    ddb-item:222NZKK63TNRLC2VETRV722VKBDSUVGL prov:wasDerivedFrom ?source ;
+                                              dcterms:isPartOf ?set .
+    ?source dcterms:isPartOf ?dataset .
     ?dataset rdfs:label ?datasetLabel ;
              prov:wasAttributedTo ?provider .
     ?provider foaf:name ?providerName .
+    ?set prov:wasAttributedTo ?xslt .
+    ?xslt rdfs:label ?mapping .
   }
 }
 ```
 
 Both run in the **Query** menu, or against the [SPARQL endpoint](https://gemea.ise.fiz-karlsruhe.de/sparql).
 
-## 5. Limits and next release
+## 5. Limits and next steps
 
-- **No provenance of the transform runs yet.** Which GEMEA software version wrote `graph/ddbedm` and `graph/mocho` is not in the graph; until it is, the release manifest records the commit and input checksum of each release.
-- **The chain is not end-to-end.** DDB publishes no data about its own mapping runs, so step 1 is described by the mapping version and ingest time only.
+- **No provenance of the transform runs yet.** Which GEMEA software version wrote `graph/ddbedm` and `graph/mocho` is not in the graph; until it is, the release metadata records the commit and input checksum of each release.
+- **The chain is not end-to-end.** DDB publishes no data about its own mapping runs, so step 1 is described by the mapping, the revision and the ingest time only.
+- **Ingest times** keep DDB's offset form (`+0100`) and are not valid `xsd:dateTime` values yet.
 
-Changes already made for the next release:
-
-- the CHO is derived from its **source record**, and the source record is part of the dataset;
-- the mapping and the revision move to a shared node per dataset, source schema, mapping version and revision, with the mapping identified by schema and version (for example `urn:ddbedm:xslt:lido:6.18`);
-- versions are given with `owl:versionInfo` instead of `dcterms:hasVersion`, since they are strings, not resources.
-
-Changes decided but not built yet:
+Decided, not built yet:
 
 - the MOCHO object is linked to its DDB-EDM record by `prov:wasDerivedFrom` instead of `owl:sameAs`;
-- each transform run is recorded as an activity (`provcred:DeterministicEnrichment`, order 0) with the commit of the software that ran it.
+- each transform run is recorded as an activity (`provcred:DeterministicEnrichment`, order 0) with the commit of the software that ran it and the MOCHO release it targets;
+- ingest times are written as valid `xsd:dateTime` values;
+- the GND Work links of the v2.0 corpus are loaded with their provenance (§3).
