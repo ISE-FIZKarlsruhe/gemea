@@ -30,7 +30,7 @@ The menu at the top leads to four tools:
 ## Statistics
 
 GEMEA v2.0 covers the whole corpus, converted for MOCHO v2.0; the SPARQL endpoint serves it since 17 December 2026.
-The figures below are queried live from the endpoint each time this page is opened.
+The object count below is queried live from the endpoint each time this page is opened.
 Links to GND Works are being added in a fourth named graph, `graph/work`.
 
 ### Objects in GEMEA
@@ -49,47 +49,18 @@ WHERE {
 
 ### Triples in GEMEA
 
-```shmarql
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+Triples written by the v2.0 transform, per named graph:
 
-SELECT ?graph ?triples
-WHERE {
-  {
-    { SELECT (xsd:integer(COUNT(*)) AS ?triples) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> { ?s ?p ?o } } }
-    BIND("graph/ddbedm" AS ?graph)
-    BIND(1 AS ?order)
-  }
-  UNION
-  {
-    { SELECT (xsd:integer(COUNT(*)) AS ?triples) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> { ?s ?p ?o } } }
-    BIND("graph/mocho" AS ?graph)
-    BIND(2 AS ?order)
-  }
-  UNION
-  {
-    { SELECT (xsd:integer(COUNT(*)) AS ?triples) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/prov> { ?s ?p ?o } } }
-    BIND("graph/prov" AS ?graph)
-    BIND(3 AS ?order)
-  }
-  UNION
-  {
-    { SELECT (xsd:integer(COUNT(*)) AS ?triples) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/work> { ?s ?p ?o } } }
-    BIND("graph/work" AS ?graph)
-    BIND(4 AS ?order)
-  }
-  UNION
-  {
-    { SELECT (xsd:integer(COUNT(*)) AS ?nDdbedm) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> { ?s ?p ?o } } }
-    { SELECT (xsd:integer(COUNT(*)) AS ?nMocho) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> { ?s ?p ?o } } }
-    { SELECT (xsd:integer(COUNT(*)) AS ?nProv) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/prov> { ?s ?p ?o } } }
-    { SELECT (xsd:integer(COUNT(*)) AS ?nWork) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/work> { ?s ?p ?o } } }
-    BIND(?nDdbedm + ?nMocho + ?nProv + ?nWork AS ?triples)
-    BIND("total" AS ?graph)
-    BIND(5 AS ?order)
-  }
-}
-ORDER BY ?order
-```
+| Named graph | Triples |
+| ----------- | ------: |
+| `graph/ddbedm` | 1,209,962,264 |
+| `graph/mocho` | 757,858,592 |
+| `graph/prov` | 286,399,031 |
+| `graph/work` | to follow |
+| **Total** | **2,254,219,887** |
+
+`graph/prov` includes 50,531,502 triples of provenance shared across sectors.
+The endpoint serves 2,031,360,268 triples, since its index removes duplicates; `graph/work` is not yet included.
 
 ## Explore
 
