@@ -29,22 +29,31 @@ The menu at the top leads to four tools:
 
 ## Statistics
 
+GEMEA v2.0 covers the whole corpus, converted for MOCHO v2.0; the SPARQL endpoint serves it since 17 December 2026.
+
 | Metric | Value |
 | ------ | ----- |
 | Digitised objects | 27,526,560 |
-| Triples | 3,149,985,845 |
-| Named graphs | 4 |
 | Cultural heritage sectors | 7 |
+| Triples written by the transform | 2,254,219,887 |
+| Triples served by the endpoint (duplicates removed) | 2,031,360,268 |
 
-The counts describe the full corpus served at the SPARQL endpoint, in the named graphs `graph/ddbedm`, `graph/mocho`, `graph/prov` and `graph/work`.
-Release graphs v2.0 covers the whole corpus of 27.5 million objects, converted for MOCHO v2.0; the SPARQL endpoint serves it since 17 December 2026.
+Triples written per named graph:
+
+| Named graph | Triples |
+| ----------- | ------: |
+| `graph/ddbedm` | 1,209,962,264 |
+| `graph/mocho` | 757,858,592 |
+| `graph/prov` | 286,399,031 |
+
+`graph/prov` includes 50,531,502 triples of provenance shared across sectors.
+Links to GND Works are being added in a fourth named graph, `graph/work`; they are not in the counts above.
 
 ## Explore
 
 - **[SPARQL endpoint](https://gemea.ise.fiz-karlsruhe.de/sparql)**: query the full corpus.
 - **[Download data](https://gemea.ise.fiz-karlsruhe.de/downloads)**: RDF datasets and artefacts from the GEMEA knowledge graph.
 - **[Goethe-Faust corpus](https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/)**: JSON and N-Quads.
-- **[Graphs v2.0](https://github.com/ISE-FIZKarlsruhe/gemea/tree/main/releases/graphs-v2.0)**: checksums, manifest, VoID/DCAT, object IDs and SHACL summaries.
 - **[Example queries](https://github.com/ISE-FIZKarlsruhe/gemea/tree/main/queries)**: SPARQL and SQL.
 - **[GitHub](https://github.com/ISE-FIZKarlsruhe/gemea)**: source code of the GEMEA knowledge graph.
 
