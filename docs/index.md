@@ -78,7 +78,7 @@ The first presentation of GEMEA:
 
 **Data**: what the DDB records contain
 
-- [Data Source: From the DDB API to Parquet](/01-parquet-source)
+- [Data Source: From the DDB Cortex Export to Parquet](/01-parquet-source)
 - [Media Types and Hierarchy Types](/02-mediatype-htype-write-up)
 - [Object Types (dc:type)](/03-dc-type-write-up)
 - [Languages and Dates Across Sectors](/04-lang-by-year-write-up)
