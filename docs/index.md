@@ -29,7 +29,7 @@ The menu at the top leads to four tools:
 
 ## Statistics
 
-GEMEA v2.0 covers the whole corpus, converted for MOCHO v2.0; the SPARQL endpoint serves it since 17 December 2026.
+GEMEA v2.0 covers the whole corpus, converted for MOCHO v2.0, and is served by the SPARQL endpoint.
 The object count below is queried live from the endpoint each time this page is opened.
 Links to GND Works are kept in a fourth named graph, `graph/work`.
 
