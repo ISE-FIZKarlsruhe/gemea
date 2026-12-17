@@ -24,7 +24,7 @@ The Goethe-Faust reference build of the v2.0 transform, a separate download, was
 | --- | --- | --- |
 | 1. cortex → DDB-EDM (DDB's XSLT mapping) | `graph/ddbedm` | Per record: source record, dataset, DDB mapping (source format and version), revision, ingest time, provider (§2) |
 | 2. DDB-EDM → MOCHO (GEMEA transform) | `graph/mocho` | `graph/mocho` as a whole is derived from `graph/ddbedm`; each MOCHO object is linked to its DDB-EDM record by `owl:sameAs`; no run provenance yet (§5) |
-| 3. → GND (Work linking) | `graph/work` | Per run: one activity per method, the software and model used, settings, inputs and the graph each run wrote (§3, work in progress) |
+| 3. → GND (Work linking) | `graph/work` | Per run: one activity per method, the software and model used, settings, inputs and the graph each run wrote (§3) |
 
 ## 2. Record provenance
 
@@ -134,10 +134,7 @@ The Goethe-Faust reference build has the earlier record model:
 
 Its dataset, provider and DDB nodes are the same as above.
 
-## 3. GND Work link provenance (work in progress)
-
-GND Work linking is being rerun on the v2.0 corpus, and GEMEA v2.0 does not serve `graph/work` yet.
-This section describes the provenance model of the current linking runs.
+## 3. GND Work link provenance
 
 GND Work links are made by GEMEA, not by DDB, so their provenance records the full activity: what ran, with what, and on which input.
 `graph/work` stands for the links and Works of the latest run.
