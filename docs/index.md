@@ -47,9 +47,9 @@ WHERE {
 }
 ```
 
-```shmarql
-# shmarql-label: Triples per named graph
+### Triples in GEMEA
 
+```shmarql
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?graph ?triples
