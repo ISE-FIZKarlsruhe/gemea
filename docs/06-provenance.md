@@ -198,7 +198,7 @@ Both run in the **Query** menu, or against the [SPARQL endpoint](https://gemea.i
 ## 5. Limits and next steps
 
 - **No provenance of the transform runs yet.** Which GEMEA software version wrote `graph/ddbedm` and `graph/mocho` is not in the graph.
-- **The chain is not end-to-end.** DDB publishes no data about its own mapping runs, so step 1 is described by the mapping, the revision and the ingest time only.
+- **Step 1 is described from the record side.** Each record names its DDB mapping, revision and ingest time; data about the mapping runs themselves is not published, so the chain does not yet reach end to end.
 
 Decided, not built yet:
 
