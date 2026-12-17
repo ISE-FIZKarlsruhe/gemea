@@ -3,10 +3,29 @@ title: "GEMEA: German Memory Atlas"
 ---
 # GEMEA: German Memory Atlas
 
-**GEMEA** (German Memory Atlas) is an open knowledge graph over approximately 27.5 million digitised objects from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB). The corpus spans seven cultural heritage sectors — archives, libraries, museums, media libraries, research institutions, monument preservation offices, and others — and is aligned to the [MOCHO](https://github.com/ISE-FIZKarlsruhe/mocho) mid-level ontology for interoperability.
+![GEMEA logo](https://raw.githubusercontent.com/ISE-FIZKarlsruhe/gemea/main/docs/images/gemea-logo-word.png)
+
+**GEMEA** /ɡəˈmeɪ.jə/ (German Memory Atlas) is an open knowledge graph over approximately 27.5 million digitised objects from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB). The corpus spans seven cultural heritage sectors — archives, libraries, museums, media libraries, research institutions, monument preservation offices, and others — and is aligned to the [MOCHO](https://ise-fizkarlsruhe.github.io/mocho/) mid-level ontology for interoperability.
 The alignment is documented in [Aligning DDB Metadata to MOCHO](/05-alignment).
 
 The graph is indexed in [QLever](https://github.com/ad-freiburg/qlever) for high-performance SPARQL querying and published through [SHMARQL](https://github.com/epoz/shmarql) as a dereferenceable Linked Data browser. AI agents can query it directly via the [mcp-server-qlever](https://github.com/xorwell/mcp-server-qlever) using the Model Context Protocol.
+
+## Architecture
+
+![The GEMEA data pipeline and its named graphs](https://raw.githubusercontent.com/ISE-FIZKarlsruhe/gemea/main/docs/images/gemea-resource.svg)
+
+Each pipeline step writes one named graph over the same records, and the provenance of each record is written to `graph/prov`.
+The labels above the steps name the defects assessed at each step, and dashed elements cover the Library sector only.
+QLever, SHMARQL and the MCP server serve the graph and are not part of the resource.
+
+## Using this site
+
+The menu at the top leads to four tools:
+
+- **Query**: a SPARQL editor that runs queries against the GEMEA endpoint in the browser; results can be downloaded or shared as a link.
+- **Browse**: a triple browser. Fix a subject, predicate or object and it lists the matching triples, so the graph can be followed one step at a time without writing SPARQL.
+- **Entity**: enter a GEMEA URI to open its entity page. The **Table** tab lists the entity's properties with labels; the **Graph** tab draws its neighbourhood, and clicking a node expands it.
+- **Story editor**: write data stories (text with live queries, charts and maps) in the LODEON editor and publish them on this site; it needs an editor account.
 
 ## Statistics
 
