@@ -79,11 +79,11 @@ WHERE {
   }
   UNION
   {
-    { SELECT (xsd:integer(COUNT(*)) AS ?d) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> { ?s ?p ?o } } }
-    { SELECT (xsd:integer(COUNT(*)) AS ?m) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> { ?s ?p ?o } } }
-    { SELECT (xsd:integer(COUNT(*)) AS ?p) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/prov> { ?s ?p ?o } } }
-    { SELECT (xsd:integer(COUNT(*)) AS ?w) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/work> { ?s ?p ?o } } }
-    BIND(?d + ?m + ?p + ?w AS ?triples)
+    { SELECT (xsd:integer(COUNT(*)) AS ?nDdbedm) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> { ?s ?p ?o } } }
+    { SELECT (xsd:integer(COUNT(*)) AS ?nMocho) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> { ?s ?p ?o } } }
+    { SELECT (xsd:integer(COUNT(*)) AS ?nProv) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/prov> { ?s ?p ?o } } }
+    { SELECT (xsd:integer(COUNT(*)) AS ?nWork) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/work> { ?s ?p ?o } } }
+    BIND(?nDdbedm + ?nMocho + ?nProv + ?nWork AS ?triples)
     BIND("total" AS ?graph)
     BIND(5 AS ?order)
   }
