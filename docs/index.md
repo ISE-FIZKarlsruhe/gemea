@@ -47,7 +47,7 @@ Triples written per named graph:
 | `graph/prov` | 286,399,031 |
 
 `graph/prov` includes 50,531,502 triples of provenance shared across sectors.
-Links to GND Works are being added in a fourth named graph, `graph/work`; they are not in the counts above.
+Links to GND Works are being added in a fourth named graph, `graph/work`; they are not in the triples written by the transform.
 
 ## Explore
 
