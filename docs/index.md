@@ -3,7 +3,7 @@ title: "GEMEA: German Memory Atlas"
 ---
 # GEMEA: German Memory Atlas
 
-![GEMEA logo](/img/gemea-logo-word.png)
+![GEMEA logo](/public/img/gemea-logo-word.png)
 
 **GEMEA** /ɡəˈmeɪ.jə/ (German Memory Atlas) is an open knowledge graph over approximately 27.5 million digitised objects from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB). The corpus spans seven cultural heritage sectors (archives, libraries, monument preservation, research, media libraries, museums and others) and is aligned to the [MOCHO](https://ise-fizkarlsruhe.github.io/mocho/) mid-level ontology for interoperability.
 The alignment is documented in [Aligning DDB Metadata to MOCHO](/05-alignment).
@@ -12,7 +12,7 @@ The graph is indexed in [QLever](https://github.com/ad-freiburg/qlever) for high
 
 ## Architecture
 
-![The GEMEA data pipeline and its named graphs](/img/gemea-resource.svg)
+![The GEMEA data pipeline and its named graphs](/public/img/gemea-resource.svg)
 
 Each pipeline step writes one named graph over the same records, and the provenance of each record is written to `graph/prov`.
 The labels above the steps name the defects assessed at each step, and dashed elements cover the Library sector only.
