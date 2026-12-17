@@ -76,11 +76,24 @@ The first presentation of GEMEA:
 
 ## Learn more
 
+**Data**: what the DDB records contain
+
 - [Data Source: From the DDB API to Parquet](/01-parquet-source)
 - [Media Types and Hierarchy Types](/02-mediatype-htype-write-up)
 - [Object Types (dc:type)](/03-dc-type-write-up)
 - [Languages and Dates Across Sectors](/04-lang-by-year-write-up)
+
+**Model**: how GEMEA represents them
+
 - [Aligning DDB Metadata to MOCHO](/05-alignment)
+- [Provenance in GEMEA](/07-provenance)
+
+**Stories**
+
 - [Data Story: How to Become Immortal](/06-german-writers-EN)
+
+**Use**
+
+- [Using this site](#using-this-site)
 - [SWIB26 slides](https://doi.org/10.5281/zenodo.24348224)
 - [GitHub](https://github.com/ise-fizkarlsruhe/gemea)
