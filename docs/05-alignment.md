@@ -1,4 +1,4 @@
-# Aligning DDB Metadata to mocho
+# Aligning DDB Metadata to MOCHO
 
 ## 1. Source
 
@@ -21,7 +21,7 @@ The DDB distributes its metadata holdings as a Cortex export: seven SQLite files
 
 ## 2. Why corpus analysis was necessary for the alignment
 
-The alignment target — mocho, which maps DDB EDM to RDA/FRBR — requires deciding which EDM fields are reliable enough to serve as alignment anchors. The Cortex schema describes what fields *exist*; it says nothing about what they contain, how consistently they are populated, or whether their semantics are stable across sectors. Three findings from the corpus analysis showed that those questions could not be answered without empirical inspection.
+The alignment target — MOCHO, which maps DDB EDM to RDA/FRBR — requires deciding which EDM fields are reliable enough to serve as alignment anchors. The Cortex schema describes what fields *exist*; it says nothing about what they contain, how consistently they are populated, or whether their semantics are stable across sectors. Three findings from the corpus analysis showed that those questions could not be answered without empirical inspection.
 
 ### 2.1 Coverage is uneven across sectors
 
@@ -45,7 +45,7 @@ Where *htype* is populated, Archive and Library use non-overlapping vocabularies
 
 ### 2.4 Consequence for anchor field selection
 
-Only `mediatype` — five coarse values, populated for > 99.99% of all objects — provides a reliable cross-sector type anchor without gap-filling. `dc:type` adds richer semantics but requires separate URI and literal handling. `hierarchy_type` is suitable only within Library and Archive. The corpus analysis converted these latent risks into quantified trade-offs that inform each alignment decision in mocho.
+Only `mediatype` — five coarse values, populated for > 99.99% of all objects — provides a reliable cross-sector type anchor without gap-filling. `dc:type` adds richer semantics but requires separate URI and literal handling. `hierarchy_type` is suitable only within Library and Archive. The corpus analysis converted these latent risks into quantified trade-offs that inform each alignment decision in MOCHO.
 
 ---
 
