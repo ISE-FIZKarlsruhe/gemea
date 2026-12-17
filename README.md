@@ -48,18 +48,19 @@ The corpus is served through [SHMARQL](https://github.com/epoz/shmarql) as a der
 
 ## 2. Resource statistics
 
-Object and triple counts per sector.
+Triples written by the v2.0 transform, per sector and named graph. The shared provenance nodes and facts are written once, to `prov-shared.nq`, not per sector.
 
-| Sector | Objects | Total triples | DDB-EDM | MOCHO | PROV |
+| Sector | Objects | `graph/ddbedm` | `graph/mocho` | `graph/prov` | Total triples |
 |---|---:|---:|---:|---:|---:|
-| Library | 18,570,245 | 1,981,590,317 | 1,043,156,260 | 398,850,679 | 539,583,378 |
-| Archive | 3,638,021 | 501,431,917 | 271,272,035 | 76,478,457 | 153,681,414 |
-| Museum | 2,117,728 | 237,492,790 | 121,768,266 | 54,294,081 | 61,414,768 |
-| Media Library | 1,799,838 | 263,104,795 | 142,865,860 | 64,023,886 | 56,215,049 |
-| Research | 1,227,252 | 146,191,553 | 78,275,686 | 28,281,400 | 39,634,464 |
-| Monument Preserv. | 83,572 | 9,628,501 | 5,086,627 | 1,789,244 | 2,752,630 |
-| Others | 89,904 | 10,545,972 | 5,619,439 | 2,242,076 | 2,684,457 |
-| **Total** | **27,526,560** | **3,149,985,845** | **1,668,044,173** | **625,959,823** | **855,966,160** |
+| Archive | 3,638,021 | 206,085,700 | 84,290,294 | 52,507,461 | 342,883,455 |
+| Library | 18,570,245 | 771,641,657 | 490,843,490 | 139,168,432 | 1,401,653,579 |
+| Monument Preservation | 83,572 | 3,625,616 | 2,069,444 | 831,500 | 6,526,560 |
+| Research | 1,227,252 | 54,041,036 | 35,115,163 | 11,876,792 | 101,032,991 |
+| Media Library | 1,799,838 | 94,849,232 | 78,608,878 | 15,519,056 | 188,977,166 |
+| Museum | 2,117,728 | 75,531,361 | 64,071,315 | 15,262,397 | 154,865,073 |
+| Other | 89,904 | 4,187,662 | 2,860,008 | 701,891 | 7,749,561 |
+| `prov-shared.nq` | | | | 50,531,502 | 50,531,502 |
+| **Total** | **27,526,560** | **1,209,962,264** | **757,858,592** | **286,399,031** | **2,254,219,887** |
 
 The QLever index is organised into four named graphs:
 
@@ -70,8 +71,7 @@ The QLever index is organised into four named graphs:
 | `graph/prov` | PROV-O provenance |
 | `graph/work` | GND work links |
 
-The counts above describe the full-corpus release served at the endpoint.
-Release [graphs v2.0](releases/graphs-v2.0/) is the Goethe-Faust corpus (115,432 records) converted for MOCHO v2.0: 6,261,035 quads in `graph/ddbedm`, 3,162,672 in `graph/mocho` and 1,803,480 in `graph/prov`.
+The counts above are the triples written by the v2.0 transform for the full corpus. The endpoint serves 2,032,122,833 triples: `graph/ddbedm` 1,120,028,312, `graph/mocho` 644,103,454, `graph/prov` 267,750,082, `graph/work` 200,732 and 40,253 in other graphs. This count includes two patches loaded after the transform: 561,911 `mocho:hasCreator` links in `graph/mocho`, and the GND Work links in `graph/work` with 161 triples of their provenance in `graph/prov`.
 
 ---
 
