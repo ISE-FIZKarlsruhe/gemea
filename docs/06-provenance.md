@@ -13,7 +13,7 @@ Provenance in GEMEA answers three questions:
 All provenance is written in [PROV-O](https://www.w3.org/TR/prov-o/) to the named graph `https://gemea.ise.fiz-karlsruhe.de/graph/prov`.
 The GND links are described with PROV-CRED ([Tan et al., 2026](https://ceur-ws.org/Vol-4293/paper67.pdf)), an extension of PROV-O for enrichment activities.
 
-This page describes GEMEA v2.0: the full corpus with MOCHO v2.0, which the SPARQL endpoint serves since 17 December 2026.
+This page describes GEMEA v2.0: the full corpus with MOCHO v2.0, as served by the SPARQL endpoint.
 The Goethe-Faust reference build of the v2.0 transform, a separate download, was built earlier and has the earlier record model (§2.3).
 
 ## 1. Provenance per pipeline step
@@ -197,7 +197,7 @@ Both run in the **Query** menu, or against the [SPARQL endpoint](https://gemea.i
 
 ## 5. Limits and next steps
 
-- **No provenance of the transform runs yet.** Which GEMEA software version wrote `graph/ddbedm` and `graph/mocho` is not in the graph; until it is, the release metadata records the commit and input checksum of each release.
+- **No provenance of the transform runs yet.** Which GEMEA software version wrote `graph/ddbedm` and `graph/mocho` is not in the graph.
 - **The chain is not end-to-end.** DDB publishes no data about its own mapping runs, so step 1 is described by the mapping, the revision and the ingest time only.
 
 Decided, not built yet:
