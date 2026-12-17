@@ -52,12 +52,28 @@ WHERE {
 
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-SELECT ?graph (xsd:integer(COUNT(*)) AS ?triples)
+SELECT ?graph ?triples
 WHERE {
-  GRAPH ?graph { ?s ?p ?o }
+  {
+    { SELECT (xsd:integer(COUNT(*)) AS ?triples) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> { ?s ?p ?o } } }
+    BIND("graph/ddbedm" AS ?graph)
+  }
+  UNION
+  {
+    { SELECT (xsd:integer(COUNT(*)) AS ?triples) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> { ?s ?p ?o } } }
+    BIND("graph/mocho" AS ?graph)
+  }
+  UNION
+  {
+    { SELECT (xsd:integer(COUNT(*)) AS ?triples) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/prov> { ?s ?p ?o } } }
+    BIND("graph/prov" AS ?graph)
+  }
+  UNION
+  {
+    { SELECT (xsd:integer(COUNT(*)) AS ?triples) WHERE { GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/work> { ?s ?p ?o } } }
+    BIND("graph/work" AS ?graph)
+  }
 }
-GROUP BY ?graph
-ORDER BY DESC(?triples)
 ```
 
 ## Explore
