@@ -35,15 +35,27 @@ Links to GND Works are being added in a fourth named graph, `graph/work`.
 
 ### Objects in GEMEA
 
+<style>table.sparql-results th.rownum, table.sparql-results td.rownum { display: none; }</style>
+
 ```shmarql
 PREFIX edm: <http://www.europeana.eu/schemas/edm/>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-SELECT (xsd:integer(COUNT(?object)) AS ?objects)
+SELECT ?objects
 WHERE {
-  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
-    ?object a edm:ProvidedCHO .
+  {
+    SELECT (STR(COUNT(?object)) AS ?n)
+    WHERE {
+      GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+        ?object a edm:ProvidedCHO .
+      }
+    }
   }
+  BIND(STRLEN(?n) AS ?len)
+  BIND(IF(?len > 6,
+          CONCAT(SUBSTR(?n, 1, ?len - 6), ",", SUBSTR(?n, ?len - 5, 3), ",", SUBSTR(?n, ?len - 2, 3)),
+          IF(?len > 3,
+             CONCAT(SUBSTR(?n, 1, ?len - 3), ",", SUBSTR(?n, ?len - 2, 3)),
+             ?n)) AS ?objects)
 }
 ```
 
