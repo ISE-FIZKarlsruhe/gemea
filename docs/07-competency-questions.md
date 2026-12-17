@@ -217,6 +217,34 @@ The two graphs give the same counts in different shapes:
 - **Media type:** DDB-EDM states it as the literal `edm:type "IMAGE"`; graph/mocho uses an IRI from DDB's media-type vocabulary.
 - **Subject:** DDB-EDM states it twice, as `dc:subject` and as `dcterms:subject`; graph/mocho states it once.
 
+### 4.4 Records by Thomas Mann
+
+"Which records have author A as creator or contributor?", with A = Thomas Mann ([GND 118577166](https://d-nb.info/gnd/118577166)), on graph/mocho.
+The query counts records that name Mann by his GND IRI and records that name him only as text, and splits each into top-level records and parts of another record.
+
+```shmarql
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX mocho: <https://w3id.org/mocho#>
+PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
+
+SELECT ?via ?isPart (COUNT(DISTINCT ?cho) AS ?records)
+WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    { ?cho (mocho:hasCreator|dcterms:contributor) <https://d-nb.info/gnd/118577166> BIND("iri" AS ?via) }
+    UNION
+    { ?cho (dc:creator|dc:contributor) "Mann, Thomas"@zxx BIND("literal" AS ?via) }
+    OPTIONAL { ?cho (<http://rdaregistry.info/Elements/m/object/P30020>|rico:isDirectlyIncludedIn|dcterms:isPartOf) ?parent }
+    BIND(BOUND(?parent) AS ?isPart)
+  }
+}
+GROUP BY ?via ?isPart
+```
+
+81 records name Mann by his GND IRI (68 top-level records and 13 parts), and 22 name him only by name (11 and 11).
+Every record with a linked creator carries `mocho:hasCreator`, so one creator property is enough for the linked case.
+The counts are records, not works: an edition and its reprint are two records.
+
 ## 5. References
 
 <a id="ref-1"></a>[1] Clough, P. D., Hill, T., Paramita, M. L., Goodale, P. (2017). Europeana: What Users Search for and Why. In: *Research and Advanced Technology for Digital Libraries (TPDL 2017)*, LNCS, pp. 207–219. <https://doi.org/10.1007/978-3-319-67008-9_17>

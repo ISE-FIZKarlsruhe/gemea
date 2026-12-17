@@ -144,6 +144,7 @@ Their triples sit in graphs of that run, `graph/work/<run>`, split by the method
 - `graph/work/<run>/model-span`: spans found by a named-entity recognition (NER) model.
 
 Keeping the methods in separate graphs lets a query use only rule-based links, or compare the two.
+GEMEA v2.0 serves the links of the linking run of 17 December 2026, `graph/work/20261217T110820Z`; for example, [browse its model-span graph](https://gemea.ise.fiz-karlsruhe.de/spo?s=https%3A%2F%2Fgemea.ise.fiz-karlsruhe.de%2Fgraph%2Fwork%2F20261217T110820Z%2Fmodel-span).
 
 | Activity | PROV-CRED type | Order | Used | Associated with |
 | --- | --- | --- | --- | --- |
