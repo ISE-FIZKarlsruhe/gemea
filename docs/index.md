@@ -37,7 +37,7 @@ The menu at the top leads to four tools:
 | Cultural heritage sectors | 7 |
 
 The counts describe the full corpus served at the SPARQL endpoint, in the named graphs `graph/ddbedm`, `graph/mocho`, `graph/prov` and `graph/work`.
-Release graphs v2.0 covers the Goethe-Faust corpus (115,432 records) converted for MOCHO v2.0.
+Release graphs v2.0 covers the whole corpus of 27.5 million objects, converted for MOCHO v2.0; the SPARQL endpoint serves it since 17 December 2026.
 
 ## Explore
 
