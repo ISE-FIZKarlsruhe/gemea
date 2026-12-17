@@ -23,7 +23,7 @@ QLever, SHMARQL and the MCP server serve the graph and are not part of the resou
 The menu at the top leads to four tools:
 
 - **Query**: a SPARQL editor that runs queries against the GEMEA endpoint in the browser; results can be downloaded or shared as a link.
-- **Browse**: a triple browser. Fix a subject, predicate or object and it lists the matching triples, so the graph can be followed one step at a time without writing SPARQL.
+- **Browse**: a triple browser. Fill in a subject, predicate or object, or any two of them, and it lists the matching triples. Every IRI in a result table or on an entity page carries three small links, **S**, **P** and **O**: S lists the triples in which that IRI is the subject, P those in which it is the predicate, O those in which it is the object. Clicking from one IRI to the next follows the graph one step at a time without writing SPARQL. For example, [the triples of one photograph from the Deutsche Fotothek](https://gemea.ise.fiz-karlsruhe.de/spo?s=http%3A%2F%2Fwww.deutsche-digitale-bibliothek.de%2Fitem%2F222NZKK63TNRLC2VETRV722VKBDSUVGL); click **O** next to its dataset to see the other objects of the same delivery.
 - **Entity**: enter a GEMEA URI to open its entity page. The **Table** tab lists the entity's properties with labels; the **Graph** tab draws its neighbourhood, and clicking a node expands it.
 - **Story editor**: write data stories (text with live queries, charts and maps) in the [LODEON](https://gitlab.rlp.net/adwmainz/digicademy/lodeon/lodeon-core) editor and publish them on this site; it needs an editor account.
 
