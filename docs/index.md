@@ -29,7 +29,26 @@ The menu at the top leads to four tools:
 
 ## Statistics
 
-GEMEA v2.0 covers the whole corpus of 27.5 million digitised objects, converted for MOCHO v2.0; the SPARQL endpoint serves it since 17 December 2026.
+GEMEA v2.0 covers the whole corpus, converted for MOCHO v2.0; the SPARQL endpoint serves it since 17 December 2026.
+
+| Metric | Value |
+| ------ | ----- |
+| Digitised objects | 27,526,560 |
+| Cultural heritage sectors | 7 |
+| Triples written by the transform | 2,254,219,887 |
+| Triples served by the endpoint (duplicates removed) | 2,031,360,268 |
+
+Triples written per named graph:
+
+| Named graph | Triples |
+| ----------- | ------: |
+| `graph/ddbedm` | 1,209,962,264 |
+| `graph/mocho` | 757,858,592 |
+| `graph/prov` | 286,399,031 |
+
+`graph/prov` includes 50,531,502 triples of provenance shared across sectors.
+Links to GND Works are being added in a fourth named graph, `graph/work`; they are not in the triples written by the transform.
+
 The query below counts the triples in each named graph, live from the endpoint.
 
 ```shmarql
