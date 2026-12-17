@@ -25,7 +25,7 @@ The menu at the top leads to four tools:
 - **Query**: a SPARQL editor that runs queries against the GEMEA endpoint in the browser; results can be downloaded or shared as a link.
 - **Browse**: a triple browser. Fix a subject, predicate or object and it lists the matching triples, so the graph can be followed one step at a time without writing SPARQL.
 - **Entity**: enter a GEMEA URI to open its entity page. The **Table** tab lists the entity's properties with labels; the **Graph** tab draws its neighbourhood, and clicking a node expands it.
-- **Story editor**: write data stories (text with live queries, charts and maps) in the LODEON editor and publish them on this site; it needs an editor account.
+- **Story editor**: write data stories (text with live queries, charts and maps) in the [LODEON](https://gitlab.rlp.net/adwmainz/digicademy/lodeon/) editor ([Tietz et al., 2026](https://arxiv.org/abs/2609.11403)) and publish them on this site; it needs an editor account.
 
 ## Statistics
 
