@@ -143,8 +143,8 @@ The first presentation of GEMEA:
 **Model and quality**: how GEMEA represents them
 
 - [DDB-EDM to MOCHO Alignment](/05-alignment)
-- [Competency Questions](/07-competency-questions)
 - [Metadata Quality](/03-metadata-quality), with the [Defect Inventory](/08-quality-inventory)
+- [Competency Questions](/07-competency-questions)
 - [Provenance](/provenance)
 
 **Data Story**
@@ -156,5 +156,9 @@ The first presentation of GEMEA:
 - [Using this site](#using-this-site)
 - [SWIB26 slides](https://zenodo.org/records/24348224)
 - [GitHub](https://github.com/ISE-FIZKarlsruhe/gemea)
+
+## Acknowledgement
+
+Many thanks to Daniel van Ross, who set up the bulk downloads from which the DDB SQLite files were prepared.
 
 [^ruehle2014]: Rühle, S., Schulze, F., Büchner, M.: Applying a linked data compliant model: The usage of the Europeana Data Model by the Deutsche Digitale Bibliothek. In: Proceedings of the International Conference on Dublin Core and Metadata Applications. Dublin Core Conference, Dublin Core Metadata Initiative, Dublin, OH, USA (2014). [https://doi.org/10.23106/dcmi.952136503](https://doi.org/10.23106/dcmi.952136503)
