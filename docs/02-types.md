@@ -1,5 +1,6 @@
 ---
 title: "Types in DDB and GEMEA"
+nav_order: 30
 ---
 # Types in DDB and GEMEA
 
