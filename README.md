@@ -5,7 +5,7 @@ The alignment of DDB metadata to MOCHO classes and properties is documented in t
 The corpus is served through [SHMARQL](https://github.com/epoz/shmarql) as a dereferenceable Linked Data browser and SPARQL endpoint, and is queryable by AI agents via [mcp-server-qlever](https://github.com/xorwell/mcp-server-qlever).
 
 > Presented at: Mary Ann Tan. **GEMEA: Germany's Cultural Memory as a Linked Knowledge Graph.** *SWIB26: Semantic Web in Libraries*, online, 18 November 2026.
-> Release: v2026.12.17, [doi:10.5281/zenodo.25364967](https://doi.org/10.5281/zenodo.25364967).
+> Release: v2026.12.18.
 
 ---
 

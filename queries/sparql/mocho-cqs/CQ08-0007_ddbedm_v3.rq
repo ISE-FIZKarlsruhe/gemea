@@ -2,6 +2,8 @@
 # Federated query: asks Wikidata for the German labels of Schiller's notable works (P800 of Q22670), then counts the
 # top-level records in graph/ddbedm (the DDB-EDM records as DDB publishes them) with Schiller (GND 118607626) as dc:creator or dc:contributor whose title contains a
 # label (case-insensitive).
+# Revision 3: records that are parts are excluded with OPTIONAL and !BOUND, because FILTER NOT EXISTS returns no rows on the v2.0 index;
+# on v2.0 it returns the same 9 works as revision 2 did on the index before v2.0 (2026-12-11).
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -16,7 +18,8 @@ SELECT ?workLabel (COUNT(DISTINCT ?cho) AS ?records) WHERE {
     VALUES ?ai { <http://d-nb.info/gnd/118607626> <https://d-nb.info/gnd/118607626> }
     VALUES ?ap { dc:creator dc:contributor }
     ?cho ?ap ?ai ; dc:title ?t .
-    FILTER NOT EXISTS { ?cho dcterms:isPartOf ?parent }
+    OPTIONAL { ?cho dcterms:isPartOf ?parent }
+    FILTER(!BOUND(?parent))
   }
   FILTER(CONTAINS(LCASE(STR(?t)), LCASE(STR(?workLabel))))
 } GROUP BY ?workLabel ORDER BY DESC(?records)
