@@ -1,6 +1,6 @@
 ---
 title: "Defect Inventory"
-nav_order: 55
+nav_order: 45
 ---
 # Defect Inventory
 
