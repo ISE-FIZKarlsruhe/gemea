@@ -1,8 +1,8 @@
 ---
-title: "Provenance in GEMEA"
+title: "Provenance"
 nav_order: 60
 ---
-# Provenance in GEMEA
+# Provenance
 
 Every triple in GEMEA comes from somewhere: a provider's record, DDB's mapping of that record, or a linking run that GEMEA added.
 Provenance in GEMEA answers three questions:

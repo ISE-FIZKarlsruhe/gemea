@@ -1,6 +1,6 @@
 ---
 title: "Competency Questions"
-nav_order: 70
+nav_order: 50
 ---
 # Competency Questions
 

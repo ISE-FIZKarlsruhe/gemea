@@ -1,8 +1,8 @@
 ---
-title: "Aligning DDB Metadata to MOCHO"
-nav_order: 50
+title: "DDB-EDM to MOCHO Alignment"
+nav_order: 30
 ---
-# Aligning DDB Metadata to MOCHO
+# DDB-EDM to MOCHO Alignment
 
 graph/mocho holds the DDB records aligned to [MOCHO](https://ise-fizkarlsruhe.github.io/mocho), the Middle Ontology for Cultural Heritage Objects.
 The alignment reads a few DDB fields to decide how each record is represented, above all which class it gets.
@@ -12,7 +12,7 @@ These questions were therefore answered on the data first, before any alignment 
 ## 1. Source
 
 The analysis covers the 27,526,560 records of the DDB export that GEMEA is built from.
-They are extracted into one Parquet table per sector, as described in [Data Source: From the DDB Cortex Export to Parquet](/01-parquet-source).
+They are extracted into one Parquet table per sector; [DDB-EDM](/ddb-edm/) shows how one record is connected.
 
 | Sector | Records |
 |---|---:|
@@ -25,10 +25,10 @@ They are extracted into one Parquet table per sector, as described in [Data Sour
 | Other | 89,904 |
 | **Total** | **27,526,560** |
 
-## 2. What the corpus analysis showed
+## 2. Findings of the corpus analysis
 
 Three findings shaped the alignment.
-Each is set out with charts in [Types in DDB and GEMEA](/02-types).
+Each is set out with charts in [Types in DDB-EDM](/ddb-edm/types).
 
 1. **Sectors use different fields.** 21.39 % of the records have no hierarchy type, and Monument Preservation, the Media Library and the Museum do not use it. A rule that types objects by hierarchy type would therefore leave every museum object untyped.
 2. **The same field uses different vocabularies in different sectors.** Where the hierarchy type is filled, the Archive uses archival levels (83.24 % of its records are a File), while the Library spreads over 27 bibliographic types, such as Issue, Article and Chapter. One rule for both sectors would mix archival arrangement with bibliographic parts.
@@ -43,4 +43,4 @@ The findings fix which field each alignment decision may rely on:
 3. **`dc:type`** is not used to choose a class, because in most sectors it holds each provider's own terms as free text; it is read only to tell music from other audio records in Monument Preservation, Research, the Media Library and Other.
 4. **`edm:hasType`** is kept in graph/mocho with its concept IRIs (authority or DDB-internal), so that queries can use the linked concepts.
 
-Languages and dates across sectors are analysed in [Languages and Dates Across Sectors](/04-lang-by-year-write-up).
+Languages and dates across sectors are analysed in [Languages and Dates Across Sectors](/ddb-edm/languages-and-dates).

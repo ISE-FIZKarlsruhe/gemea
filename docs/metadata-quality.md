@@ -1,12 +1,12 @@
 ---
 title: "Metadata Quality"
-nav_order: 35
+nav_order: 40
 ---
 # Metadata Quality
 
 GEMEA turns DDB cortex records into Linked Data in three pipeline steps, and each step can repair, keep or expose a defect in the metadata it receives.
 This page describes the defects found in the DDB source, at which pipeline step they matter, how they are counted, and what GEMEA v2.0 does about them.
-The defect tables, with one example record per defect, are on the [Quality Inventory](/08-quality-inventory) page.
+The defect tables, with one example record per defect, are on the [Quality Inventory](/quality-inventory) page.
 
 ## 1. Quality per pipeline step
 
@@ -33,7 +33,7 @@ Most defects carry a metric from the survey of Linked Data quality by Zaveri et 
 Zaveri et al. name most metrics after the ideal case, for example "no inaccurate values" or "usage of unambiguous annotations/labels"; GEMEA's labels name the defect that the metric detects, for example `SA2 inaccurate values` or `CN3 ambiguous annotations`.
 Some mappings are adaptations, marked as such in the inventory, because the survey covers neither links inside one record nor key names in a serialisation.
 
-## 3. How the defects are counted
+## 3. Counting method
 
 The whole DDB corpus, 27,526,560 records in seven sectors, was extracted once from the cortex records into Parquet tables: one row per record, one row per EDM property value, and one row per field of the portal view and the other non-EDM parts.
 Every count is a saved DuckDB SQL query over these tables, written to a dated CSV; no number is typed by hand.
@@ -110,7 +110,7 @@ The table gives, for each value defect with a corpus count, the share of records
 
 The same shares for the defects in connections, and the measure taken on the input and the output of each pipeline step, will be added to this section.
 
-## 7. What GEMEA v2.0 repairs and what stays in the source
+## 7. Repairs in GEMEA v2.0 and defects left in the source
 
 The counts above describe the DDB source as extracted on 25 November 2026, before any GEMEA repair.
 GEMEA v2.0 repairs a defect where the information needed is in the record: it splits concatenated URIs, repairs URIs broken by a blank, writes one form of each GND IRI, gives internal identifiers global IRIs, and scopes events to their record.
