@@ -39,8 +39,18 @@ QLever, SHMARQL and the MCP server serve the graph and are not part of the resou
 The menu at the top leads to four tools:
 
 - **Query**: a SPARQL editor that runs queries against the GEMEA endpoint in the browser; results can be downloaded or shared as a link.
+
+    <img src="/images/screenshot-query.png" alt="The Query editor with a SPARQL query for the objects created by Goethe and their titles" width="480">
+
+    *Query: the objects whose creator is Johann Wolfgang von Goethe (GND 118540238), with their titles.*
+
 - **Browse**: a triple browser. Fill in a subject, predicate or object, or any two of them, and it lists the matching triples. Every IRI in a result table or on an entity page carries three small links, **S**, **P** and **O**: S lists the triples in which that IRI is the subject, P those in which it is the predicate, O those in which it is the object. Clicking from one IRI to the next follows the graph one step at a time without writing SPARQL. For example, [the triples of one photograph from the Deutsche Fotothek](https://gemea.ise.fiz-karlsruhe.de/spo?s=http%3A%2F%2Fwww.deutsche-digitale-bibliothek.de%2Fitem%2F222NZKK63TNRLC2VETRV722VKBDSUVGL). In the **S** column, clicking **O** under `ddb:item/222NZKK63TNRLC2VETRV722VKBDSUVGL` loads the triples in which that item is the object.
 - **Entity**: enter a GEMEA URI to open its entity page. The **Table** tab lists the entity's properties with labels; the **Graph** tab draws its neighbourhood, and clicking a node expands it.
+
+    ![The Graph tab of the entity page for Faust: Eine Tragödie, with Goethe expanded](/images/screenshot-graph-goethe-faust.png)
+
+    *Graph: the entity page of one "Faust: Eine Tragödie" record, with its creator, Johann Wolfgang von Goethe, expanded; the legend gives the node types.*
+
 - **Story editor**: write data stories (text with live queries, charts and maps) in the [LODEON](https://gitlab.rlp.net/adwmainz/digicademy/lodeon/lodeon-core) editor and publish them on this site; it needs an editor account.
 
 ## Statistics
