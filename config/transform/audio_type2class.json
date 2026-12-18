@@ -1,6 +1,6 @@
 {
     "_doc": {
-        "purpose": "dc:type → audio group dispatch table for mt001 (Audio) ProvidedCHOs. Consumed by scripts/transform (load_audio_type2class, D16).",
+        "purpose": "dc:type → audio group dispatch table for mt001 (Audio) ProvidedCHOs. Read by the transform (python -m transform, --audio).",
         "groups": {
             "A": {
                 "label": "Musical carriers",
@@ -22,8 +22,17 @@
         },
         "sector_field": "sparte code (e.g. sparte004) narrows applicability to one sector; null/absent = any sector",
         "default_entry": "Fallback group C for any dc:type not matched by a specific entry",
-        "source": "D16"
+        "speech_subject_terms": "Top-level list: a group-A record whose subject text (dcSubject, dcTermsSubject or the prefLabel of their Concept) holds one of these terms as a whole word is typed aco:AudioManifestation, not mo:MusicalManifestation"
     },
+    "speech_subject_terms": [
+        "Sprechplatte",
+        "Rede",
+        "Predigt",
+        "Lesung",
+        "Hörspiel",
+        "Rezitation",
+        "Sprachaufnahme"
+    ],
     "Muster": {
         "remarks": "This portion is not read",
         "topic": "list of topics to differentiate between musical and non-musical content",

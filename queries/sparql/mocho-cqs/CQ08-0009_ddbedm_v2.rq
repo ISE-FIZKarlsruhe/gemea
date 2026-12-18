@@ -1,0 +1,21 @@
+# E1 batch 2, graph/ddbedm, revision 2. CQ08-0009 "Look for Schiller's Jeanne D'Arc"
+# v1: 0 rows; the title FILTER sat inside GRAPH {}, where the SERVICE variable ?altName is unbound.
+# v2: FILTER moved to the outer group.
+# ddbkg CQ9 (Wikidata Q7226 German alternative labels; DDB title matched on their first 12 characters).
+# The SERVICE block is the ddbkg examples-page query, unchanged (tested there); the DDB side is rewritten for
+# DDB-EDM, which has no fabio classes: records with Schiller (GND 118607626) as creator or contributor, whose
+# title contains the external label (case-insensitive, on this small set only). Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+SELECT ?altName (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  SERVICE <https://query.wikidata.org/sparql> {
+      wd:Q7226 skos:altLabel ?altName FILTER(lang(?altName)="de").
+  }
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?ai { <http://d-nb.info/gnd/118607626> <https://d-nb.info/gnd/118607626> }
+    VALUES ?ap { dc:creator dc:contributor }
+    ?cho ?ap ?ai ; dc:title ?t .
+  }
+  FILTER(CONTAINS(LCASE(STR(?t)), LCASE(SUBSTR(STR(?altName), 1, 12))))
+} GROUP BY ?altName ORDER BY DESC(?records)

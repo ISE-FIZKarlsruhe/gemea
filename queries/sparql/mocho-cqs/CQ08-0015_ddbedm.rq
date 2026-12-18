@@ -1,0 +1,26 @@
+# E1 batch 2, graph/ddbedm. CQ08-0015 "Are there recordings of arias from Puccini's Tosca?"
+# ddbkg CQ15: MusicalItem titled Tosca with creator Puccini; the aria part dropped. Here the same: Puccini
+# (GND 118596942) as agent, title contains Tosca, grouped by edm:type (recordings = SOUND / VIDEO).
+# Agent: dc:creator or dc:contributor, as GND IRI (http/https) or as the literal forms in the Parquet (@zxx).
+# Direct path only; the event path (edm:hasMet -> crm:P11_had_participant) is tested once, in
+# CQ08-0001_ddbedm_event.rq.
+# Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?via ?etype (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ai { <http://d-nb.info/gnd/118596942> <https://d-nb.info/gnd/118596942> }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?al { "Puccini, Giacomo"@zxx
+                 "Giacomo Puccini (Geistige Schöpfung)"@zxx
+                 "Puccini, G."@zxx }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?al BIND("literal" AS ?via) }
+    ?cho dc:title ?t .
+    FILTER(CONTAINS(LCASE(STR(?t)), "tosca"))
+    OPTIONAL { ?cho edm:type ?etype }
+  }
+} GROUP BY ?via ?etype

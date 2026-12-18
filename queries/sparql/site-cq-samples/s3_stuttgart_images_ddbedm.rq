@@ -1,0 +1,17 @@
+# CQ02-0007 "Which objects of media type M are related to place L?", with M = Image and L = Stuttgart, on graph/ddbedm.
+# DDB-EDM gives the media type as the literal edm:type "IMAGE"; the place IRIs are the same as for graph/mocho.
+# Grouped by property: the subject place and the object's own place answer different readings of the question.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?p (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?place { <https://d-nb.info/gnd/4058282-6> <http://d-nb.info/gnd/4058282-6>
+                    <http://sws.geonames.org/2825297> <https://sws.geonames.org/2825297>
+                    <http://www.geonames.org/2825297> <https://www.geonames.org/2825297>
+                    <http://vocab.getty.edu/tgn/7004425> }
+    VALUES ?p { dc:subject dcterms:subject dcterms:spatial edm:currentLocation }
+    ?cho ?p ?place ;
+         edm:type "IMAGE" .
+  }
+} GROUP BY ?p

@@ -1,0 +1,17 @@
+# Which objects have the title Der Zauberberg and the creator Thomas Mann?
+# Counts the records in graph/mocho (the same records transformed to MOCHO v2.0) with Thomas Mann as creator (mocho:hasCreator) or contributor (dcterms:contributor) by his
+# GND IRI (118577166), or by his name where the source gives no identifier, and "Zauberberg" in the title.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX mocho: <https://w3id.org/mocho#>
+PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    { ?cho (mocho:hasCreator|dcterms:contributor) <https://d-nb.info/gnd/118577166> }
+    UNION
+    { ?cho (dc:creator|dc:contributor) "Mann, Thomas"@zxx }
+    ?cho dc:title ?t .
+    FILTER(CONTAINS(STR(?t), "Zauberberg"))
+  }
+}

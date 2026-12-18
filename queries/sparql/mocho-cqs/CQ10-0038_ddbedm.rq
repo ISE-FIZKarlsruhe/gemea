@@ -1,0 +1,11 @@
+# E1 batch 3, graph/ddbedm. CQ10-0038 "Which objects have more than N parts?"
+# N picked from the data: N = 2, as in s6_part_whole_parents_20261207.csv. Parents with more than
+# two records pointing to them by dcterms:isPartOf (IRI parents only), all sectors (graph/ddbedm has no sector).
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT (COUNT(*) AS ?parents) (SUM(?n) AS ?parts) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { SELECT ?parent (COUNT(DISTINCT ?part) AS ?n) WHERE {
+        ?part dcterms:isPartOf ?parent FILTER(isIRI(?parent))
+      } GROUP BY ?parent HAVING (COUNT(DISTINCT ?part) > 2) }
+  }
+}

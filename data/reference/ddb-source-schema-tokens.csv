@@ -1,0 +1,11 @@
+type,token,label
+http://www.lido-schema.org/,lido,DDB XSLT LIDO
+http://www.loc.gov/METS/,mets,DDB XSLT METS
+http://www.loc.gov/MARC21/slim/,marc21,DDB XSLT MARC21
+urn:isbn:1-931666-22-9,ead,DDB XSLT EAD
+http://purl.org/dc/elements/1.1/,dc,DDB XSLT DC
+http://www.europeana.eu/schemas/edm/,edm,DDB XSLT EDM
+http://www.filmstandards.org/schemas/OAI/2.0/oai_dif/,oai-dif,DDB XSLT OAI-DIF
+http://www.rjm.de/denkxweb/denkxml/,denkxml,DDB XSLT DenkXML
+index.meta,indexmeta,DDB XSLT index.meta
+,unknown,"DDB XSLT, schema unknown,"

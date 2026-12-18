@@ -1,0 +1,1045 @@
+{
+  "properties": {
+    "item-id": "QRNTRQOLCNGXXKKAFJK4CDK6UOHCKA64",
+    "dataset-id": "3908475383644641dfCO",
+    "dataset-label": "DAM DC-RDF Migration 2025",
+    "revision-id": "1",
+    "ingest-date": "2025-03-06T08:58:44+0100",
+    "cortex-type": "Kultur",
+    "mapping-version": "5.9",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte006",
+      "",
+      ""
+    ],
+    "provider-name": "Deutsches Architekturmuseum",
+    "provider-europeana-name": "",
+    "provider-parent-id": "",
+    "provider-facebook": "",
+    "provider-twitter": "",
+    "provider-uri": "http://dam-online.de",
+    "provider-email": "",
+    "provider-collection": "",
+    "provider-item-id": "066-006-001",
+    "provider-item-id-type": "",
+    "provider-id": "00006280",
+    "provider-ddb-id": "Z3C5F6OSJ7T2RXD6RH3CQSJZISFAIMZH",
+    "provider-isil": "",
+    "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/00006280.png",
+    "provider-longitude": "8.6768825",
+    "provider-latitude": "50.105076",
+    "provider-state": "Hessen",
+    "provider-parents": {
+      "parents": null
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "A43Q5ER5WKFXGRH3QHYUYGOAIIITNOR6",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/QRNTRQOLCNGXXKKAFJK4CDK6UOHCKA64",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "http://hdl.handle.net/11153/066-006-001",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": {
+          "resource": "http://archiv.dam-online.de/bitstream/11153/066-006-001/2/bitstream",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Deutsches Architekturmuseum"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/Z3C5F6OSJ7T2RXD6RH3CQSJZISFAIMZH",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": null,
+        "aggregator": null,
+        "hasView": null
+      },
+      "WebResource": [
+        {
+          "about": "http://hdl.handle.net/11153/066-006-001",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        },
+        {
+          "about": "http://archiv.dam-online.de/bitstream/11153/066-006-001/2/bitstream",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte006",
+          "notation": "sec_06",
+          "prefLabel": null
+        },
+        {
+          "about": "https://d-nb.info/gnd/4128638-8",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Architekturmodell"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/Z3C5F6OSJ7T2RXD6RH3CQSJZISFAIMZH",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Deutsches Architekturmuseum"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte006",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/118895834",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Peter Eisenman"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "OQGRUGY6BHBMPEYLI6JLA53NLPM6KNUV",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/2064444-9",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Deutsches Architekturmuseum"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "B3UWT3UNPYT7WZUIXRN5IRSFZGJTQ5S4",
+            "$": ""
+          }
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/QRNTRQOLCNGXXKKAFJK4CDK6UOHCKA64",
+        "currentLocation": {
+          "resource": "#/currentLocation/",
+          "lang": null,
+          "$": ""
+        },
+        "hasType": [
+          {
+            "resource": "https://d-nb.info/gnd/4128638-8",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hasMet": [
+          {
+            "resource": "OQGRUGY6BHBMPEYLI6JLA53NLPM6KNUV",
+            "$": ""
+          },
+          {
+            "resource": "HJYNSSYD2NKAQIPO43KRZSPZPRFG2Z23",
+            "$": ""
+          },
+          {
+            "resource": "B3UWT3UNPYT7WZUIXRN5IRSFZGJTQ5S4",
+            "$": ""
+          }
+        ],
+        "edmType": "IMAGE",
+        "creator": [
+          {
+            "resource": "http://d-nb.info/gnd/118895834",
+            "lang": "zxx",
+            "$": "Eisenman, Peter"
+          }
+        ],
+        "identifier": [
+          "Handle: http://hdl.handle.net/11153/066-006-001",
+          "066-006-001"
+        ],
+        "date": [
+          "1987"
+        ],
+        "dcType": {
+          "resource": "https://d-nb.info/gnd/4128638-8",
+          "lang": "ger",
+          "$": "Architekturmodell"
+        },
+        "dcSubject": [
+          {
+            "resource": "https://d-nb.info/gnd/4018118-2",
+            "lang": "zxx",
+            "$": "Frankfurt am Main, Deutschland"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": "ger",
+          "$": "Biozentrum für die Johann-Wolfgang-Goethe-Universität - Modell der Gesamtanlage"
+        },
+        "dcTermsSubject": [
+          {
+            "resource": "https://d-nb.info/gnd/4018118-2",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "spatial": [
+          {
+            "resource": "https://d-nb.info/gnd/4018118-2",
+            "lang": "zxx",
+            "$": "Frankfurt am Main, Deutschland"
+          }
+        ],
+        "isPartOf": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Modellsammlung/Architekturmodelle"
+          }
+        ],
+        "extent": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "27 x 125 x 86 cm"
+          }
+        ],
+        "dcTermSubject": [
+          {
+            "resource": "https://d-nb.info/gnd/4018118-2",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "OQGRUGY6BHBMPEYLI6JLA53NLPM6KNUV",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00012",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null,
+          "occuredAt": null,
+          "P11_had_participant": [
+            {
+              "resource": "http://d-nb.info/gnd/118895834",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        },
+        {
+          "about": "HJYNSSYD2NKAQIPO43KRZSPZPRFG2Z23",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00007",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null,
+          "occuredAt": [
+            {
+              "resource": "IB5KMEPUB2E5MNEMUBMNEO6KZSQKLSLF",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "P11_had_participant": null
+        },
+        {
+          "about": "B3UWT3UNPYT7WZUIXRN5IRSFZGJTQ5S4",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00228",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null,
+          "occuredAt": null,
+          "P11_had_participant": [
+            {
+              "resource": "http://d-nb.info/gnd/2064444-9",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        }
+      ],
+      "Place": [
+        {
+          "about": "https://d-nb.info/gnd/4018118-2",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Frankfurt am Main, Deutschland"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": {
+        "about": "IB5KMEPUB2E5MNEMUBMNEO6KZSQKLSLF",
+        "begin": {
+          "lang": null,
+          "$": "1987"
+        },
+        "end": {
+          "lang": null,
+          "$": "1987"
+        }
+      }
+    }
+  },
+  "indexing-profile": {
+    "item-id": "QRNTRQOLCNGXXKKAFJK4CDK6UOHCKA64",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Frankfurt am Main, Deutschland"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Frankfurt am Main, Deutschland"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Deutsches Architekturmuseum",
+          "Peter Eisenman"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Deutsches Architekturmuseum",
+          "Peter Eisenman"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Deutsches Architekturmuseum",
+          "Peter Eisenman",
+          "Deutsches Architekturmuseum_1_affiliate_fct_involved",
+          "Peter Eisenman_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Deutsches Architekturmuseum",
+          "Peter Eisenman",
+          "Deutsches Architekturmuseum_1_affiliate_fct_involved",
+          "Peter Eisenman_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/118895834",
+          "http://d-nb.info/gnd/2064444-9"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_normdata",
+        "value": [
+          "http://d-nb.info/gnd/118895834",
+          "http://d-nb.info/gnd/2064444-9",
+          "http://d-nb.info/gnd/118895834_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/2064444-9_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Architekturmodell"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Architekturmodell"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Architekturmodell"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Architekturmodell"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_002"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "Deutsches Architekturmuseum"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "Deutsches Architekturmuseum"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/Z3C5F6OSJ7T2RXD6RH3CQSJZISFAIMZH"
+        ]
+      },
+      {
+        "name": "dataprovider_fct",
+        "value": [
+          "Deutsches Architekturmuseum"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_autocomplete",
+        "value": [
+          "Deutsches Architekturmuseum"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/Z3C5F6OSJ7T2RXD6RH3CQSJZISFAIMZH"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_06"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2025-03-06T08:58:44+0100"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "image",
+    "type": "Kultur",
+    "title": "Biozentrum für die Johann-Wolfgang-Goethe-Universität - Modell der Gesamtanlage",
+    "subtitle": "Architekturmodell",
+    "thumbnail": {
+      "href": "760493bd-dcfc-4ef5-8cc6-82fc5bf0ecc8"
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "066-006-001",
+      "label": "Biozentrum für die Johann-Wolfgang-Goethe-Universität - Modell der Gesamtanlage",
+      "title": "Biozentrum für die Johann-Wolfgang-Goethe-Universität - Modell der Gesamtanlage",
+      "subtitle": "Architekturmodell",
+      "rights": "",
+      "metdata-rights": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+      "origin": "http://hdl.handle.net/11153/066-006-001",
+      "category": "Kultur",
+      "media": "image",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/"
+      },
+      "institution": {
+        "id": "Z3C5F6OSJ7T2RXD6RH3CQSJZISFAIMZH",
+        "url": "http://dam-online.de",
+        "name": "Deutsches Architekturmuseum",
+        "logo-institution-ddbid": "Z3C5F6OSJ7T2RXD6RH3CQSJZISFAIMZH"
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_mus_neu_020",
+              "name": "Objektbezeichnung",
+              "value": [
+                {
+                  "content": "Architekturmodell",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_230",
+              "name": "Bezug (wo)",
+              "value": [
+                {
+                  "content": "Frankfurt am Main, Deutschland",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Geistige Schöpfung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Eisenman, Peter",
+                  "resource": "https://d-nb.info/gnd/118895834",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Herstellung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "1987",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Veröffentlichung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Deutsches Architekturmuseum",
+                  "resource": "https://d-nb.info/gnd/2064444-9",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_450",
+              "name": "Sammlung",
+              "value": [
+                {
+                  "content": "Modellsammlung/Architekturmodelle",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_009",
+              "name": "Umfang",
+              "value": [
+                {
+                  "content": "27 x 125 x 86 cm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_060",
+              "name": "Material/Technik",
+              "value": [
+                {
+                  "content": "Holz, Blumendraht farbig gefasst auf Holzsockel",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_013",
+              "name": "Identifier",
+              "value": [
+                {
+                  "content": "066-006-001",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_013f",
+              "name": "Handle",
+              "value": [
+                {
+                  "content": "http://hdl.handle.net/11153/066-006-001",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Biozentrum für die Johann-Wolfgang-Goethe-Universität - Modell der Gesamtanlage",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "begin_time",
+              "name": "Anfang",
+              "value": [
+                {
+                  "content": "725373",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "end_time",
+              "name": "Ende",
+              "value": [
+                {
+                  "content": "725737",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Biozentrum für die Johann-Wolfgang-Goethe-Universität - Modell der Gesamtanlage",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_003",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "3908475383644641dfCO",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "DAM DC-RDF Migration 2025",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "3908508715332038sguE",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "00006280",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "5.9",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "dc_rdf",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://purl.org/dc/elements/1.1/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "QRNTRQOLCNGXXKKAFJK4CDK6UOHCKA64",
+      "record": {
+        "ref": "QRNTRQOLCNGXXKKAFJK4CDK6UOHCKA64",
+        "href": "/items/QRNTRQOLCNGXXKKAFJK4CDK6UOHCKA64/source/record",
+        "type": "http://purl.org/dc/elements/1.1/",
+        "id": null
+      }
+    }
+  },
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "760493bd-dcfc-4ef5-8cc6-82fc5bf0ecc8",
+        "name": "Biozentrum für die Johann-Wolfgang-Goethe-Universität - Modell der Gesamtanlage",
+        "name2": "Urheber*in: Eisenman, Peter / Fotograf*in: DAM / Rechtewahrnehmung: © DAM und Peter Eisenman",
+        "name3": null,
+        "kind": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "http://archiv.dam-online.de/bitstream/11153/066-006-001/2/bitstream",
+        "license_group": "rights_003"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

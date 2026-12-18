@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # adds scripts/ to
 from transform.constants import CONFIG_DIR
 from transform.loaders import (
     load_class_prop_alignment, load_lido_event_types,
-    load_htype_map, load_mediatype_class, load_audio_type2class,
+    load_htype_map, load_mediatype_class, load_audio_type2class, load_speech_subject_terms,
 )
 from transform.transform import transform_record
 
@@ -37,6 +37,7 @@ def main() -> None:
     htype_map           = load_htype_map(_CONFIG / "lookup_htype_doco_rico.csv")
     mediatype_class_map = load_mediatype_class(_CONFIG / "lookup_mediatype_class.csv")
     audio_type2class    = load_audio_type2class(_CONFIG / "audio_type2class.json")
+    speech_terms        = load_speech_subject_terms(_CONFIG / "audio_type2class.json")
 
     for name in _FIXTURE_NAMES:
         in_path  = _FIXTURES / f"{name}.json"
@@ -48,7 +49,7 @@ def main() -> None:
         streams, _werk, _dispatch, _pred = transform_record(
             record, None,
             mediatype_class_map, htype_map, audio_type2class,
-            class_prop_align, lido_dispatch,
+            class_prop_align, lido_dispatch, speech_terms=speech_terms,
         )
 
         with open(out_path, "w", encoding="utf-8") as f:

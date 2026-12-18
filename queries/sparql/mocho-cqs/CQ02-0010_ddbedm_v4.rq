@@ -1,0 +1,16 @@
+# E1 pilot, graph/ddbedm, revision 4 of CQ02-0010 (v3: HTTP 504, 2026-12-08).
+# Change: v2's shape (ran in 0.3 s) with edm:hasType in place of dc:type; v3's UNION of a per-predicate branch and a
+# property-path branch is dropped. The Parquet holds every dc:type "Reisebericht" record among the 2079 edm:hasType
+# ones (e1_reisebericht_type_properties_20261202.csv), so this count is also the count over either predicate, and it
+# reads the same predicate as CQ02-0010_mocho_v2 (123).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?ty { <http://d-nb.info/gnd/4076645-7> <https://d-nb.info/gnd/4076645-7> }
+    ?cho edm:hasType ?ty .
+    { ?cho dc:date ?d } UNION { ?cho dcterms:issued ?d }
+    FILTER(REGEX(STR(?d), "(^|\\D)16\\d\\d(\\D|$)"))
+  }
+}

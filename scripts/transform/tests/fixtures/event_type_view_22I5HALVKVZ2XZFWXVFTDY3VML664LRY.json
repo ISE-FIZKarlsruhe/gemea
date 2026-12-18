@@ -1,0 +1,1240 @@
+{
+  "properties": {
+    "item-id": "22I5HALVKVZ2XZFWXVFTDY3VML664LRY",
+    "dataset-id": "2173834104634062sqCf",
+    "dataset-label": "Gesamtlieferung – LIDO",
+    "revision-id": "14",
+    "ingest-date": "2023-11-09T12:32:32+0100",
+    "cortex-type": "Kultur",
+    "mapping-version": "4.26",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "provider-name": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum",
+    "provider-europeana-name": "",
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte006",
+      "",
+      ""
+    ],
+    "provider-parent-id": "00012362",
+    "provider-facebook": "",
+    "provider-twitter": "",
+    "provider-uri": "http://www.goethehaus-frankfurt.de",
+    "provider-email": "",
+    "provider-collection": "",
+    "provider-item-id": "DE-MUS-046417/70310",
+    "provider-item-id-type": "",
+    "provider-id": "99900860",
+    "provider-ddb-id": "YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+    "provider-isil": "",
+    "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/99900860.png",
+    "provider-longitude": "8.6776257",
+    "provider-latitude": "50.1114425",
+    "provider-state": "Hessen",
+    "provider-parents": {
+      "parents": [
+        {
+          "provider-name": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum",
+          "domains": [
+            "http://ddb.vocnet.org/sparte/sparte006",
+            "",
+            ""
+          ],
+          "provider-parent-id": "",
+          "provider-uri": "http://www.goethehaus-frankfurt.de",
+          "provider-email": "",
+          "provider-collection": "",
+          "provider-item-id-type": "",
+          "provider-id": "00012362",
+          "provider-ddb-id": "6MZ5APQTMS5AH2UGHRWBKVAOZ7LSCCMS",
+          "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/00012362.png",
+          "provider-longitude": "8.6775836",
+          "provider-latitude": "50.1113392",
+          "aggregator": false
+        }
+      ]
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "UXRC67GCD2IOMEYQQVLO7SMSEGMQ3D7Y",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/22I5HALVKVZ2XZFWXVFTDY3VML664LRY",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "https://hessen.museum-digital.de/object/70310",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": {
+          "resource": "https://hessen.museum-digital.de/data/hessen/images/1/70310-iv-01620/marmorbueste_des_friedric/marmorbueste-des-friedrich-von-schiller-70310.jpg",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "WebResource": {
+        "about": "https://hessen.museum-digital.de/data/hessen/images/1/70310-iv-01620/marmorbueste_des_friedric/marmorbueste-des-friedrich-von-schiller-70310.jpg",
+        "type": {
+          "resource": "http://ddb.vocnet.org/medientyp/mt002",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "lang": null,
+          "$": ""
+        },
+        "creator": null
+      },
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte006",
+          "notation": "sec_06",
+          "prefLabel": null
+        },
+        {
+          "about": "3UGG3ZJKFKY6JVQH4RP3443JNJKD2XSX",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Plastik"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": [
+            {
+              "resource": "http://www.deutsche-digitale-bibliothek.de/organization/6MZ5APQTMS5AH2UGHRWBKVAOZ7LSCCMS",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/6MZ5APQTMS5AH2UGHRWBKVAOZ7LSCCMS",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/118607626",
+          "prefLabel": [
+            {
+              "lang": "ger",
+              "$": "Friedrich Schiller"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/117113670",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Theodor Wagner"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/118678809",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Johann Heinrich von Dannecker"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        }
+      ],
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/22I5HALVKVZ2XZFWXVFTDY3VML664LRY",
+        "currentLocation": {
+          "resource": "MJAGY57VRJTSRGTE2GTOBADK2Z3SF5E6",
+          "lang": null,
+          "$": ""
+        },
+        "hasType": {
+          "resource": "3UGG3ZJKFKY6JVQH4RP3443JNJKD2XSX",
+          "lang": null,
+          "$": ""
+        },
+        "hasMet": {
+          "resource": "P2P367WRGXA7RQIYK4N7WN6YN34JZTHR",
+          "$": ""
+        },
+        "edmType": "IMAGE",
+        "dcType": {
+          "resource": null,
+          "lang": "ger",
+          "$": "Plastik"
+        },
+        "dcSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/118607626",
+            "lang": "ger",
+            "$": "Friedrich Schiller"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": "ger",
+          "$": "Marmorbüste des Friedrich von Schiller"
+        },
+        "dcTermsSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/118607626",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "dcTermSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/118607626",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "IZV6LSB4V5PLKAGMZPHVHSYAZFU3YPPA",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00003",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null
+        },
+        {
+          "about": "P2P367WRGXA7RQIYK4N7WN6YN34JZTHR",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00003",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null
+        }
+      ],
+      "Place": [
+        {
+          "about": "MJAGY57VRJTSRGTE2GTOBADK2Z3SF5E6",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "ger",
+              "$": "Frankfurt am Main"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "isPartOf": null
+        }
+      ]
+    }
+  },
+  "indexing-profile": {
+    "item-id": "22I5HALVKVZ2XZFWXVFTDY3VML664LRY",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Frankfurt am Main"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Frankfurt am Main"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Johann Heinrich von Dannecker",
+          "Theodor Wagner",
+          "Friedrich Schiller"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Johann Heinrich von Dannecker",
+          "Theodor Wagner",
+          "Friedrich Schiller"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Johann Heinrich von Dannecker",
+          "Theodor Wagner",
+          "Friedrich Schiller",
+          "Johann Heinrich von Dannecker_1_affiliate_fct_involved",
+          "Theodor Wagner_1_affiliate_fct_involved",
+          "Friedrich Schiller_1_affiliate_fct_subject"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Johann Heinrich von Dannecker",
+          "Theodor Wagner",
+          "Friedrich Schiller",
+          "Johann Heinrich von Dannecker_1_affiliate_fct_involved",
+          "Theodor Wagner_1_affiliate_fct_involved",
+          "Friedrich Schiller_1_affiliate_fct_subject"
+        ]
+      },
+      {
+        "name": "affiliate_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/117113670",
+          "http://d-nb.info/gnd/118678809",
+          "http://d-nb.info/gnd/118607626"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_normdata",
+        "value": [
+          "http://d-nb.info/gnd/117113670",
+          "http://d-nb.info/gnd/118678809",
+          "http://d-nb.info/gnd/118607626",
+          "http://d-nb.info/gnd/117113670_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/118678809_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/118607626_1_affiliate_fct_subject"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Plastik"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Plastik"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Plastik"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Plastik"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_002"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum",
+          "Freies Deutsches Hochstift / Frankfurter Goethe-Museum"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum",
+          "Freies Deutsches Hochstift / Frankfurter Goethe-Museum"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+          "http://www.deutsche-digitale-bibliothek.de/organization/6MZ5APQTMS5AH2UGHRWBKVAOZ7LSCCMS"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_06"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2023-11-09T12:32:32+0100"
+        ]
+      }
+    ]
+  },
+  "view": {
+    "item": {
+      "identifier": "DE-MUS-046417/70310",
+      "label": "Marmorbüste des Friedrich von Schiller",
+      "title": "Marmorbüste des Friedrich von Schiller",
+      "subtitle": "Plastik",
+      "rights": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum",
+      "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "https://hessen.museum-digital.de/object/70310",
+      "category": "Kultur",
+      "media": "image",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "institution": {
+        "id": "YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+        "url": "http://www.goethehaus-frankfurt.de",
+        "name": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum",
+        "logo-institution-ddbid": "YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS"
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_mus_neu_020",
+              "name": "Objekt Bezeichnung",
+              "value": [
+                {
+                  "content": "Plastik",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_490",
+              "name": "Provenienz",
+              "value": [
+                {
+                  "content": "Bis Herbst 1914 Britischer Offizier in Leipzig [1] Herbst 1914 Auktion in Leipzig, Augustusplatz [2] Herbst 1914 Frau Heinz Finné, Leipzig, erworben auf der Auktion in Leipzig [3] 4/1934 Freies Deutsches Hochstift/Frankfurter Goethe-Museum, erworben vom Ehepaar Heinz Finné, Frankfurt, für 600 RM. [4] [1] Inventarakte: Nach Angabe der Verkäufer. Der Name des Britischen Offiziers konnte nicht ermittelt werden. [2] Inventarakte: Nach Angabe der Verkäufer. Der Name des Auktionshauses und das genaue Auktionsdatum konnten nicht festgestellt werden. [3] Inventarakte: Nach Angabe der Verkäufer. Der Name Finné oder Finé konnte 1914 im Adreßbuch Leipzig nicht nachgewiesen werden. [4] Inventarakte. 1937 wurde ihm der Betrag von 150 RM nachvergütet, da er in finanzieller Not war und man seinerzeit davon ausging, dass es sich um eine Arbeit von Dannecker handeln könnte. Provenienzbewertung: Grün: Provenienz unproblematisch",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_060",
+              "name": "Material/Technik",
+              "value": [
+                {
+                  "content": "Carrara Marmor",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_070",
+              "name": "Maße",
+              "value": [
+                {
+                  "content": "62,0 x 41,0 x 95,0 cm (H x B x U)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Herstellung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Theodor Wagner (1800-1880) (?)",
+                  "resource": "http://d-nb.info/gnd/117113670",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "Vor 1914 (?)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_460",
+              "name": "(Beschreibung)",
+              "value": [
+                {
+                  "content": "Hergestellt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Geistige Schöpfung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Johann Heinrich von Dannecker (1758-1841)",
+                  "resource": "http://d-nb.info/gnd/118678809",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "1794",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_220",
+              "name": "Bezug (wer)",
+              "value": [
+                {
+                  "content": "Friedrich Schiller (1759-1805)",
+                  "resource": "http://d-nb.info/gnd/118607626",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_330",
+              "name": "Verwandtes Objekt/Literatur",
+              "value": [
+                {
+                  "content": "<a href=\"https://www.lostart.de/Webs/DE/LostArt/Index.html\">Lost Art Internet Database</a>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "<a href=\"https://www.kulturgutverluste.de/de\">Deutsches Zentrum Kulturgutverluste</a>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_400",
+              "name": "Standort",
+              "value": [
+                {
+                  "content": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum, Frankfurt am Main",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_410",
+              "name": "Inventarnummer",
+              "value": [
+                {
+                  "content": "IV-01620",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_450",
+              "name": "Sammlung",
+              "value": [
+                {
+                  "content": "Kunstsammlungen",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Marmorbüste des Friedrich von Schiller",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Bis Herbst 1914 Britischer Offizier in Leipzig [1] Herbst 1914 Auktion in Leipzig, Augustusplatz [2] Herbst 1914 Frau Heinz Finné, Leipzig, erworben auf der Auktion in Leipzig [3] 4/1934 Freies Deutsches Hochstift/Frankfurter Goethe-Museum, erworben vom Ehepaar Heinz Finné, Frankfurt, für 600 RM. [4] [1] Inventarakte: Nach Angabe der Verkäufer. Der Name des Britischen Offiziers konnte nicht ermittelt werden. [2] Inventarakte: Nach Angabe der Verkäufer. Der Name des Auktionshauses und das genaue Auktionsdatum konnten nicht festgestellt werden. [3] Inventarakte: Nach Angabe der Verkäufer. Der Name Finné oder Finé konnte 1914 im Adreßbuch Leipzig nicht nachgewiesen werden. [4] Inventarakte. 1937 wurde ihm der Betrag von 150 RM nachvergütet, da er in finanzieller Not war und man seinerzeit davon ausging, dass es sich um eine Arbeit von Dannecker handeln könnte. Provenienzbewertung: Grün: Provenienz unproblematisch",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner (1800-1880) (?)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich von Dannecker (1758-1841)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Wagner, Theodor",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "アルフレート・ケルナー",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Theodor Wagner",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Dannecker, Johann Heinrich von",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich von Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich von Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich von Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich von Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich von Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Даннекер, Иоганн Генрих фон",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Johann Heinrich Dannecker",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Friedrich Schiller (1759-1805)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_002",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "2173834104634062sqCf",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "Gesamtlieferung – LIDO",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "53328696512366903cKsn",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "99900860",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "4.26",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "lido",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://www.lido-schema.org/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "preview": {
+    "media": "image",
+    "type": "Kultur",
+    "title": "Marmorbüste des Friedrich von Schiller",
+    "subtitle": "Plastik",
+    "thumbnail": {
+      "href": "6890bb7c-88af-48f4-8bff-9591e398a5d1"
+    }
+  },
+  "source": null,
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "6890bb7c-88af-48f4-8bff-9591e398a5d1",
+        "name": "Marmorbüste des Friedrich von Schiller",
+        "name2": null,
+        "name3": null,
+        "kind": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "https://hessen.museum-digital.de/data/hessen/images/1/70310-iv-01620/marmorbueste_des_friedric/marmorbueste-des-friedrich-von-schiller-70310.jpg",
+        "license_group": "rights_002"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

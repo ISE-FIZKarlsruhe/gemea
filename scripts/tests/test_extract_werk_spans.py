@@ -176,6 +176,58 @@ def test_chunk_lines_keep_linked_groups_in_input_order(rule):
     assert len(lines[0]["title_spans"]) == len(lines[0]["span_sources"])
 
 
+def test_chunk_lines_take_a_given_type_group_instead_of_computing_it(rule):
+    # The transform's staging table carries the type group, not htype and dc:type (staging_input.py).
+    rows = [{**dict(zip(spans.COLUMNS, ("st1", "Lieder ohne Worte", "", "", "", [], []))), "type_group": "music"},
+            {**dict(zip(spans.COLUMNS, ("st2", "Ohne Gruppe", "", "", "", [], []))), "type_group": ""}]  # fmt: skip
+
+    lines = spans.chunk_lines(rows, rule, None, 2)
+
+    assert [(line["obj_id"], line["type_group"]) for line in lines] == [("st1", "music")]
+
+
+def test_reader_passes_a_type_group_column_through(tmp_path):
+    path = tmp_path / "staged.parquet"
+    write_parquet(path, ROWS[:1])
+    table = pq.read_table(path)
+    pq.write_table(table.append_column("type_group", pa.array(["multivolume"], pa.string())), path)
+
+    rows = next(spans.read_chunks(path, 10, None))
+
+    assert rows[0]["type_group"] == "multivolume"
+
+
+def test_reader_and_line_pass_sector_and_has_type_through(tmp_path, rule):
+    path = tmp_path / "staged.parquet"
+    write_parquet(path, ROWS[:1])
+    table = pq.read_table(path).append_column("sector", pa.array([1], pa.int32()))
+    pq.write_table(table.append_column("has_type", pa.array([["Text", "Theaterzettel"]], pa.list_(pa.string()))), path)
+
+    row = next(spans.read_chunks(path, 10, None))[0]
+    line = spans.record_line(row, "work", rule, None)
+
+    assert (line["sector"], line["has_type"]) == (1, ["Text", "Theaterzettel"])
+
+
+def test_line_without_sector_or_has_type_gets_null_and_empty(rule):
+    line = spans.record_line({"obj_id": "X", "title": "Faust"}, "work", rule, None)
+
+    assert (line["sector"], line["has_type"]) == (None, [])
+    assert (line["dc_issued"], line["dc_date"]) == ([], [])
+
+
+def test_reader_and_line_pass_dates_through_in_delivery_order(tmp_path, rule):
+    path = tmp_path / "dated.parquet"
+    write_parquet(path, ROWS[:1])
+    table = pq.read_table(path).append_column("dc_date", pa.array([["1832", "um 1830"]], pa.list_(pa.string())))
+    pq.write_table(table.append_column("dc_issued", pa.array([["1832"]], pa.list_(pa.string()))), path)
+
+    row = next(spans.read_chunks(path, 10, None))[0]
+    line = spans.record_line(row, "work", rule, None)
+
+    assert (line["dc_issued"], line["dc_date"]) == (["1832"], ["1832", "um 1830"])
+
+
 def test_chunk_lines_without_tagger_leave_flair_empty(rule):
     rows = [dict(zip(spans.COLUMNS, ROWS[5]))]
 

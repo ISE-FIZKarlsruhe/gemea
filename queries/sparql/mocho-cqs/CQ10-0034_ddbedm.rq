@@ -1,0 +1,12 @@
+# E1 batch 3, graph/ddbedm. CQ10-0034 "Which accessories belong to musical instrument X?"
+# Instrument X as in CQ10-0016 (record 6/22IHPHQJF3RXWKOP3KJ4Z2FMX5UDVMVD). Accessories = records that are part of it
+# (dcterms:isPartOf X) or that it has as parts (dcterms:hasPart). None of 10,064 Museum instrument records is in a
+# part-whole link (s6_part_whole_signals_20261207.csv), so 0 is expected.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?rel (COUNT(DISTINCT ?part) AS ?parts) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?part dcterms:isPartOf <http://www.deutsche-digitale-bibliothek.de/item/22IHPHQJF3RXWKOP3KJ4Z2FMX5UDVMVD> BIND("isPartOf X" AS ?rel) }
+    UNION
+    { <http://www.deutsche-digitale-bibliothek.de/item/22IHPHQJF3RXWKOP3KJ4Z2FMX5UDVMVD> dcterms:hasPart ?part BIND("X hasPart" AS ?rel) }
+  }
+} GROUP BY ?rel

@@ -4,10 +4,15 @@
 # Usage:     bash scripts/transform/run/run-transform-sector.sh [OPTIONS]
 #              --sector SECTOR    SQLite stem, e.g. s2          (default: s2)
 #              --sqlite-dir DIR   Directory with <sector>.sqlite (default: /data/gemea/sqlite)
-#              --scripts-dir DIR  Path to gemea/scripts/ (holds the transform package; default: the scripts/ folder above this script)
+#              --scripts-dir DIR  Path to gemea/scripts/ (holds the transform package; default: the scripts/ folder that holds this script)
 #              --version VER      Output version tag              (default: YYYYMMDD today)
 #              --workers N        Parallel worker count           (default: 50; 5 in --test mode)
 #              --prov-db FILE     Path to prov.duckdb from prescan (optional; passed to each worker)
+#              --agent-links FILE Agent link table DuckDB (optional; passed to each worker; must open read-only
+#                                 with this script's Python duckdb, else exit 1 before any worker starts)
+#              --pt-cho-links FILE PhysicalThing → CHO link table CSV (optional; passed to each worker)
+#              --agent-uris FILE  Agent label set DuckDB from phase 0, table agent_labels(uri, label) (optional;
+#                                 passed to each worker; agent_labels must be readable and not empty, else exit 1)
 #              --merge            Merge stats + werk_staging after workers finish (default: off)
 #              --merge-all        Merge stats + werk_staging + .nq after workers finish
 #              --output-dir DIR   Override output directory (default: derived from mode)
@@ -28,10 +33,13 @@ set -euo pipefail
 # ── Defaults ──────────────────────────────────────────────────────────────────
 SECTOR=s2
 SQLITE_DIR=/data/gemea/sqlite
-SCRIPTS_DIR="$(cd "$(dirname "$0")/../.." && pwd)"   # scripts/transform/run/ → scripts/
+SCRIPTS_DIR=$(cd "$(dirname "$0")/../.." && pwd)
 VERSION=$(date '+%Y%m%d')
 WORKERS=50
 PROV_DB=""
+AGENT_LINKS=""
+PT_CHO_LINKS=""
+AGENT_URIS=""
 MERGE=true
 MERGE_ALL=false
 TEST=false
@@ -46,6 +54,9 @@ while [[ $# -gt 0 ]]; do
     --version)    VERSION="$2";     shift 2 ;;
     --workers)    WORKERS="$2";     shift 2 ;;
     --prov-db)    PROV_DB="$2";     shift 2 ;;
+    --agent-links)  AGENT_LINKS="$2";  shift 2 ;;
+    --pt-cho-links) PT_CHO_LINKS="$2"; shift 2 ;;
+    --agent-uris)   AGENT_URIS="$2";   shift 2 ;;
     --merge)       MERGE=true;        shift 1 ;;
     --merge-all)   MERGE_ALL=true;   shift 1 ;;
     --test)        TEST=true;        shift 1 ;;
@@ -77,13 +88,59 @@ if [[ "$TEST" == "true" ]]; then
 else
   [[ -f "$DB" ]]    || { echo "ERROR: SQLite not found: $DB" >&2; exit 1; }
 fi
+# absolute path of an existing file: every worker runs `cd "$SCRIPTS_DIR"` first
+abs_file() {
+  echo "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+}
 if [[ -n "$PROV_DB" ]]; then
   [[ -f "$PROV_DB" ]] || { echo "ERROR: prov-db not found: $PROV_DB" >&2; exit 1; }
+  PROV_DB=$(abs_file "$PROV_DB")
+fi
+if [[ -n "$AGENT_LINKS" ]]; then
+  [[ -f "$AGENT_LINKS" ]] || { echo "ERROR: agent-links not found: $AGENT_LINKS" >&2; exit 1; }
+  AGENT_LINKS=$(abs_file "$AGENT_LINKS")
+fi
+if [[ -n "$PT_CHO_LINKS" ]]; then
+  [[ -f "$PT_CHO_LINKS" ]] || { echo "ERROR: pt-cho-links not found: $PT_CHO_LINKS" >&2; exit 1; }
+  PT_CHO_LINKS=$(abs_file "$PT_CHO_LINKS")
+fi
+if [[ -n "$AGENT_URIS" ]]; then
+  [[ -f "$AGENT_URIS" ]] || { echo "ERROR: agent-uris not found: $AGENT_URIS" >&2; exit 1; }
+  AGENT_URIS=$(abs_file "$AGENT_URIS")
 fi
 $PYTHON -c "import duckdb" 2>/dev/null \
   || { echo "ERROR: duckdb not available in Python environment — werk_staging will not be written." >&2
        echo "       Fix: $PYTHON -m pip install duckdb" >&2
        exit 1; }
+if [[ -n "$AGENT_LINKS" ]]; then
+  # the bare `wait` below ignores worker exit codes: a table this duckdb cannot read would end in "Done"
+  if ! err=$($PYTHON -c 'import sys, duckdb; duckdb.connect(sys.argv[1], read_only=True).close()' \
+             "$AGENT_LINKS" 2>&1); then
+    echo "ERROR: agent-links $AGENT_LINKS cannot be opened read-only by $PYTHON's duckdb:" >&2
+    echo "$err" | tail -1 >&2
+    echo "       Fix: build the table with the duckdb version of this venv" >&2
+    exit 1
+  fi
+fi
+if [[ -n "$AGENT_URIS" ]]; then
+  # an open is not enough: any DuckDB file opens (e.g. prov.duckdb next to agent_labels.duckdb)
+  if ! out=$($PYTHON -c 'import sys, duckdb
+con = duckdb.connect(sys.argv[1], read_only=True)
+print(con.execute("SELECT count(*) FROM agent_labels").fetchone()[0])
+con.close()' "$AGENT_URIS" 2>&1); then
+    echo "ERROR: agent-uris $AGENT_URIS: table agent_labels cannot be read by $PYTHON's duckdb:" >&2
+    # duckdb's message is not the last line: a catalog error ends with the query and a ^ pointer
+    { echo "$out" | grep -m1 -E 'Error|Exception' || echo "$out" | tail -1; } >&2
+    echo "       Fix: pass the agent_labels.duckdb that phase 0 wrote" >&2
+    exit 1
+  fi
+  n_labels=$(echo "$out" | tail -1)
+  if ! [[ "$n_labels" =~ ^[0-9]+$ ]] || [[ "$n_labels" -eq 0 ]]; then
+    echo "ERROR: agent-uris $AGENT_URIS: table agent_labels is empty (count: $n_labels)" >&2
+    echo "       Fix: rerun phase 0 so that it writes the agent label set" >&2
+    exit 1
+  fi
+fi
 mkdir -p "$OUT" "$OUT/nq" \
   || { echo "ERROR: cannot create output directory: $OUT" >&2; exit 1; }
 
@@ -99,7 +156,10 @@ if [[ "$TEST" == "true" ]]; then
   echo "  JSONL   = $JSONL"
   echo "  OUT     = $OUT"
 
-  PROV_ARG=(); [[ -n "$PROV_DB" ]] && PROV_ARG=(--prov-db "$PROV_DB")
+  WORKER_EXTRA=(); [[ -n "$PROV_DB" ]] && WORKER_EXTRA=(--prov-db "$PROV_DB")
+  [[ -n "$AGENT_LINKS" ]]  && WORKER_EXTRA+=(--agent-links "$AGENT_LINKS")
+  [[ -n "$PT_CHO_LINKS" ]] && WORKER_EXTRA+=(--pt-cho-links "$PT_CHO_LINKS")
+  [[ -n "$AGENT_URIS" ]]   && WORKER_EXTRA+=(--agent-uris "$AGENT_URIS")
   for chunk in "$CHUNK_DIR"/chunk_*; do
     CHUNK_TOTAL=$(wc -l < "$chunk")
     (
@@ -114,7 +174,7 @@ if [[ "$TEST" == "true" ]]; then
         --htype     "$CFG/lookup_htype_doco_rico.csv" \
         --mediatype "$CFG/lookup_mediatype_class.csv" \
         --audio     "$CFG/audio_type2class.json" \
-        ${PROV_ARG[@]+"${PROV_ARG[@]}"}
+        ${WORKER_EXTRA[@]+"${WORKER_EXTRA[@]}"}
     ) &
   done
 else
@@ -126,8 +186,14 @@ else
   echo "  OUT     = $OUT"
   echo "  VERSION = $VERSION"
   [[ -n "$PROV_DB" ]] && echo "  PROV_DB = $PROV_DB"
+  [[ -n "$AGENT_LINKS" ]]  && echo "  AGENT_LINKS  = $AGENT_LINKS"
+  [[ -n "$PT_CHO_LINKS" ]] && echo "  PT_CHO_LINKS = $PT_CHO_LINKS"
+  [[ -n "$AGENT_URIS" ]]   && echo "  AGENT_URIS   = $AGENT_URIS"
 
-  PROV_ARG=(); [[ -n "$PROV_DB" ]] && PROV_ARG=(--prov-db "$PROV_DB")
+  WORKER_EXTRA=(); [[ -n "$PROV_DB" ]] && WORKER_EXTRA=(--prov-db "$PROV_DB")
+  [[ -n "$AGENT_LINKS" ]]  && WORKER_EXTRA+=(--agent-links "$AGENT_LINKS")
+  [[ -n "$PT_CHO_LINKS" ]] && WORKER_EXTRA+=(--pt-cho-links "$PT_CHO_LINKS")
+  [[ -n "$AGENT_URIS" ]]   && WORKER_EXTRA+=(--agent-uris "$AGENT_URIS")
   for i in $(seq 0 $((WORKERS - 1))); do
     OFFSET=$(( i * CHUNK ))
     (
@@ -144,7 +210,7 @@ else
         --htype     "$CFG/lookup_htype_doco_rico.csv" \
         --mediatype "$CFG/lookup_mediatype_class.csv" \
         --audio     "$CFG/audio_type2class.json" \
-        ${PROV_ARG[@]+"${PROV_ARG[@]}"}
+        ${WORKER_EXTRA[@]+"${WORKER_EXTRA[@]}"}
     ) &
   done
 fi

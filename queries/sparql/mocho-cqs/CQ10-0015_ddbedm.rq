@@ -1,0 +1,12 @@
+# E1 batch 3, graph/ddbedm. CQ10-0015 "Which objects are made of clay?"
+# No template fits; material sits in dc:format. The eight most frequent clay values
+# (literal, with their tags) and GND 4185646-6 Ton (e1_cq10_batch_authorities_20261212.csv: 32,579 record-value pairs over all clay values).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?m { "Ton (Material)"@ger "Ton (Material/Technik)"@ger "Ton, gebrannt (Material/Technik)"@ger "Ton, Glasur (Material/Technik)"@ger "Ton (Material)" "Ton (gebrannt: Keramik) (Material)"@ger "Ton (Material/Technik)" "Ton, bemalt (Material/Technik)"@ger }
+      ?cho dc:format ?m BIND("literal" AS ?via) }
+    UNION
+    { VALUES ?mi { <http://d-nb.info/gnd/4185646-6> <https://d-nb.info/gnd/4185646-6> } ?cho dc:format ?mi BIND("iri" AS ?via) }
+  }
+} GROUP BY ?via

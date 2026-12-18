@@ -1,0 +1,15 @@
+# E1 batch 1, graph/ddbedm. CQ02-0001 "Which objects belong to a personal costume collection?" (part-whole)
+# DDB-EDM has no collection node (collection_membership_signals_20261207.csv): membership is dcterms:isPartOf, to a
+# literal or to a parent record. Read as: the literal, or the parent's title, names a costume collection ("Kostüm",
+# "Tracht"). The Parquet finds few such values (e1_cq02_batch_labels_20261211.csv, terms "CQ02-0001 costume …"); the
+# portal's "Sammlung" field, where collection names mostly sit, is not in the KG. "Personal" is not tested.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?cho dcterms:isPartOf ?c FILTER(isLiteral(?c)) BIND(STR(?c) AS ?name) BIND("isPartOf literal" AS ?via) }
+    UNION
+    { ?cho dcterms:isPartOf ?parent . ?parent dc:title ?t BIND(STR(?t) AS ?name) BIND("parent title" AS ?via) }
+    FILTER(CONTAINS(?name, "Kostüm") || CONTAINS(?name, "kostüm") || CONTAINS(?name, "Tracht"))
+  }
+} GROUP BY ?via

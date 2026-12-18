@@ -20,17 +20,23 @@ TABLES_SHA256 = hashlib.sha256(
 ).hexdigest()
 
 OBJ_A, OBJ_B, OBJ_C, OBJ_D, OBJ_E = ("A" * 32, "B" * 32, "C" * 32, "D" * 32, "E" * 32)
-# Work 1 is reached from both paths; rule-span has 3 rows and 3 Works, model-span 1 row and 1 Work.
+# Work 1 is reached from both paths (A "work" by rule, B "music" by Flair, so it gets two classes);
+# rule-span has 3 rows and 3 Works, model-span 1 row and 1 Work.
 LINKS = [
-    {"obj_id": OBJ_A, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/1", "matched_span_source": "isbd_title"},
-    {"obj_id": OBJ_B, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/1", "matched_span_source": "flair"},
-    {"obj_id": OBJ_C, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/2-X", "matched_span_source": "volume_rule"},
-    {"obj_id": OBJ_D, "status": "no_candidate", "gnd_uri": "", "matched_span_source": ""},
-    {"obj_id": OBJ_E, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/3", "matched_span_source": "isbd_other_title"},
+    {"obj_id": OBJ_A, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/1", "matched_span_source": "isbd_title",
+     "type_group": "work"},
+    {"obj_id": OBJ_B, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/1", "matched_span_source": "flair",
+     "type_group": "music"},
+    {"obj_id": OBJ_C, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/2-X", "matched_span_source": "volume_rule",
+     "type_group": "libretto"},
+    {"obj_id": OBJ_D, "status": "no_candidate", "gnd_uri": "", "matched_span_source": "", "type_group": ""},
+    {"obj_id": OBJ_E, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/3", "matched_span_source": "isbd_other_title",
+     "type_group": "song"},
 ]
-RULE_SPAN_TRIPLES = 3 * 2 + 3 * 3
-MODEL_SPAN_TRIPLES = 1 * 2 + 1 * 3
-DISTINCT_TRIPLES = 4 * 2 + 3 * 3
+# Per graph: one link triple per row; per Work mocho:Work + skos:exactMatch; one class triple per (Work, class).
+RULE_SPAN_TRIPLES = 3 * 1 + 3 * 2 + 3 * 1  # Works 1, 2-X, 3 each with rdac:C10001
+MODEL_SPAN_TRIPLES = 1 * 1 + 1 * 2 + 1 * 1  # Work 1 with mo:MusicalWork
+DISTINCT_TRIPLES = 4 * 1 + 3 * 2 + 4  # Work 1 has rdac:C10001 and mo:MusicalWork
 
 
 def item(value: Any) -> dict[str, Any]:
@@ -56,7 +62,7 @@ def record() -> dict[str, Any]:
             }
         ),
         "d_step1_id_candidates": item({"utc_start_of_earlier_shard": STEP1_ID, "run_id_json": None}),
-        "e_input_sha256": item({"path": "/home/user/gemea/data/out/s2/s2_meta_de_content.parquet", "sha256": INPUT_SHA256}),
+        "e_input_sha256": item({"path": "data/out/s2/s2_meta_de_content.parquet", "sha256": INPUT_SHA256}),
         "f_model_revision": item(
             [
                 {"path": "/cache/models--flair", "revision": HF_REVISION, "download_date": "2026-11-06"},
@@ -84,14 +90,15 @@ def write_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data), encoding="utf-8")
 
 
-def make_run(folder: Path, links: list[dict[str, str]] | None = None) -> Path:
-    """Write the run folder: links CSV, merge record and PROV-CRED record."""
+def make_run(folder: Path, links: list[dict[str, str]] | None = None, columns: list[str] | None = None) -> Path:
+    """Write the run folder: links CSV, merge record and PROV-CRED record. `columns` replaces the CSV
+    header (default: the keys of LINKS[0]); a row's missing column is written empty."""
     rows = LINKS if links is None else links
     run = folder / "rerun"
     run.mkdir()
     csv_path = run / "werk_links.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(LINKS[0]))
+        writer = csv.DictWriter(f, fieldnames=columns or list(LINKS[0]), restval="")
         writer.writeheader()
         writer.writerows(rows)
     linked = sum(1 for row in rows if row["status"] == "linked")

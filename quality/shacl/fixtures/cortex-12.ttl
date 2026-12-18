@@ -1,0 +1,21 @@
+# Fixture for `CORTEX-12 GND http and https` (per-record side), conforming record; violating record in cortex-12-bad.ttl.
+# Hand-made, 2026-12-11: node IDs containing FIXTURE are made up; obj_ids from
+# the inventory row are real, but the triples are not copied from emitter output.
+# Unresolved values use the proposed base urn:ddbedm-unresolved: (shapes file).
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix gndo:    <https://d-nb.info/standards/elementset/gnd#> .
+@prefix ddbedm:  <http://www.deutsche-digitale-bibliothek.de/edm/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- conforming: one scheme only ---------------------------------------------
+item:FIXTURE12CHOOK a edm:ProvidedCHO ;
+    dc:creator <https://d-nb.info/gnd/118540238> ;
+    dcterms:subject <https://d-nb.info/gnd/4021845-2> .

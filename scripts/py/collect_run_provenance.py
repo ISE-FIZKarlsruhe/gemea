@@ -6,8 +6,8 @@
 #                   nice -n 10 ionice -c3 uv run --no-project --python 3.12 --with 'flair==0.15.1' \
 #                       --with 'torch==2.7.1+cu118' --extra-index-url https://download.pytorch.org/whl/cu118 \
 #                       python scripts/py/collect_run_provenance.py host-facts \
-#                       [--input-parquet data/out/s2/s2_meta_de_content.parquet] \
-#                       [--rule-script data/processed/nerl-gnd/t10_rule_baseline.py] --output <run folder>/host_facts.json
+#                       --input-parquet <step 1 --input> --rule-script <step 1 --rule-script> \
+#                       --output <run folder>/host_facts.json
 #               On the Mac, after copying the run and host_facts.json:
 #                   .venv/bin/python scripts/py/collect_run_provenance.py record --run-dir <run folder> \
 #                       [--host-facts <run folder>/host_facts.json] [--force] [--dry-run]
@@ -17,7 +17,8 @@
 #                          werk_spans_shardK.log, werk_links_part0N.log and .csv.parts/run.json,
 #                          werk_links_merge.json, and SHA256SUMS or the files it names.
 #               --host-facts  the JSON of host-facts; without it, items e, f, g and j are missing.
-# Outputs:      host-facts: JSON to --output (refuses to overwrite) or stdout.
+# Outputs:      host-facts: JSON to --output (refuses to overwrite) or stdout; stops if --input-parquet
+#                   or --rule-script is not a file (no default: default paths gave a silent gap later).
 #               record: <run-dir>/provcred_record.json, items a to j,
 #                   each with value, source and status (found or missing); missing items are
 #                   listed, never guessed.
@@ -364,6 +365,9 @@ def file_facts(path: Path) -> dict[str, Any]:
 
 
 def host_facts(args: argparse.Namespace) -> dict[str, Any]:
+    for path in (args.input_parquet, args.rule_script):
+        if not path.is_file():
+            die(f"{path} is not a file; pass the --input and --rule-script of this run's step 1")
     caches = model_caches()
     if len(caches) > 1:
         logger.warning("Found %d copies of the model; all are recorded", len(caches))
@@ -402,8 +406,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Gather the PROV-CRED record of one Werk linking run.")
     sub = parser.add_subparsers(dest="command", required=True)
     host = sub.add_parser("host-facts", help="on the GPU host: input SHA-256, model revision, versions, GPUs")
-    host.add_argument("--input-parquet", type=Path, default=Path("data/out/s2/s2_meta_de_content.parquet"))
-    host.add_argument("--rule-script", type=Path, default=Path("data/processed/nerl-gnd/t10_rule_baseline.py"))
+    host.add_argument("--input-parquet", type=Path, required=True, help="the --input of step 1 of this run")
+    host.add_argument("--rule-script", type=Path, required=True, help="the --rule-script of step 1 of this run")
     host.add_argument("--output", type=Path, help="JSON file to write (default: stdout)")
     record = sub.add_parser("record", help="write <run-dir>/provcred_record.json")
     record.add_argument("--run-dir", type=Path, required=True)

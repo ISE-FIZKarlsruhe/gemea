@@ -1,5 +1,4 @@
-# Purpose:      The span side of a Werk linking run as PROV-CRED triples:
-#               the source data, the extraction
+# Purpose:      The span side of a Werk linking run as PROV-CRED triples (werklink-D40): the source data, the extraction
 #               agents, the NER model with its two published scores, and one span extraction and
 #               one span set per span method (rule, Flair).
 # Usage:        not run itself; imported by write_werk_rdf.py and linking.py.
@@ -9,7 +8,7 @@
 #               out with every triple that names it.
 # Dependencies: standard library; nquads.py, run_files.py.
 # Assumptions:  The published scores are read from the model's training.log by hand and hold for
-#               one Hugging Face revision only; a run on another
+#               one Hugging Face revision only (werklink-D40, fourth amendment); a run on another
 #               revision gets no evaluation triples.
 
 from __future__ import annotations
@@ -130,9 +129,9 @@ def agent_triples(facts: RunFacts) -> list[MaybeTriple]:
     for agent in (extractor(facts), rule_script(facts), flair_library(facts)):
         triples += [(agent, A, NAMED_INDIVIDUAL), (agent, A, SOFTWARE_AGENT)]
     triples += [
-        (extractor(facts), iri(DCTERMS + "hasVersion"), text(facts.step1_commit)),
+        (extractor(facts), iri(OWL + "versionInfo"), text(facts.step1_commit)),
         (rule_script(facts), iri(DCTERMS + "identifier"), checksum(facts.rule_sha256)),
-        (flair_library(facts), iri(DCTERMS + "hasVersion"), text(facts.flair_version)),
+        (flair_library(facts), iri(OWL + "versionInfo"), text(facts.flair_version)),
     ]
     return triples
 
@@ -169,7 +168,7 @@ def model_triples(facts: RunFacts) -> list[MaybeTriple]:
 
 
 def extraction_triples(facts: RunFacts) -> list[MaybeTriple]:
-    """One activity and one span set per span method, both at refinement order 0."""
+    """One activity and one span set per span method, both at refinement order 1 (transform is 0)."""
     agents = {
         "rule": ("DeterministicEnrichment", [extractor(facts), rule_script(facts)]),
         "flair": ("ModelEnrichment", [model(facts), flair_library(facts), extractor(facts)]),
@@ -181,7 +180,7 @@ def extraction_triples(facts: RunFacts) -> list[MaybeTriple]:
         triples += [
             (activity, A, NAMED_INDIVIDUAL),
             (activity, A, iri(PROVCRED + enrichment)),
-            (activity, iri(PROVCRED + "refinementOrder"), integer(0)),
+            (activity, iri(PROVCRED + "refinementOrder"), integer(1)),  # global chain: transform 0
             (activity, iri(PROV + "startedAtTime"), date_time(facts.step1_start)),
             (activity, iri(PROV + "endedAtTime"), date_time(facts.step1_end)),
             (activity, iri(PROV + "used"), source_data(facts)),

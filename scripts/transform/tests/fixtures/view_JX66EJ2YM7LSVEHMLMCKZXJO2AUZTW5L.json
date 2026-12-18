@@ -1,0 +1,1095 @@
+{
+ "properties": {
+  "item-id": "JX66EJ2YM7LSVEHMLMCKZXJO2AUZTW5L",
+  "dataset-id": "4918029711627434UCQL",
+  "dataset-label": "Gesamtlieferung - BSB München - (00005860) - MARCXML",
+  "revision-id": "6",
+  "ingest-date": "2026-01-23T16:00:44+0100",
+  "cortex-type": "Kultur",
+  "mapping-version": "6.18",
+  "automatically-translated": false
+ },
+ "provider-info": {
+  "domains": [
+   "http://ddb.vocnet.org/sparte/sparte002",
+   "",
+   ""
+  ],
+  "provider-name": "Bayerische Staatsbibliothek",
+  "provider-europeana-name": "",
+  "provider-parent-id": "",
+  "provider-facebook": "",
+  "provider-twitter": "https://twitter.com/bsb_muenchen",
+  "provider-uri": "http://www.bsb-muenchen.de",
+  "provider-email": "direktion@bsb-muenchen.de",
+  "provider-collection": "",
+  "provider-item-id": "BDR-BV001598526-26709",
+  "provider-item-id-type": "",
+  "provider-id": "00005860",
+  "provider-ddb-id": "PE423JPDSCU6C72BAC2PUBOHAINDRGFO",
+  "provider-isil": "http://ld.zdb-services.de/resource/organisations/DE-12",
+  "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/00005860.jpg",
+  "provider-longitude": "11.58082",
+  "provider-latitude": "48.14761",
+  "provider-state": "Bayern",
+  "provider-parents": {
+   "parents": null
+  }
+ },
+ "edm": {
+  "RDF": {
+   "Aggregation": {
+    "about": "TGBRHRBIB22ZZQWLWFOEOGEM3CQNUFNM",
+    "aggregatedCHO": {
+     "resource": "http://www.deutsche-digitale-bibliothek.de/item/JX66EJ2YM7LSVEHMLMCKZXJO2AUZTW5L",
+     "lang": null,
+     "$": ""
+    },
+    "isShownAt": {
+     "resource": "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00073474-2",
+     "lang": null,
+     "$": ""
+    },
+    "isShownBy": {
+     "resource": "http://daten.digitale-sammlungen.de/~de/0007/bsb00073474/images/bsb00073474_00001.jpg",
+     "lang": null,
+     "$": ""
+    },
+    "edmRights": {
+     "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+     "lang": null,
+     "$": ""
+    },
+    "dcTermsRights": {
+     "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "lang": null,
+     "$": ""
+    },
+    "provider": "Deutsche Digitale Bibliothek",
+    "dataProvider": [
+     {
+      "resource": null,
+      "lang": null,
+      "$": "Bayerische Staatsbibliothek"
+     },
+     {
+      "resource": "http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO",
+      "lang": null,
+      "$": ""
+     }
+    ],
+    "object": null,
+    "aggregator": null,
+    "hasView": null
+   },
+   "WebResource": [
+    {
+     "about": "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00073474-2",
+     "type": {
+      "resource": "http://ddb.vocnet.org/medientyp/mt003",
+      "lang": null,
+      "$": ""
+     },
+     "edmRights": null,
+     "dcTermsRights": null,
+     "creator": null
+    },
+    {
+     "about": "http://daten.digitale-sammlungen.de/~de/0007/bsb00073474/images/bsb00073474_00001.jpg",
+     "type": {
+      "resource": "http://ddb.vocnet.org/medientyp/mt003",
+      "lang": null,
+      "$": ""
+     },
+     "edmRights": {
+      "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "lang": null,
+      "$": ""
+     },
+     "dcTermsRights": {
+      "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "lang": null,
+      "$": ""
+     },
+     "creator": null
+    }
+   ],
+   "Concept": [
+    {
+     "about": "http://ddb.vocnet.org/medientyp/mt003",
+     "notation": "mediatype_003",
+     "prefLabel": null
+    },
+    {
+     "about": "http://ddb.vocnet.org/medientyp/mt003",
+     "notation": "mediatype_003",
+     "prefLabel": null
+    },
+    {
+     "about": "http://ddb.vocnet.org/sparte/sparte002",
+     "notation": "sec_02",
+     "prefLabel": null
+    },
+    {
+     "about": "https://d-nb.info/gnd/4012899-4",
+     "notation": null,
+     "prefLabel": {
+      "resource": null,
+      "lang": "de",
+      "$": "Drama"
+     }
+    }
+   ],
+   "Agent": [
+    {
+     "about": "http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO",
+     "prefLabel": [
+      {
+       "lang": null,
+       "$": "Bayerische Staatsbibliothek"
+      }
+     ],
+     "altLabel": null,
+     "note": null,
+     "date": null,
+     "type": {
+      "resource": "http://ddb.vocnet.org/sparte/sparte002",
+      "$": ""
+     },
+     "identifier": null,
+     "hasPart": null,
+     "isPartOf": null,
+     "begin": null,
+     "end": null,
+     "hasMet": null,
+     "isRelatedTo": null,
+     "name": null,
+     "biographicalInformation": null,
+     "dateOfBirth": null,
+     "dateOfDeath": null,
+     "dateOfEstablishment": null,
+     "dateOfTermination": null,
+     "gender": null,
+     "placeOfBirth": null,
+     "placeOfDeath": null,
+     "professionOrOccupation": null,
+     "sameAs": null,
+     "wasPresentAt": null
+    },
+    {
+     "about": "http://d-nb.info/gnd/118540238",
+     "prefLabel": [
+      {
+       "lang": "zxx",
+       "$": "Johann Wolfgang von Goethe"
+      }
+     ],
+     "altLabel": null,
+     "note": null,
+     "date": null,
+     "type": null,
+     "identifier": null,
+     "hasPart": null,
+     "isPartOf": null,
+     "begin": null,
+     "end": null,
+     "hasMet": null,
+     "isRelatedTo": null,
+     "name": null,
+     "biographicalInformation": null,
+     "dateOfBirth": null,
+     "dateOfDeath": null,
+     "dateOfEstablishment": null,
+     "dateOfTermination": null,
+     "gender": null,
+     "placeOfBirth": null,
+     "placeOfDeath": null,
+     "professionOrOccupation": null,
+     "sameAs": null,
+     "wasPresentAt": {
+      "resource": "S7S2IPOZIIXEAKTB4DUHU3G3TK33CJQZ",
+      "$": ""
+     }
+    },
+    {
+     "about": "TNMVZRLETBHBFMVALLBC7KX5EW6OQUPX",
+     "prefLabel": [
+      {
+       "lang": "zxx",
+       "$": "Göschen"
+      }
+     ],
+     "altLabel": null,
+     "note": null,
+     "date": null,
+     "type": null,
+     "identifier": null,
+     "hasPart": null,
+     "isPartOf": null,
+     "begin": null,
+     "end": null,
+     "hasMet": null,
+     "isRelatedTo": null,
+     "name": null,
+     "biographicalInformation": null,
+     "dateOfBirth": null,
+     "dateOfDeath": null,
+     "dateOfEstablishment": null,
+     "dateOfTermination": null,
+     "gender": null,
+     "placeOfBirth": null,
+     "placeOfDeath": null,
+     "professionOrOccupation": null,
+     "sameAs": null,
+     "wasPresentAt": {
+      "resource": "O3R7IDGKUBMJQ2OFWAV4V7RPDXYUNRVS",
+      "$": ""
+     }
+    }
+   ],
+   "PhysicalThing": null,
+   "ProvidedCHO": {
+    "about": "http://www.deutsche-digitale-bibliothek.de/item/JX66EJ2YM7LSVEHMLMCKZXJO2AUZTW5L",
+    "currentLocation": {
+     "resource": "http://d-nb.info/gnd/4127793-4",
+     "lang": null,
+     "$": ""
+    },
+    "hasType": [
+     {
+      "resource": "https://d-nb.info/gnd/4012899-4",
+      "lang": null,
+      "$": ""
+     }
+    ],
+    "hasMet": [
+     {
+      "resource": "S7S2IPOZIIXEAKTB4DUHU3G3TK33CJQZ",
+      "$": ""
+     },
+     {
+      "resource": "O3R7IDGKUBMJQ2OFWAV4V7RPDXYUNRVS",
+      "$": ""
+     }
+    ],
+    "edmType": "TEXT",
+    "description": [
+     {
+      "resource": null,
+      "lang": "zxx",
+      "$": "Ächte Ausgabe"
+     },
+     {
+      "resource": null,
+      "lang": "deu",
+      "$": "Vorlageform des Erscheinungsvermerks: Leipzig, bey Georg Joachim Göschen, 1787."
+     },
+     {
+      "resource": null,
+      "lang": "deu",
+      "$": "Bibliogr. Nachweis: Wilpert-Gühring, Erstausg. dt. Dichtung, S. 503, Nr. 34"
+     }
+    ],
+    "creator": [
+     {
+      "resource": "http://d-nb.info/gnd/118540238",
+      "lang": "zxx",
+      "$": "Goethe, Johann Wolfgang von"
+     }
+    ],
+    "identifier": [
+     "Rar. 1124",
+     "VD18 14664518 (vd18)",
+     "urn:nbn:de:bvb:12-bsb00073474-2 (urn)"
+    ],
+    "language": "ger",
+    "dcType": {
+     "resource": null,
+     "lang": null,
+     "$": "Schauspiel"
+    },
+    "title": {
+     "resource": null,
+     "lang": "zxx",
+     "$": "Der Triumph der Empfindsamkeit : Eine dramatische Grille"
+    },
+    "dcTermsLanguage": [
+     {
+      "resource": "http://id.loc.gov/vocabulary/iso639-2/ger",
+      "lang": null,
+      "$": ""
+     }
+    ],
+    "hierarchyType": "htype_021",
+    "aggregationEntity": "false",
+    "extent": [
+     {
+      "resource": null,
+      "lang": "deu",
+      "$": "[1] Bl., 118 S."
+     },
+     {
+      "resource": null,
+      "lang": "deu",
+      "$": "8"
+     }
+    ],
+    "issued": [
+     {
+      "resource": null,
+      "lang": null,
+      "$": "1787"
+     }
+    ]
+   },
+   "Event": [
+    {
+     "about": "S7S2IPOZIIXEAKTB4DUHU3G3TK33CJQZ",
+     "hasType": {
+      "resource": "http://terminology.lido-schema.org/lido00012",
+      "lang": null,
+      "$": ""
+     },
+     "happenedAt": null,
+     "occuredAt": null,
+     "P11_had_participant": [
+      {
+       "resource": "http://d-nb.info/gnd/118540238",
+       "lang": null,
+       "$": ""
+      }
+     ]
+    },
+    {
+     "about": "O3R7IDGKUBMJQ2OFWAV4V7RPDXYUNRVS",
+     "hasType": {
+      "resource": "http://terminology.lido-schema.org/lido00228",
+      "lang": null,
+      "$": ""
+     },
+     "happenedAt": [
+      {
+       "resource": "VPXZAV3C3ZKG5PREIL4PKKR7CR6YAC3F",
+       "lang": null,
+       "$": ""
+      }
+     ],
+     "occuredAt": [
+      {
+       "resource": "LC2W3KC3FTR3XYOUTVWLYZPSRCOZFYR7",
+       "lang": null,
+       "$": ""
+      }
+     ],
+     "P11_had_participant": [
+      {
+       "resource": "TNMVZRLETBHBFMVALLBC7KX5EW6OQUPX",
+       "lang": null,
+       "$": ""
+      }
+     ]
+    }
+   ],
+   "Place": [
+    {
+     "about": "VPXZAV3C3ZKG5PREIL4PKKR7CR6YAC3F",
+     "lat": null,
+     "long": null,
+     "alt": null,
+     "prefLabel": [
+      {
+       "lang": "zxx",
+       "$": "Leipzig"
+      }
+     ],
+     "altLabel": null,
+     "note": null,
+     "hasPart": null,
+     "isNextInSequence": null,
+     "sameAs": null,
+     "type": null,
+     "isPartOf": null
+    },
+    {
+     "about": "http://d-nb.info/gnd/4127793-4",
+     "lat": 48.14761,
+     "long": 11.58082,
+     "alt": null,
+     "prefLabel": [
+      {
+       "lang": "deu",
+       "$": "München"
+      }
+     ],
+     "altLabel": null,
+     "note": null,
+     "hasPart": null,
+     "isNextInSequence": null,
+     "sameAs": null,
+     "type": null,
+     "isPartOf": null
+    }
+   ],
+   "Organization": null,
+   "Address": null,
+   "TimeSpan": {
+    "about": "LC2W3KC3FTR3XYOUTVWLYZPSRCOZFYR7",
+    "begin": {
+     "lang": null,
+     "$": "1787"
+    },
+    "end": {
+     "lang": null,
+     "$": "1787"
+    }
+   }
+  }
+ },
+ "indexing-profile": {
+  "item-id": "JX66EJ2YM7LSVEHMLMCKZXJO2AUZTW5L",
+  "facet": [
+   {
+    "name": "place_fct",
+    "value": [
+     "Leipzig",
+     "München"
+    ]
+   },
+   {
+    "name": "place_fct_autocomplete",
+    "value": [
+     "Leipzig",
+     "München"
+    ]
+   },
+   {
+    "name": "place_fct_normdata",
+    "value": [
+     "http://d-nb.info/gnd/4127793-4"
+    ]
+   },
+   {
+    "name": "affiliate_fct",
+    "value": [
+     "Göschen",
+     "Johann Wolfgang von Goethe"
+    ]
+   },
+   {
+    "name": "affiliate_fct_autocomplete",
+    "value": [
+     "Göschen",
+     "Johann Wolfgang von Goethe"
+    ]
+   },
+   {
+    "name": "affiliate_fct_role",
+    "value": [
+     "Göschen",
+     "Johann Wolfgang von Goethe",
+     "Göschen_1_affiliate_fct_involved",
+     "Johann Wolfgang von Goethe_1_affiliate_fct_involved"
+    ]
+   },
+   {
+    "name": "affiliate_fct_role_autocomplete",
+    "value": [
+     "Göschen",
+     "Johann Wolfgang von Goethe",
+     "Göschen_1_affiliate_fct_involved",
+     "Johann Wolfgang von Goethe_1_affiliate_fct_involved"
+    ]
+   },
+   {
+    "name": "affiliate_fct_normdata",
+    "value": [
+     "http://d-nb.info/gnd/118540238"
+    ]
+   },
+   {
+    "name": "affiliate_fct_role_normdata",
+    "value": [
+     "http://d-nb.info/gnd/118540238",
+     "http://d-nb.info/gnd/118540238_1_affiliate_fct_involved"
+    ]
+   },
+   {
+    "name": "keywords_fct",
+    "value": [
+     "Drama"
+    ]
+   },
+   {
+    "name": "keywords_fct_autocomplete",
+    "value": [
+     "Drama"
+    ]
+   },
+   {
+    "name": "objecttype_fct",
+    "value": [
+     "Drama"
+    ]
+   },
+   {
+    "name": "objecttype_fct_autocomplete",
+    "value": [
+     "Drama"
+    ]
+   },
+   {
+    "name": "language_fct",
+    "value": [
+     "ger"
+    ]
+   },
+   {
+    "name": "type_fct",
+    "value": [
+     "mediatype_003"
+    ]
+   },
+   {
+    "name": "provider_fct",
+    "value": [
+     "Bayerische Staatsbibliothek"
+    ]
+   },
+   {
+    "name": "provider_fct_autocomplete",
+    "value": [
+     "Bayerische Staatsbibliothek"
+    ]
+   },
+   {
+    "name": "provider_fct_normdata",
+    "value": [
+     "http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO"
+    ]
+   },
+   {
+    "name": "dataprovider_fct",
+    "value": [
+     "Bayerische Staatsbibliothek"
+    ]
+   },
+   {
+    "name": "dataprovider_fct_autocomplete",
+    "value": [
+     "Bayerische Staatsbibliothek"
+    ]
+   },
+   {
+    "name": "dataprovider_fct_normdata",
+    "value": [
+     "http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO"
+    ]
+   },
+   {
+    "name": "sector_fct",
+    "value": [
+     "sec_02"
+    ]
+   },
+   {
+    "name": "last_update",
+    "value": [
+     "2026-01-23T16:00:44+0100"
+    ]
+   }
+  ]
+ },
+ "preview": {
+  "media": "text",
+  "type": "Kultur",
+  "title": "Der Triumph der Empfindsamkeit : Eine dramatische Grille",
+  "subtitle": "Schauspiel",
+  "thumbnail": {
+   "href": "19b3d461-f8f3-4e15-b7d6-c5aaf73d3bd1"
+  }
+ },
+ "view": {
+  "item": {
+   "identifier": "BDR-BV001598526-26709",
+   "label": "Der Triumph der Empfindsamkeit : Eine dramatische Grille",
+   "title": "Der Triumph der Empfindsamkeit : Eine dramatische Grille",
+   "subtitle": "",
+   "rights": "",
+   "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "origin": "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00073474-2",
+   "category": "Kultur",
+   "media": "text",
+   "thumbnail": "",
+   "latitude": "",
+   "longitude": "",
+   "license": {
+    "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+   },
+   "institution": {
+    "id": "PE423JPDSCU6C72BAC2PUBOHAINDRGFO",
+    "url": "http://www.bsb-muenchen.de",
+    "name": "Bayerische Staatsbibliothek",
+    "logo-institution-ddbid": "PE423JPDSCU6C72BAC2PUBOHAINDRGFO"
+   },
+   "viewers": {
+    "viewer": []
+   },
+   "fields": [
+    {
+     "usage": "display",
+     "field": [
+      {
+       "id": "flex_arch_014",
+       "name": "Urheber",
+       "value": [
+        {
+         "content": "Goethe, Johann Wolfgang von (Verfasser)",
+         "resource": "http://d-nb.info/gnd/118540238",
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_mus_neu_100",
+       "name": "Ereignis",
+       "value": [
+        {
+         "content": "Veröffentlichung",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_mus_neu_120",
+       "name": "(wo)",
+       "value": [
+        {
+         "content": "Leipzig",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_mus_neu_110",
+       "name": "(wer)",
+       "value": [
+        {
+         "content": "Göschen",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_mus_neu_130",
+       "name": "(wann)",
+       "value": [
+        {
+         "content": "1787",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_bibl_005",
+       "name": "Ausgabe",
+       "value": [
+        {
+         "content": "Ächte Ausgabe",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_bibl_003",
+       "name": "Dokumenttyp",
+       "value": [
+        {
+         "content": "Schauspiel",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_bibl_008",
+       "name": "Sprache",
+       "value": [
+        {
+         "content": "Deutsch",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_bibl_009",
+       "name": "Umfang",
+       "value": [
+        {
+         "content": "[1] Bl., 118 S.",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_arch_012",
+       "name": "Maße",
+       "value": [
+        {
+         "content": "8",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_bibl_012",
+       "name": "Anmerkungen",
+       "value": [
+        {
+         "content": "Vorlageform des Erscheinungsvermerks: Leipzig, bey Georg Joachim Göschen, 1787.",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        },
+        {
+         "content": "Bibliogr. Nachweis: Wilpert-Gühring, Erstausg. dt. Dichtung, S. 503, Nr. 34",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_bibl_013b",
+       "name": "URN",
+       "value": [
+        {
+         "content": "urn:nbn:de:bvb:12-bsb00073474-2",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_bibl_013h",
+       "name": "VD18",
+       "value": [
+        {
+         "content": "VD18 14664518",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "flex_bibl_014",
+       "name": "Standort",
+       "value": [
+        {
+         "content": "München, Bayerische Staatsbibliothek -- Rar. 1124",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      }
+     ]
+    },
+    {
+     "usage": "index",
+     "field": [
+      {
+       "id": "title",
+       "name": "Title",
+       "value": [
+        {
+         "content": "Der Triumph der Empfindsamkeit : Eine dramatische Grille",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "apd_document_type",
+       "name": "Archivalientyp",
+       "value": [
+        {
+         "content": "Schauspiel",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "objecttype_delivered",
+       "name": "Objekttyp aus Lieferdaten",
+       "value": [
+        {
+         "content": "Schauspiel",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "license",
+       "name": "Lizenz",
+       "value": [
+        {
+         "content": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "license_group",
+       "name": "Lizenzstatus",
+       "value": [
+        {
+         "content": "rights_002",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "digitalisat",
+       "name": "digitalisat",
+       "value": [
+        {
+         "content": "true",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "begin_time",
+       "name": "Anfang",
+       "value": [
+        {
+         "content": "652325",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "end_time",
+       "name": "Ende",
+       "value": [
+        {
+         "content": "652689",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "dataset_id",
+       "name": "dataset_id",
+       "value": [
+        {
+         "content": "4918029711627434UCQL",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "dataset_label",
+       "name": "dataset_label",
+       "value": [
+        {
+         "content": "Gesamtlieferung - BSB München - (00005860) - MARCXML",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "delivery_id",
+       "name": "delivery_id",
+       "value": [
+        {
+         "content": "4223176028904388Bcsy",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "supplier_id",
+       "name": "supplier_id",
+       "value": [
+        {
+         "content": "00005860",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "mapping_version",
+       "name": "mapping_version",
+       "value": [
+        {
+         "content": "6.18",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "md_format",
+       "name": "Metadata Format",
+       "value": [
+        {
+         "content": "marc21",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      },
+      {
+       "id": "source_format",
+       "name": "source_format",
+       "value": [
+        {
+         "content": "http://www.loc.gov/MARC21/slim/",
+         "resource": null,
+         "rightsinfo": null,
+         "rightsholder": null,
+         "creditline": null
+        }
+       ],
+       "georeference": null
+      }
+     ]
+    }
+   ]
+  },
+  "cortex-institution": null
+ },
+ "source": {
+  "description": {
+   "id": "JX66EJ2YM7LSVEHMLMCKZXJO2AUZTW5L",
+   "record": {
+    "ref": "JX66EJ2YM7LSVEHMLMCKZXJO2AUZTW5L",
+    "href": "/items/JX66EJ2YM7LSVEHMLMCKZXJO2AUZTW5L/source/record",
+    "type": "http://www.loc.gov/MARC21/slim/",
+    "id": null
+   }
+  }
+ },
+ "aggregator-info": null,
+ "binaries": {
+  "binary": [
+   {
+    "ref": "19b3d461-f8f3-4e15-b7d6-c5aaf73d3bd1",
+    "name": "Der Triumph der Empfindsamkeit : Eine dramatische Grille",
+    "name2": null,
+    "name3": "Digitalisierung: Bayerische Staatsbibliothek",
+    "kind": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "mimetype": "image/jpeg",
+    "position": 1,
+    "primary": true,
+    "local_pathname": "http://daten.digitale-sammlungen.de/~de/0007/bsb00073474/images/bsb00073474_00001.jpg",
+    "license_group": "rights_002"
+   }
+  ]
+ },
+ "wgs84-position": null,
+ "ddbObject": null
+}

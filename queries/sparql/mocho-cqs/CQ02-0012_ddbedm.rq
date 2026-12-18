@@ -1,0 +1,48 @@
+# E1 batch 1, graph/ddbedm. CQ02-0012 "Which objects are about the Brothers Grimm (Brüder Grimm)?" (subject)
+# Subject: Jacob Grimm (GND 118542257), Wilhelm Grimm (118542265), Brüder Grimm (1083009273); labels Grimm, Jacob /
+# Grimm, Wilhelm / Brüder Grimm / Gebrüder Grimm. Grouped by which brother or the pair answers, since "about the
+# Brothers Grimm" may mean the pair only.
+# Label branch: literal dc:subject values, and record-internal concepts (urn:ddbedm:<id>) under dcterms:subject with
+# their label; both matched by exact label in every language-tag variant seen in the Parquet (plain, de/ger/deu, zxx,
+# en/eng; und for tags the transform normalised). Counts below the Parquet's mean a missing variant, not missing data.
+# Lookups: data/processed/analysis/e1_cq02_batch_authorities_20261211.csv (IRIs), e1_cq02_batch_labels_20261211.csv
+# (exact labels and tags).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?who ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES (?who ?i) { ("Jacob" <http://d-nb.info/gnd/118542257>) ("Jacob" <https://d-nb.info/gnd/118542257>)
+                         ("Wilhelm" <http://d-nb.info/gnd/118542265>) ("Wilhelm" <https://d-nb.info/gnd/118542265>)
+                         ("pair" <http://d-nb.info/gnd/1083009273>) ("pair" <https://d-nb.info/gnd/1083009273>) }
+      VALUES ?p { dc:subject dcterms:subject }
+      ?cho ?p ?i BIND("iri" AS ?via) }
+    UNION
+    { VALUES (?who ?l) { ("Jacob" "Grimm, Jacob") ("Jacob" "Grimm, Jacob"@de) ("Jacob" "Grimm, Jacob"@ger)
+                      ("Jacob" "Grimm, Jacob"@deu) ("Jacob" "Grimm, Jacob"@zxx) ("Jacob" "Grimm, Jacob"@und)
+                      ("Jacob" "Grimm, Jacob"@en) ("Jacob" "Grimm, Jacob"@eng) ("Wilhelm" "Grimm, Wilhelm")
+                      ("Wilhelm" "Grimm, Wilhelm"@de) ("Wilhelm" "Grimm, Wilhelm"@ger) ("Wilhelm" "Grimm, Wilhelm"@deu)
+                      ("Wilhelm" "Grimm, Wilhelm"@zxx) ("Wilhelm" "Grimm, Wilhelm"@und) ("Wilhelm" "Grimm, Wilhelm"@en)
+                      ("Wilhelm" "Grimm, Wilhelm"@eng) ("pair" "Brüder Grimm") ("pair" "Brüder Grimm"@de)
+                      ("pair" "Brüder Grimm"@ger) ("pair" "Brüder Grimm"@deu) ("pair" "Brüder Grimm"@zxx)
+                      ("pair" "Brüder Grimm"@und) ("pair" "Brüder Grimm"@en) ("pair" "Brüder Grimm"@eng)
+                      ("pair" "Gebrüder Grimm") ("pair" "Gebrüder Grimm"@de) ("pair" "Gebrüder Grimm"@ger)
+                      ("pair" "Gebrüder Grimm"@deu) ("pair" "Gebrüder Grimm"@zxx) ("pair" "Gebrüder Grimm"@und)
+                      ("pair" "Gebrüder Grimm"@en) ("pair" "Gebrüder Grimm"@eng) }
+      ?cho dc:subject ?l BIND("literal" AS ?via) }
+    UNION
+    { VALUES (?who ?l2) { ("Jacob" "Grimm, Jacob") ("Jacob" "Grimm, Jacob"@de) ("Jacob" "Grimm, Jacob"@ger)
+                      ("Jacob" "Grimm, Jacob"@deu) ("Jacob" "Grimm, Jacob"@zxx) ("Jacob" "Grimm, Jacob"@und)
+                      ("Jacob" "Grimm, Jacob"@en) ("Jacob" "Grimm, Jacob"@eng) ("Wilhelm" "Grimm, Wilhelm")
+                      ("Wilhelm" "Grimm, Wilhelm"@de) ("Wilhelm" "Grimm, Wilhelm"@ger) ("Wilhelm" "Grimm, Wilhelm"@deu)
+                      ("Wilhelm" "Grimm, Wilhelm"@zxx) ("Wilhelm" "Grimm, Wilhelm"@und) ("Wilhelm" "Grimm, Wilhelm"@en)
+                      ("Wilhelm" "Grimm, Wilhelm"@eng) ("pair" "Brüder Grimm") ("pair" "Brüder Grimm"@de)
+                      ("pair" "Brüder Grimm"@ger) ("pair" "Brüder Grimm"@deu) ("pair" "Brüder Grimm"@zxx)
+                      ("pair" "Brüder Grimm"@und) ("pair" "Brüder Grimm"@en) ("pair" "Brüder Grimm"@eng)
+                      ("pair" "Gebrüder Grimm") ("pair" "Gebrüder Grimm"@de) ("pair" "Gebrüder Grimm"@ger)
+                      ("pair" "Gebrüder Grimm"@deu) ("pair" "Gebrüder Grimm"@zxx) ("pair" "Gebrüder Grimm"@und)
+                      ("pair" "Gebrüder Grimm"@en) ("pair" "Gebrüder Grimm"@eng) }
+      ?c rdfs:label|skos:prefLabel ?l2 . ?cho dcterms:subject ?c BIND("concept" AS ?via) }
+  }
+} GROUP BY ?who ?via

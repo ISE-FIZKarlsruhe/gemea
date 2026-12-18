@@ -1,0 +1,19 @@
+# What are the geographic coordinates of the place of "Das eherne Zeitalter"?
+# Lists the records in graph/ddbedm (the DDB-EDM records as DDB publishes them) titled "Das eherne Zeitalter", their places (spatial coverage, current location, place
+# of an event) and each place's label and WGS84 latitude and longitude. graph/mocho holds no coordinates, so there is
+# no MOCHO version.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wgs: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?cho ?path ?placeLabel ?lat ?long WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?cho dc:title "Das eherne Zeitalter"@ger .
+      VALUES ?path { dcterms:spatial edm:currentLocation } ?cho ?path ?pl }
+    UNION
+    { ?cho dc:title "Das eherne Zeitalter"@ger ; edm:hasMet ?ev . ?ev edm:happenedAt ?pl BIND(edm:happenedAt AS ?path) }
+    OPTIONAL { ?pl skos:prefLabel ?placeLabel }
+    OPTIONAL { ?pl wgs:lat ?lat ; wgs:long ?long }
+  }
+} ORDER BY ?cho ?path LIMIT 200

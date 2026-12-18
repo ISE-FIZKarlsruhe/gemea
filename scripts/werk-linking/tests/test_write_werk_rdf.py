@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def fixed_git(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def expected_prov() -> set[tuple[object, object, object]]:
-    """The template's graph:prov filled with the run folder's values, plus the two sourced comments."""
+    """The graph:prov template filled with the run folder's values, plus the two sourced comments."""
     text = TEMPLATE.read_text(encoding="utf-8")
     for placeholder, value in VALUES.items():
         text = text.replace(placeholder, value)
@@ -251,3 +252,86 @@ def test_main_run_dir_that_is_no_folder_is_a_usage_error(tmp_path: Path) -> None
         wwr.main(["--run-dir", str(tmp_path / "missing")])
 
     assert stop.value.code == 2
+
+
+def test_main_output_has_no_retired_predicates_or_ddb_item_link(tmp_path: Path) -> None:
+    """Sprint-01 draft 20 (gemea #24): the link sits on the MOCHO object; old predicates and graph links are gone."""
+    run = rf.make_run(tmp_path)
+
+    wwr.main(["--run-dir", str(run)])
+
+    text = "".join((run / name).read_text(encoding="utf-8")
+                   for name in (f"gnd-work-links-{rf.RUN_ID}.nq", f"prov-{rf.RUN_ID}.nq"))
+    for retired in ("isManifestationOf", "hasManifestation", "prov-cred.org/ns/sourceGraph",
+                    "prov-cred.org/ns/targetGraph", "purl.org/dc/terms/hasVersion",
+                    "mocho#Manifestation>"):
+        assert retired not in text, retired
+    assert "https://w3id.org/mocho#manifests" in text
+
+
+# --- Performance dates ---
+
+PLAYBILL = {"obj_id": "P" * 32, "status": "linked", "gnd_uri": "https://d-nb.info/gnd/4099275-5",
+            "matched_span_source": "isbd_title", "type_group": "work", "link_kind": "performance"}  # fmt: skip
+# SHA-256 of the two .nq files the writer wrote on these run folders before the performance dates
+# (werk-linking-v2 3016ff8; writer code unchanged since 34a7838); the new writer must reproduce them.
+GOLDEN = {
+    "no_performance": ("29580aa7689a5162a34b10f9c5d335fa5af164503b6dbc957555805611443b4e",
+                       "11fb348ef5b9b10048f6adc6de942fb8d892ccc9533d2125afb6185680356438"),
+    "performance_no_dc_issued": ("66e0371e28c6ebe863d5d05fb52eb9968fd879d4a047ac79a5a41e5fc497d27c",
+                                 "e455625940c94e5e64c2870643442ef699134f65279ba57a6d515dee270681be"),
+}  # fmt: skip
+
+
+def nq_sha256(run: Path) -> tuple[str, str]:
+    return tuple(  # type: ignore[return-value]
+        hashlib.sha256((run / f"{name}-{rf.RUN_ID}.nq").read_bytes()).hexdigest() for name in ("gnd-work-links", "prov")
+    )
+
+
+def test_main_run_without_playbills_gives_the_bytes_of_the_writer_before_dates(tmp_path: Path) -> None:
+    run = rf.make_run(tmp_path)
+
+    wwr.main(["--run-dir", str(run)])
+
+    assert nq_sha256(run) == GOLDEN["no_performance"]
+    assert "performance_dates" not in json.loads((run / f"werk-rdf-{rf.RUN_ID}.json").read_text(encoding="utf-8"))
+
+
+def test_main_playbills_from_links_without_dc_issued_give_the_bytes_of_the_writer_before_dates(tmp_path: Path) -> None:
+    run = rf.make_run(tmp_path, [*rf.LINKS, PLAYBILL], [*rf.LINKS[0], "link_kind"])
+
+    wwr.main(["--run-dir", str(run)])
+
+    assert nq_sha256(run) == GOLDEN["performance_no_dc_issued"]
+    record = json.loads((run / f"werk-rdf-{rf.RUN_ID}.json").read_text(encoding="utf-8"))
+    assert record["performance_dates"] == {"dated": 0, "undated": 1, "several": 0}
+
+
+def test_main_records_performance_dates_after_link_kinds_with_all_three_states(tmp_path: Path) -> None:
+    rows = [*rf.LINKS, {**PLAYBILL, "dc_issued": '["1951-01-23"]'}]
+    run = rf.make_run(tmp_path, rows, [*rf.LINKS[0], "link_kind", "dc_issued", "dc_date"])
+
+    wwr.main(["--run-dir", str(run)])
+
+    record = json.loads((run / f"werk-rdf-{rf.RUN_ID}.json").read_text(encoding="utf-8"))
+    keys = list(record)
+    assert keys[keys.index("link_kinds") + 1] == "performance_dates"
+    assert list(record["performance_dates"].items()) == [("dated", 1), ("undated", 0), ("several", 0)]
+    data = parse_nquads(run / f"gnd-work-links-{rf.RUN_ID}.nq")
+    span = rdflib.URIRef(f"https://gemea.ise.fiz-karlsruhe.de/mocho/{'P' * 32}/performance/time-span")
+    begin = rdflib.URIRef("http://www.europeana.eu/schemas/edm/begin")
+    in_graphs = {str(g.identifier) for g in data.graphs() if (span, begin, rdflib.Literal("1951-01-23")) in g}
+    assert in_graphs == {GRAPH_WORK, f"{GRAPH_WORK}/{rf.RUN_ID}/rule-span"}
+    assert record["triples_per_graph"][GRAPH_WORK] == rf.DISTINCT_TRIPLES + 3 + 4 + 2 + 1  # link, date, new Work and its class
+
+
+def test_main_malformed_dc_issued_stops_and_writes_nothing(tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
+    rows = [*rf.LINKS, {**PLAYBILL, "dc_issued": "1951-01-23"}]
+    run = rf.make_run(tmp_path, rows, [*rf.LINKS[0], "link_kind", "dc_issued"])
+
+    with pytest.raises(SystemExit):
+        wwr.main(["--run-dir", str(run)])
+
+    assert "line 7: dc_issued '1951-01-23' is not a JSON array" in caplog.text
+    assert not list(run.glob("*.nq"))

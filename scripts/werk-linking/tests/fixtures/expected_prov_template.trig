@@ -5,7 +5,7 @@
 @prefix prov:            <http://www.w3.org/ns/prov#> .
 @prefix provcred:        <https://prov-cred.org/ns/> .
 @prefix mls:             <http://www.w3.org/ns/mls#> .
-@prefix mocho:           <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#> .
+@prefix mocho:           <https://w3id.org/mocho#> .
 @prefix rdac:            <http://rdaregistry.info/Elements/c/> .
 @prefix skos:            <http://www.w3.org/2004/02/skos/core#> .
 @prefix owl:             <http://www.w3.org/2002/07/owl#> .
@@ -43,11 +43,11 @@ authority-file:gnd:TABLES_SHA256 a owl:NamedIndividual , prov:Entity ;
     dcterms:date "DUMP_DATE"^^xsd:date .
 
 # Agents
-software:extract_werk_spans:COMMIT a owl:NamedIndividual , prov:SoftwareAgent ; dcterms:hasVersion "COMMIT" .
+software:extract_werk_spans:COMMIT a owl:NamedIndividual , prov:SoftwareAgent ; owl:versionInfo "COMMIT" .
 software:t10_rule_baseline:RULE_SHA256 a owl:NamedIndividual , prov:SoftwareAgent ; dcterms:identifier "sha256:RULE_SHA256" .
-software:flair:FLAIR_VERSION a owl:NamedIndividual , prov:SoftwareAgent ; dcterms:hasVersion "FLAIR_VERSION" .
+software:flair:FLAIR_VERSION a owl:NamedIndividual , prov:SoftwareAgent ; owl:versionInfo "FLAIR_VERSION" .
 software:link_gnd_local:COMMIT a owl:NamedIndividual , prov:SoftwareAgent , mls:Implementation ;
-    dcterms:hasVersion "COMMIT" ;
+    owl:versionInfo "COMMIT" ;
     mls:hasHyperParameter param:decision , param:min-term-length , param:author-name-token-score , param:search-size , param:min-score .
 
 param:decision                a owl:NamedIndividual , mls:HyperParameter ; rdfs:label "--decision" .
@@ -74,14 +74,14 @@ evaluation:flair-ner-english-ontonotes-large:HF_REVISION:work-of-art a owl:Named
     mls:specifiedBy provcred:MicroF1 ; mls:hasValue "WOA_F1"^^xsd:decimal ;
     dcterms:language "en" ; dcterms:source <https://huggingface.co/flair/ner-english-ontonotes-large/resolve/HF_REVISION/training.log> .
 
-# Step 1: span extraction (order 0), one activity per span method
+# Step 1: span extraction (order 1), one activity per span method
 span-extraction:STEP1_ID:rule a owl:NamedIndividual , provcred:DeterministicEnrichment ;   # OPEN 2: KGEnrichment for spans
-    provcred:refinementOrder 0 ;
+    provcred:refinementOrder 1 ;
     prov:startedAtTime "STEP1_START"^^xsd:dateTime ; prov:endedAtTime "STEP1_END"^^xsd:dateTime ;
     prov:used source-data:s2_meta_de_content:INPUT_SHA256 ;
     prov:wasAssociatedWith software:extract_werk_spans:COMMIT , software:t10_rule_baseline:RULE_SHA256 .
 span-extraction:STEP1_ID:flair a owl:NamedIndividual , provcred:ModelEnrichment ;
-    provcred:refinementOrder 0 ;
+    provcred:refinementOrder 1 ;
     prov:startedAtTime "STEP1_START"^^xsd:dateTime ; prov:endedAtTime "STEP1_END"^^xsd:dateTime ;
     prov:used source-data:s2_meta_de_content:INPUT_SHA256 ;
     prov:wasAssociatedWith model:flair-ner-english-ontonotes-large:HF_REVISION , software:flair:FLAIR_VERSION ,
@@ -93,18 +93,16 @@ span-set:STEP1_ID:flair a owl:NamedIndividual , prov:Entity ;
     prov:wasGeneratedBy span-extraction:STEP1_ID:flair .
 # A --flair-from run has no Flair extraction of its own; its linker uses the earlier span-set (OPEN: model after phase 4).
 
-# Step 2: linking (order 1), one activity for all data graphs
+# Step 2: linking (order 2 in the global chain: transform 0, spans 1, linking 2, hand check 3)
 linking-run:RUN_ID a owl:NamedIndividual , provcred:HeuristicEnrichment , mls:Run ;
-    provcred:refinementOrder 1 ;
+    provcred:refinementOrder 2 ;
     prov:startedAtTime "RUN_START"^^xsd:dateTime ; prov:endedAtTime "LAST_PART_END"^^xsd:dateTime ;
     prov:used span-set:STEP1_ID:rule , span-set:STEP1_ID:flair , authority-file:gnd:TABLES_SHA256 ;
     prov:wasAssociatedWith software:link_gnd_local:COMMIT ;
     mls:executes software:link_gnd_local:COMMIT ;
     mls:hasInput param-value:RUN_ID:decision , param-value:RUN_ID:min-term-length ,
         param-value:RUN_ID:author-name-token-score , param-value:RUN_ID:search-size , param-value:RUN_ID:min-score ;
-    provcred:affectedPredicate mocho:isManifestationOf ;
-    provcred:sourceGraph graph:ddbedm ;
-    provcred:targetGraph graph:work , work-graph:rule-span , work-graph:model-span ;
+    provcred:affectedPredicate mocho:manifests ;
     provcred:triplesAdded "DISTINCT_TRIPLES"^^xsd:nonNegativeInteger .         # distinct: a shared Work's triples are in both graphs
 param-value:RUN_ID:decision a owl:NamedIndividual , mls:HyperParameterSetting ;
     mls:specifiedBy param:decision ; mls:hasValue "baseline" .

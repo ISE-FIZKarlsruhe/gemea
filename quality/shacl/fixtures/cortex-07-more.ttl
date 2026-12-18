@@ -1,0 +1,18 @@
+# Fixture for `CORTEX-07 GND prefix without ID`: the prefix on place and type links (missed before the fix).
+# Verifier case, 2026-12-11 (adversarial graph, made up; FIXTURE IDs).
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix gndo:    <https://d-nb.info/standards/elementset/gnd#> .
+@prefix ddbedm:  <http://www.deutsche-digitale-bibliothek.de/edm/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+item:FIXTURE07MORE a edm:ProvidedCHO ;
+    edm:currentLocation <http://d-nb.info/gnd/> ;
+    dc:type <http://d-nb.info/gnd/> ;
+    dcterms:spatial <https://d-nb.info/gnd> .

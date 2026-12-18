@@ -1,0 +1,13 @@
+# E1 batch 1, graph/ddbedm. CQ02-0020 "Which objects are digitised?" (digitised)
+# A record is digitised if it has a digital representation: an edm:type value (TEXT, IMAGE, SOUND, VIDEO, 3D).
+# In the analysis Parquet, media type 7 "No Digital Representation" comes without edm:type
+# (data/processed/analysis/object_types_20261125.csv); records with no edm:type are the non-digitised.
+# Second branch: aggregations with edm:isShownBy (a file of the object), counted per aggregation.
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?path ?value (COUNT(DISTINCT ?x) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?x edm:type ?value BIND("edm:type" AS ?path) }
+    UNION
+    { ?x edm:isShownBy ?f BIND("edm:isShownBy" AS ?path) BIND("any" AS ?value) }
+  }
+} GROUP BY ?path ?value

@@ -1,0 +1,48 @@
+{
+  "gemea_commit": "859b083",
+  "transform_input_sha256": "01fad825a0fb365d67daf6deebfa57e39f1491b2443abc011921d5a0b074771e",
+  "mocho_version": "2.0",
+  "mocho_ontology_iri": "https://w3id.org/mocho/mocho.owl",
+  "mocho_version_iri": "https://w3id.org/mocho/releases/2.0/mocho.owl",
+  "release_date": "2026-12-17",
+  "source_nq": "items-all-goethe-faust.nq",
+  "lines_per_graph": {
+    "ddbedm": 6482545,
+    "mocho": 3829878,
+    "prov": 1370838
+  },
+  "lines_without_graph": 0,
+  "object_ids": 115432,
+  "files": [
+    {
+      "name": "gemea-ddbedm.nq.gz",
+      "bytes": 112532844,
+      "sha256": "bd4dd6282eb5d93d78409c36bba4313166dc774ef32695a87cb411f5c4dad047"
+    },
+    {
+      "name": "gemea-mocho.nq.gz",
+      "bytes": 77639740,
+      "sha256": "806409c2abb724844fa7a23eeee78a1c4197c5d23ca104c7c894aa670a4e5cb2"
+    },
+    {
+      "name": "gemea-prov.nq.gz",
+      "bytes": 23847944,
+      "sha256": "8f0ca398d7061e8ee6bdccf1d078f79a1f95da899073decf8e4bb8006722c81c"
+    },
+    {
+      "name": "gemea-ids.txt.gz",
+      "bytes": 2469931,
+      "sha256": "ddaec6ce648ffed896e95d6d1fe8896ee5a2e349bf6533353531f0c264a0537a"
+    },
+    {
+      "name": "shacl-report-ddbedm.ttl.gz",
+      "bytes": 73912610,
+      "sha256": "dec860f01f691580a72f205ccaffd268a5faf70dbe14f9f89554ebcdeffe1a4a"
+    },
+    {
+      "name": "shacl-report-mocho.ttl.gz",
+      "bytes": 32210,
+      "sha256": "bdb92e30443f77017f9374c81b0ef0450b044a9e7568b721bd673747bcdaa723"
+    }
+  ]
+}

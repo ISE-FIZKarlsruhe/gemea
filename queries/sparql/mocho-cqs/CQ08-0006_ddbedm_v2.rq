@@ -1,0 +1,26 @@
+# E1 batch 2, graph/ddbedm, revision 2. CQ08-0006 "Look for all notable works of Friedrich Schiller as listed in DBPedia that are available in the DDB"
+# v1: 0 rows; the title FILTER sat inside GRAPH {}, where the SERVICE variable ?workLabel is unbound, and
+# <http://dbpedia.org/sparql> now redirects to https (HTTP 303, seen in CQ08-0010 v1). v2: FILTER moved to the outer
+# group; SERVICE endpoint https://dbpedia.org/sparql, its body unchanged.
+# ddbkg CQ6 (DBpedia dbo:notableWork). Parts excluded, as in ddbkg.
+# The SERVICE block is the ddbkg examples-page query, unchanged (tested there); the DDB side is rewritten for
+# DDB-EDM, which has no fabio classes: records with Schiller (GND 118607626) as creator or contributor, whose
+# title contains the external label (case-insensitive, on this small set only). Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT ?workLabel (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  SERVICE <https://dbpedia.org/sparql> {
+      ?s rdfs:label "Friedrich Schiller"@de .
+      ?s dbo:notableWork ?notableWork .
+      ?notableWork rdfs:label ?workLabel FILTER (LANG(?workLabel)="de") .
+  }
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?ai { <http://d-nb.info/gnd/118607626> <https://d-nb.info/gnd/118607626> }
+    VALUES ?ap { dc:creator dc:contributor }
+    ?cho ?ap ?ai ; dc:title ?t .
+    FILTER NOT EXISTS { ?cho dcterms:isPartOf ?parent }
+  }
+  FILTER(CONTAINS(LCASE(STR(?t)), LCASE(STR(?workLabel))))
+} GROUP BY ?workLabel ORDER BY DESC(?records)

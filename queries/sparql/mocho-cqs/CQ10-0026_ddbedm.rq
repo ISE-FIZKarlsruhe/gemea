@@ -1,0 +1,11 @@
+# E1 batch 3, graph/ddbedm. CQ10-0026 "What are the dimensions of Makart's postcard of Faust and Gretchen?"
+# No template fits. The one record by Makart titled 'Faust und Gretchen.'
+# (e1_cq10_batch_objects_20261212.csv, record 4/YUHB35CBB6X6EQECCN2MY2P3SG5XRSBK); its extent and format values.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?p ?value WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?p { dcterms:extent dc:format dcterms:medium }
+    <http://www.deutsche-digitale-bibliothek.de/item/YUHB35CBB6X6EQECCN2MY2P3SG5XRSBK> ?p ?value .
+  }
+}

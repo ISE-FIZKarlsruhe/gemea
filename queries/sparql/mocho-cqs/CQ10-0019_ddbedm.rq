@@ -1,0 +1,8 @@
+# E1 batch 3, graph/ddbedm. CQ10-0019 "Which objects are documented by video?"
+# Video = edm:type "VIDEO" (media type 5 Video; object_types_20261125.csv: 41,090 records).
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    ?cho edm:type "VIDEO" .
+  }
+}

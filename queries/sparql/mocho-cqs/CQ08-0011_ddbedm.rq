@@ -1,0 +1,10 @@
+# E1 batch 2, graph/ddbedm. CQ08-0011 "Which audio objects have musical content?"
+# ddbkg CQ11 projected an unbound ?item (broken). Here: audio records (edm:type SOUND) grouped by their type
+# (edm:hasType), to read which types mark music (e.g. Tonaufnahme GND 4052020-1, Schallplatte). Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?type (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    ?cho edm:type "SOUND" .
+    OPTIONAL { ?cho edm:hasType ?type }
+  }
+} GROUP BY ?type ORDER BY DESC(?records) LIMIT 40

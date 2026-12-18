@@ -1,0 +1,12 @@
+# E1 batch 3, graph/ddbedm. CQ10-0048 "What is the historical geographical area where the Pergamon was located?"
+# Place nodes labelled Pergamon (GeoNames 321426, GND 4075982-9, and labelled nodes; e1_cq10_batch_objects_20261212.csv): every property they
+# carry, to see whether a broader or historical region is given. In the Parquet they carry only prefLabel.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?p (COUNT(DISTINCT ?pl) AS ?places) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?pl { <http://www.geonames.org/321426> <https://sws.geonames.org/321426> <http://d-nb.info/gnd/4075982-9> <https://d-nb.info/gnd/4075982-9> } }
+    UNION
+    { VALUES ?l { "Pergamon" "Pergamon"@ger "Pergamon (Türkei)" } ?pl skos:prefLabel ?l }
+    ?pl ?p ?o .
+  }
+} GROUP BY ?p

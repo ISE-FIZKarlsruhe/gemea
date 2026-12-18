@@ -1,0 +1,21 @@
+# ESWC 2027 use case 2, revision 2 of u2: as revision 1 (Goethe, GND 118540238 http and https, as
+# dc:creator or dc:contributor in graph/ddbedm), but the museum sector is read from mocho:sector sparte006 on the
+# record's graph/mocho node (owl:sameAs the DDB item IRI), which the v2.0 transform writes for every record, instead of
+# the provider's rdf:type in graph/ddbedm, which the v2.0 transform code does not visibly write (probe u0).
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc:  <http://purl.org/dc/elements/1.1/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX mocho: <https://w3id.org/mocho#>
+SELECT DISTINCT ?cho ?role ?dctype ?title WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?goethe { <http://d-nb.info/gnd/118540238> <https://d-nb.info/gnd/118540238> }
+    VALUES ?role { dc:creator dc:contributor }
+    ?cho ?role ?goethe .
+    OPTIONAL { ?cho dc:type ?dctype }
+    OPTIONAL { ?cho dc:title ?title }
+  }
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    ?m owl:sameAs ?cho ;
+       mocho:sector <http://ddb.vocnet.org/sparte/sparte006> .
+  }
+} ORDER BY ?dctype ?cho

@@ -8,7 +8,7 @@
 # Outputs:      --output  CSV: obj_id, check_label, check_reason, designation.
 #               Exit codes: 0 success, 1 failure, 2 usage error.
 # Dependencies: standard library.
-# Assumptions:  The patterns are an AI's judgement (Claude, 2026-11-16), chosen after reading all 235
+# Assumptions:  The patterns are an AI's judgement (Claude), chosen after reading all 235
 #               volume designations of the D38 rerun; they hold for this Work only. A volume of the
 #               continuation "Neuere Geschichte der Deutschen" (1544-1806) is labelled other_work,
 #               following GND's note "Ersch. in 5 Teilen 1778-85"; if the series as published counts as

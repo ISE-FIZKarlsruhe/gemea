@@ -1,0 +1,10 @@
+# Which objects have the title Der Zauberberg and the creator Thomas Mann?
+# Counts the records in graph/ddbedm (the DDB-EDM records as DDB publishes them) with Thomas Mann (GND 118577166) as dc:creator and "Zauberberg" in the title.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?a { <http://d-nb.info/gnd/118577166> <https://d-nb.info/gnd/118577166> }
+    ?cho dc:creator ?a ; dc:title ?t .
+    FILTER(CONTAINS(STR(?t), "Zauberberg"))
+  }
+}

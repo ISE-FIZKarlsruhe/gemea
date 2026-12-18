@@ -1,0 +1,13 @@
+# E1 batch 3, graph/ddbedm. CQ10-0021 "In which position (title page, cover) of Goethe's Faust was Eugène Delacroix illustrations reproduced?"
+# No template fits. Delacroix (GND 118524461) records with Faust in the
+# title (e1_cq10_batch_objects_20261212.csv); the query lists which properties they carry, to see whether any states a position.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT ?p (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?a { <http://d-nb.info/gnd/118524461> <https://d-nb.info/gnd/118524461> }
+    VALUES ?ap { dc:creator dc:contributor }
+    ?cho ?ap ?a ; dc:title ?t .
+    FILTER(CONTAINS(STR(?t), "Faust"))
+    ?cho ?p ?o .
+  }
+} GROUP BY ?p ORDER BY DESC(?records)

@@ -196,3 +196,26 @@ def test_run_id_and_step1_facts_come_from_the_run_records_when_present(tmp_path:
     assert record["f_model_revision"]["value"] == [{"revision": "r1"}]
     assert record["j_hosts_and_gpus"]["status"] == "missing"
 
+
+
+def test_host_facts_needs_the_run_input_and_rule_script(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit) as stop:
+        crp.parse_args(["host-facts", "--output", str(tmp_path / "h.json")])
+    assert stop.value.code == 2
+
+
+def test_host_facts_stops_on_a_missing_input(tmp_path: Path) -> None:
+    rule = tmp_path / "rule.py"
+    rule.write_text("x = 1\n")
+    args = crp.parse_args(["host-facts", "--input-parquet", str(tmp_path / "nope.parquet"), "--rule-script", str(rule)])
+    with pytest.raises(SystemExit) as stop:
+        crp.host_facts(args)
+    assert stop.value.code == 1
+
+
+def test_host_facts_records_the_given_input_checksum(tmp_path: Path) -> None:
+    data, rule = tmp_path / "in.parquet", tmp_path / "rule.py"
+    data.write_bytes(b"abc")
+    rule.write_text("x = 1\n")
+    facts = crp.host_facts(crp.parse_args(["host-facts", "--input-parquet", str(data), "--rule-script", str(rule)]))
+    assert facts["input_parquet"]["sha256"] == hashlib.sha256(b"abc").hexdigest()

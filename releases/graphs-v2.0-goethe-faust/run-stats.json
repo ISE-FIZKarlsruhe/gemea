@@ -1,0 +1,478 @@
+{
+  "run": {
+    "timestamp": "20261218_001812",
+    "input": "items-all-goethe-faust.json",
+    "stats_level": "full",
+    "elapsed_s": 137.7,
+    "interrupted": false
+  },
+  "records": {
+    "processed": 115432,
+    "skipped_not_in_ids": 0,
+    "by_mediatype": {
+      "mt003": 52247,
+      "mt007": 42360,
+      "mt002": 20228,
+      "mt001": 476,
+      "mt005": 96,
+      "any": 25
+    },
+    "by_htype": {
+      "ht021": 24630,
+      "ht034": 23183,
+      "ht035": 19166,
+      "ht007": 6644,
+      "ht018": 6156,
+      "ht006": 4638,
+      "ht026": 3111,
+      "ht001": 3076,
+      "ht030": 985,
+      "ht015": 450,
+      "ht023": 155,
+      "ht019": 133,
+      "ht013": 120,
+      "ht003": 101,
+      "ht020": 77,
+      "ht028": 66,
+      "ht017": 62,
+      "ht016": 52,
+      "ht038": 49,
+      "ht014": 39,
+      "ht008": 19,
+      "ht029": 10,
+      "ht004": 9,
+      "ht031": 9,
+      "ht032": 9,
+      "ht037": 5,
+      "ht027": 2,
+      "ht010": 1
+    },
+    "uri_sanitized": 29,
+    "uri_split": 2440,
+    "uri_about_split": 429,
+    "uri_blank": {
+      "uri_blank_r1_id_repeated": 33,
+      "uri_blank_r2_gnd_prefix_id": 27,
+      "uri_blank_r3_gnd_id_joined": 0,
+      "uri_blank_r4_gnd_two_ids": 0,
+      "uri_blank_r5_gnd_text_dropped": 18,
+      "uri_blank_r6_note_dropped": 2,
+      "uri_blank_r7_escaped": 44
+    },
+    "timespan": {
+      "link_dangling": 4201,
+      "link_dangling_origin": 1981,
+      "nodes_written": 95744,
+      "nodes_photography": 1329,
+      "node_empty": 2,
+      "obj_id_invalid": 0,
+      "by_sector": {
+        "http://ddb.vocnet.org/sparte/sparte001": {
+          "link_dangling": 3168,
+          "link_dangling_origin": 1196
+        },
+        "http://ddb.vocnet.org/sparte/sparte002": {
+          "link_dangling": 273,
+          "link_dangling_origin": 258
+        },
+        "http://ddb.vocnet.org/sparte/sparte003": {
+          "link_dangling": 8,
+          "link_dangling_origin": 6
+        },
+        "http://ddb.vocnet.org/sparte/sparte004": {
+          "link_dangling": 77,
+          "link_dangling_origin": 28
+        },
+        "http://ddb.vocnet.org/sparte/sparte005": {
+          "link_dangling": 48,
+          "link_dangling_origin": 48
+        },
+        "http://ddb.vocnet.org/sparte/sparte006": {
+          "link_dangling": 614,
+          "link_dangling_origin": 433
+        },
+        "http://ddb.vocnet.org/sparte/sparte007": {
+          "link_dangling": 13,
+          "link_dangling_origin": 12
+        }
+      }
+    },
+    "mocho_iri": {
+      "minted_agent": 61592,
+      "minted_place": 54458,
+      "minted_concept": 162107,
+      "minted_physicalthing": 22265,
+      "unindexed": 196,
+      "dropped_source": 23993,
+      "dropped_thumbnail": 821,
+      "dropped_other": 0,
+      "dropped_unindexed": 0,
+      "id_collision": 0,
+      "pt_cho_linked": 45,
+      "pt_cho_self": 0,
+      "current_location_dangling": 1999,
+      "current_location_text": 0
+    },
+    "agent_resolution": {
+      "agent_bare_prefix_dropped": 19,
+      "agent_bare_prefix_other_iri": 0,
+      "agent_bare_prefix_event_matched": 19,
+      "agent_bare_prefix_event_tie": 0,
+      "agent_bare_prefix_kept_literal": 0,
+      "agent_bare_prefix_empty_name": 0,
+      "agent_link_t4_kept_literal": 2320,
+      "agent_link_form_skipped": 299,
+      "agent_link_unresolved": 38152,
+      "agent_resolved_duplicate": 56,
+      "agent_link_resolved_creator_gnd_number": 1646,
+      "agent_link_resolved_creator_gnd_hyphen": 0,
+      "agent_link_resolved_creator_ddb_org": 0,
+      "agent_link_resolved_contributor_gnd_number": 2670,
+      "agent_link_resolved_contributor_gnd_hyphen": 0,
+      "agent_link_resolved_contributor_ddb_org": 0
+    },
+    "agent_label": {
+      "match_creator_exact": 12,
+      "match_creator_comma_order": 7,
+      "match_creator_value_nb": 1,
+      "tie_creator": 0,
+      "miss_creator": 24537,
+      "match_contributor_exact": 129,
+      "match_contributor_comma_order": 4,
+      "match_contributor_value_nb": 3,
+      "tie_contributor": 0,
+      "miss_contributor": 20550,
+      "subject_only_dropped": 531,
+      "subject_only_kept": 11891,
+      "subject_only_changed_creator": 1,
+      "subject_only_changed_contributor": 0,
+      "record_match_creator_exact": 29,
+      "record_match_creator_comma_order": 0,
+      "record_match_creator_value_nb": 0,
+      "record_match_contributor_exact": 144,
+      "record_match_contributor_comma_order": 0,
+      "record_match_contributor_value_nb": 3,
+      "record_tie_creator": 0,
+      "record_tie_contributor": 0
+    },
+    "contributor_event": {
+      "contributor_event_none_delivered": 15,
+      "contributor_event_none_matched": 131,
+      "contributor_event_none_resolved": 2656,
+      "contributor_event_types_1_delivered": 37875,
+      "contributor_event_types_1_matched": 150,
+      "contributor_event_types_1_resolved": 0,
+      "contributor_event_types_2plus_delivered": 265,
+      "contributor_event_types_2plus_matched": 0,
+      "contributor_event_types_2plus_resolved": 0,
+      "contributor_event_props_2plus_delivered": 39,
+      "contributor_event_props_2plus_matched": 0,
+      "contributor_event_props_2plus_resolved": 0
+    },
+    "agent_roles": {
+      "lookup": "lookup_agent_role.csv",
+      "values": {
+        "role_linked": 1976,
+        "role_unlinked": 2260,
+        "role_on_hold": 6,
+        "role_deferred": 1,
+        "literal_kept": 3636,
+        "role_part_unmatched": 7141
+      },
+      "pairs_by_source": {
+        "hub_fallback": 1700,
+        "role_string": 288
+      },
+      "pairs_role_wins_conflict": 175
+    },
+    "view_edition": {
+      "records": 6244,
+      "values": 6278,
+      "empty_skipped": 0
+    },
+    "view_part_of": {
+      "records": 29435,
+      "values": 33310,
+      "empty_skipped": 0
+    },
+    "event_type_view": {
+      "records_all_unknown": 10278,
+      "records_paired": 10031,
+      "pairing_skipped_more": 150,
+      "pairing_skipped_fewer": 97,
+      "pairing_skipped_none": 45,
+      "events_from_view": 17828,
+      "events_no_exact_match": 1153,
+      "order_risk_records": 3596,
+      "by_type": {
+        "lido00001": 1185,
+        "lido00005": 1,
+        "lido00007": 9887,
+        "lido00009": 7,
+        "lido00010": 9,
+        "lido00011": 3921,
+        "lido00012": 2592,
+        "lido00025": 225,
+        "lido00034": 1
+      }
+    },
+    "coord_invalid": 0,
+    "coord_out_of_range": 0,
+    "lang_tag_invalid": 4,
+    "lang_tag_invalid_top": {
+      "gerger": 4
+    },
+    "errors": {
+      "json_parse": 0,
+      "transform": 0
+    }
+  },
+  "triples": {
+    "total": 11683261,
+    "by_graph": {
+      "ddbedm": 6482545,
+      "mocho": 3829878,
+      "prov": 1370838
+    }
+  },
+  "agent_links": {
+    "path": "agent_link_table_20261215_mac.duckdb",
+    "forms": [
+      "ddb_org",
+      "gnd_number"
+    ],
+    "build_info": {
+      "built_at": "2026-12-15T23:07:25",
+      "script_sha256": "39185d2b0e109ad03189953c7c035220db404bf330fdc82c322c2c144b95dd32",
+      "duckdb_version": "1.4.4",
+      "rows_link_table": "864121",
+      "labels_T1": "864121",
+      "labels_T4": "40470"
+    }
+  },
+  "agent_uris": {
+    "path": "agent_labels.duckdb",
+    "rows": 853538,
+    "check_digit_keys": 18408
+  },
+  "werk_staging": {
+    "rows": 16026,
+    "by_class": {
+      "rdac:C10007": 16025,
+      "mocho:Manifestation": 1
+    },
+    "by_type_group": {
+      "work": 15346,
+      "music": 411,
+      "manuscript": 120,
+      "multivolume": 76,
+      "libretto": 71,
+      "song": 2
+    }
+  },
+  "ddbedm_unmapped_keys": {},
+  "ddbedm_unmapped_unemittable": {},
+  "ddbedm_text_with_resource": {
+    "ProvidedCHO.dcSubject": 115866,
+    "ProvidedCHO.contributor": 38155,
+    "ProvidedCHO.creator": 33452,
+    "ProvidedCHO.dcType": 25607,
+    "ProvidedCHO.spatial": 10027,
+    "ProvidedCHO.format": 565
+  },
+  "ddbedm_dcTermSubject_extra": {
+    "values": 0,
+    "top": {}
+  },
+  "dispatch": {
+    "htype_hits": 92913,
+    "mediatype_hits": 5748,
+    "fallback_d9": 16771,
+    "audio_speech_override": 8,
+    "records_mt007": 42360,
+    "records_multi_mediatype": 0,
+    "archival_link_rico": 22250,
+    "archival_link_unresolved": 21107,
+    "provider_isil_unparsed": 0,
+    "prov_iri_skipped_href": 0,
+    "prov_iri_skipped_provider_uri": 0,
+    "prov_iri_skipped_rights": 0,
+    "prov_iri_skipped_local_pathname": 1411,
+    "prov_source_multi_dataset": 4,
+    "prov_dataset_multi_type": 0,
+    "dc_agent_iri_rerouted": 8030,
+    "gnd_scheme_rewritten": 558845,
+    "rda_object_variant": 30039,
+    "gnd_scheme_duplicate_dropped": 39796,
+    "dc_identifier_iri_as_anyuri": 0,
+    "dc_identifier_internal_id_as_literal": 0,
+    "work_classes": {},
+    "expression_classes": {},
+    "manifestation_classes": {
+      "rdac:C10007": 52987,
+      "mocho:Manifestation": 18516,
+      "mo:MusicalManifestation": 424,
+      "ec:MediaResource": 88,
+      "aco:AudioManifestation": 42
+    },
+    "rico_classes": {
+      "rico:RecordResource": 23152,
+      "rico:Record": 19215,
+      "rico:RecordSet": 1008
+    }
+  },
+  "ddbedm_classes": {
+    "edm:WebResource": 312538,
+    "edm:Event": 158407,
+    "ore:Aggregation": 115432,
+    "edm:ProvidedCHO": 115432,
+    "edm:Agent": 115193,
+    "skos:Concept": 72861,
+    "edm:TimeSpan": 61370,
+    "edm:PhysicalThing": 55771,
+    "edm:Place": 46458
+  },
+  "ddbedm_vocab": {
+    "properties_all": {
+      "dc:subject": 418786,
+      "dcterms:rights": 353746,
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": 312922,
+      "dcterms:subject": 303017,
+      "edm:hasType": 264585,
+      "edm:rights": 257360,
+      "skos:prefLabel": 234500,
+      "edm:dataProvider": 230864,
+      "dc:title": 171203,
+      "edm:hasMet": 158407,
+      "ddb:edm/hierarchyType": 148728,
+      "http://www.cidoc-crm.org/cidoc-crm/P11_had_participant": 146207,
+      "dc:identifier": 145126,
+      "dc:description": 141935,
+      "edm:hasView": 136759,
+      "ddb:edm/aggregationEntity": 132626,
+      "dcterms:isPartOf": 125283,
+      "dc:type": 118460,
+      "edm:isShownAt": 115800,
+      "edm:aggregatedCHO": 115432,
+      "edm:provider": 115432,
+      "ddb:edm/hierarchyPosition": 104849,
+      "edm:occurredAt": 102859,
+      "dc:contributor": 97143,
+      "dc:creator": 96420,
+      "dcterms:extent": 95808,
+      "edm:wasPresentAt": 83541,
+      "edm:type": 73045,
+      "dcterms:language": 72662,
+      "dc:language": 71681,
+      "edm:begin": 61368,
+      "edm:end": 61368,
+      "edm:isShownBy": 60385,
+      "dc:date": 55602,
+      "edm:happenedAt": 49814,
+      "edm:currentLocation": 49201,
+      "dcterms:issued": 48435,
+      "edm:object": 39522,
+      "dcterms:spatial": 22359,
+      "dc:format": 21061,
+      "edm:aggregator": 7742,
+      "dcterms:alternative": 6583,
+      "skos:notation": 12,
+      "wgs84_pos:lat": 8,
+      "wgs84_pos:long": 8
+    }
+  },
+  "mocho_vocab": {
+    "properties_all": {
+      "rdfs:label": 529209,
+      "http://www.w3.org/ns/prov#wasDerivedFrom": 300422,
+      "dcterms:subject": 299125,
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": 194570,
+      "dc:subject": 185515,
+      "dc:identifier": 145126,
+      "owl:sameAs": 115432,
+      "mocho:sector": 115432,
+      "dc:title": 115432,
+      "edm:dataProvider": 115430,
+      "mocho:mediaType": 115407,
+      "edm:hasType": 105844,
+      "dcterms:extent": 95808,
+      "mocho:hasTimeSpan": 95744,
+      "edm:TimeSpan": 95744,
+      "mocho:hierarchyType": 92957,
+      "dcterms:source": 91832,
+      "rdam:P30137": 76922,
+      "dc:language": 71681,
+      "rdam:P30134": 71503,
+      "rico:note": 64201,
+      "rico:creationDate": 55941,
+      "mocho:hasCreator": 55094,
+      "edm:currentLocation": 49201,
+      "dcterms:language": 48759,
+      "dcterms:issued": 48485,
+      "dcterms:creator": 38898,
+      "foaf:thumbnail": 38701,
+      "rdam:datatype/P30020": 33310,
+      "rico:hasOrHadLanguage": 23903,
+      "dc:creator": 23789,
+      "rdam:object/P30020": 22734,
+      "rico:isDirectlyIncludedIn": 22250,
+      "dcterms:isPartOf": 21095,
+      "dc:contributor": 20619,
+      "dc:format": 20496,
+      "rdam:P30278": 16015,
+      "dcterms:spatial": 12332,
+      "dcterms:contributor": 8030,
+      "rdam:object/P30081": 7277,
+      "rdam:datatype/P30107": 6278,
+      "rdam:P30128": 6063,
+      "rico:hasRecordSetType": 2002,
+      "mocho:hasPhotographer": 1183,
+      "dc:description": 812,
+      "dcterms:alternative": 520,
+      "rico:hasCreator": 360,
+      "mocho:hasArtist": 242,
+      "rdam:object/P30083": 200,
+      "rdam:object/P30070": 101,
+      "mocho:hasDesigner": 57,
+      "mocho:hasSculptor": 26,
+      "dc:date": 26,
+      "mocho:hasArchitect": 18,
+      "rdam:object/P30078": 15,
+      "mocho:hasAuthor": 12,
+      "mocho:hasContributor": 5,
+      "mocho:hasCommissioner": 1
+    },
+    "properties_new": {
+      "mocho:sector": 115432,
+      "mocho:mediaType": 115407,
+      "mocho:hasTimeSpan": 95744,
+      "mocho:hierarchyType": 92957,
+      "rdam:P30137": 76922,
+      "rdam:P30134": 71503,
+      "rico:note": 64201,
+      "rico:creationDate": 55941,
+      "mocho:hasCreator": 55094,
+      "rdam:datatype/P30020": 33310,
+      "rico:hasOrHadLanguage": 23903,
+      "rdam:object/P30020": 22734,
+      "rico:isDirectlyIncludedIn": 22250,
+      "rdam:P30278": 16015,
+      "rdam:object/P30081": 7277,
+      "rdam:datatype/P30107": 6278,
+      "rdam:P30128": 6063,
+      "rico:hasRecordSetType": 2002,
+      "mocho:hasPhotographer": 1183,
+      "rico:hasCreator": 360,
+      "mocho:hasArtist": 242,
+      "rdam:object/P30083": 200,
+      "rdam:object/P30070": 101,
+      "mocho:hasDesigner": 57,
+      "mocho:hasSculptor": 26,
+      "mocho:hasArchitect": 18,
+      "rdam:object/P30078": 15,
+      "mocho:hasAuthor": 12,
+      "mocho:hasContributor": 5,
+      "mocho:hasCommissioner": 1
+    }
+  }
+}

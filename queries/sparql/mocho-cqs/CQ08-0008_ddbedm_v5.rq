@@ -1,0 +1,13 @@
+# E1 batch 2, graph/ddbedm, revision 5. CQ08-0008 "Have there been stage performances of Friedrich Schiller's works plays?"
+# v2-v4: HTTP 504 (v4: the SLOD SERVICE alone, eight titles in VALUES, depiction, date and description required).
+# The same filter sent to SLOD directly answered in 0.28 s (CQ08-0008_slod_probe_20261212.tsv: 5 rows, titles
+# "Die Räuber (Friedrich Schiller)"). v5 sends the probe's shape through GEMEA: titles only, one filter on
+# "(friedrich schiller)", which SLOD appends to the play title, no required properties. Per play title: performances.
+# The DDB side (Schiller's works) is answered by CQ08-0007; this query tests the external part via GEMEA.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?lsgTitle (COUNT(DISTINCT ?lsgUri) AS ?performances) WHERE {
+  SERVICE <https://slod.fiz-karlsruhe.de/sparql> {
+      ?lsgUri dcterms:title ?lsgTitle .
+      FILTER(CONTAINS(LCASE(STR(?lsgTitle)), "(friedrich schiller)"))
+  }
+} GROUP BY ?lsgTitle ORDER BY DESC(?performances)

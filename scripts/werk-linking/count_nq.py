@@ -29,9 +29,10 @@ from pathlib import Path
 from typing import NoReturn
 
 from load_nq_qlever import split_quad
+from nquads import MOCHO
 
 RDF_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
-IS_MANIFESTATION_OF = "<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isManifestationOf>"
+MANIFESTS = f"<{MOCHO}manifests>"
 GRAPH_WORK = "<https://gemea.ise.fiz-karlsruhe.de/graph/work>"
 ALL = "all"
 COLUMNS = ["graph", "measure", "key", "count"]
@@ -78,7 +79,7 @@ class Tally:
             self.literals[graph] += 1
         if predicate == RDF_TYPE:
             self.instances[graph][obj].add(subject)
-        if predicate == IS_MANIFESTATION_OF:
+        if predicate == MANIFESTS:
             self.records_per_work[graph][obj] += 1
 
     def rows(self) -> list[list[str | int]]:

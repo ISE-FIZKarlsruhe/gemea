@@ -1,0 +1,1038 @@
+{
+  "properties": {
+    "item-id": "2226TW4ETCTDQ4VIJMLZJTLWINBLNMAX",
+    "dataset-id": "1825161008239380Hgif",
+    "dataset-label": "Gesamtlieferung",
+    "revision-id": "46",
+    "ingest-date": "2025-03-06T15:22:53+0100",
+    "cortex-type": "Kultur",
+    "mapping-version": "6.2",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte007",
+      "",
+      ""
+    ],
+    "provider-name": "Heinrich-Barth-Institut e.V.",
+    "provider-europeana-name": "",
+    "provider-parent-id": "",
+    "provider-facebook": "",
+    "provider-twitter": "",
+    "provider-uri": "http://www.uni-koeln.de/hbi/",
+    "provider-email": "lenssen.erz@uni-koeln.de",
+    "provider-collection": "",
+    "provider-item-id": "AAArC-DIA107188-1-SFB389-A1-0-0-F-02x08x11_8008296,321",
+    "provider-item-id-type": "",
+    "provider-id": "oid1615476340869",
+    "provider-ddb-id": "TP3ELLQHHSYDN7NMVUBECADYAMIKGBYT",
+    "provider-isil": "",
+    "provider-logo": "",
+    "provider-longitude": "6.930228756344623",
+    "provider-latitude": "50.95308261212995",
+    "provider-state": "Nordrhein-Westfalen",
+    "provider-parents": {
+      "parents": null
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "DEYTTWPYCRHKGDBP6E7O7XVCNYL2SALE",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/2226TW4ETCTDQ4VIJMLZJTLWINBLNMAX",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "https://arachne.dainst.org/entity/7096582",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": {
+          "resource": "https://arachne.uni-koeln.de/images/Abbildungen/FADatenbankabb0768/AAArC-DIA107188-1-SFB389-A1-0-0-F-02x08x11_8008296,321.jpg",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Heinrich-Barth-Institut e.V."
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/TP3ELLQHHSYDN7NMVUBECADYAMIKGBYT",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": null,
+        "aggregator": null,
+        "hasView": null
+      },
+      "WebResource": [
+        {
+          "about": "https://arachne.dainst.org/entity/7096582",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://creativecommons.org/licenses/by-nc-nd/3.0/de/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        },
+        {
+          "about": "https://arachne.uni-koeln.de/images/Abbildungen/FADatenbankabb0768/AAArC-DIA107188-1-SFB389-A1-0-0-F-02x08x11_8008296,321.jpg",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://creativecommons.org/licenses/by-nc-nd/3.0/de/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte007",
+          "notation": "sec_07",
+          "prefLabel": null
+        },
+        {
+          "about": "WMIL7TK2BTJ6TV7JQQAOCJIGQ3PTIVUL",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Fotografie"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/TP3ELLQHHSYDN7NMVUBECADYAMIKGBYT",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Heinrich-Barth-Institut e.V."
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte007",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "DLE3QPIAU5JJ6YIM52ZAMYLPA4AYIVU6",
+          "prefLabel": [
+            {
+              "lang": "ger",
+              "$": "Kindermann, Karin"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "M4XBYEK6RYWT6GGHUKFHIAKCAED5KTHQ",
+            "$": ""
+          }
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/2226TW4ETCTDQ4VIJMLZJTLWINBLNMAX",
+        "currentLocation": {
+          "resource": "#/currentLocation/",
+          "lang": null,
+          "$": ""
+        },
+        "hasType": [
+          {
+            "resource": "WMIL7TK2BTJ6TV7JQQAOCJIGQ3PTIVUL",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hasMet": [
+          {
+            "resource": "M4XBYEK6RYWT6GGHUKFHIAKCAED5KTHQ",
+            "$": ""
+          }
+        ],
+        "edmType": "IMAGE",
+        "description": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Archaeology - registered, Archaeology - registered "
+          }
+        ],
+        "creator": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Kindermann, Karin"
+          }
+        ],
+        "identifier": [
+          "AAArC-DIA107188-1-SFB389-A1-0-0-F-02x08x11_8008296,321"
+        ],
+        "dcType": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Fotografie"
+          }
+        ],
+        "dcSubject": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Universität zu Köln, Forschungsstelle Afrika"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Egypt"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Abu Muhariq Plateau"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Djara"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": "ger",
+          "$": "Blattspitze, bifazial retuschiert"
+        },
+        "dcTermsSubject": [
+          {
+            "resource": "432ZLZ2EIH2UVSFKIS6G5Y5XTJOBAB4B",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "ADOXFJEV65EO2DXAXJXYAPZLZXH74K47",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "G2XDPZNPZH7DZMOL735QGES53HKSPJGC",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "FDUJVMFE3MH5YUYA3T7HJWUW3JRWWLJA",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "spatial": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Universität zu Köln, Forschungsstelle Afrika"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Egypt"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Abu Muhariq Plateau"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Djara"
+          }
+        ],
+        "created": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "03.11.1999"
+          }
+        ],
+        "dcTermSubject": [
+          {
+            "resource": "432ZLZ2EIH2UVSFKIS6G5Y5XTJOBAB4B",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "ADOXFJEV65EO2DXAXJXYAPZLZXH74K47",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "G2XDPZNPZH7DZMOL735QGES53HKSPJGC",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "FDUJVMFE3MH5YUYA3T7HJWUW3JRWWLJA",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "M4XBYEK6RYWT6GGHUKFHIAKCAED5KTHQ",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00012",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null,
+          "occuredAt": [
+            {
+              "resource": "2UTOCI24AVRJQ4XFUT3JIQVN5GSFZ4GB",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "P11_had_participant": [
+            {
+              "resource": "DLE3QPIAU5JJ6YIM52ZAMYLPA4AYIVU6",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        }
+      ],
+      "Place": [
+        {
+          "about": "432ZLZ2EIH2UVSFKIS6G5Y5XTJOBAB4B",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Universität zu Köln, Forschungsstelle Afrika"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        },
+        {
+          "about": "ADOXFJEV65EO2DXAXJXYAPZLZXH74K47",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Egypt"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        },
+        {
+          "about": "G2XDPZNPZH7DZMOL735QGES53HKSPJGC",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Abu Muhariq Plateau"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        },
+        {
+          "about": "FDUJVMFE3MH5YUYA3T7HJWUW3JRWWLJA",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Djara"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": {
+        "about": "2UTOCI24AVRJQ4XFUT3JIQVN5GSFZ4GB",
+        "begin": {
+          "lang": null,
+          "$": "03.11.1999"
+        },
+        "end": {
+          "lang": null,
+          "$": "03.11.1999"
+        }
+      }
+    }
+  },
+  "indexing-profile": {
+    "item-id": "2226TW4ETCTDQ4VIJMLZJTLWINBLNMAX",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Abu Muhariq Plateau",
+          "Djara",
+          "Egypt",
+          "Universität zu Köln, Forschungsstelle Afrika"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Abu Muhariq Plateau",
+          "Djara",
+          "Egypt",
+          "Universität zu Köln, Forschungsstelle Afrika"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Kindermann, Karin"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Kindermann, Karin"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Kindermann, Karin",
+          "Kindermann, Karin_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Kindermann, Karin",
+          "Kindermann, Karin_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Fotografie"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Fotografie"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Fotografie"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Fotografie"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_002"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "Heinrich-Barth-Institut e.V."
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "Heinrich-Barth-Institut e.V."
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/TP3ELLQHHSYDN7NMVUBECADYAMIKGBYT"
+        ]
+      },
+      {
+        "name": "dataprovider_fct",
+        "value": [
+          "Heinrich-Barth-Institut e.V."
+        ]
+      },
+      {
+        "name": "dataprovider_fct_autocomplete",
+        "value": [
+          "Heinrich-Barth-Institut e.V."
+        ]
+      },
+      {
+        "name": "dataprovider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/TP3ELLQHHSYDN7NMVUBECADYAMIKGBYT"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_07"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2025-03-06T15:22:53+0100"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "image",
+    "type": "Kultur",
+    "title": "Blattspitze, bifazial retuschiert",
+    "subtitle": "Fotografie",
+    "thumbnail": {
+      "href": "365f7c4c-7371-40b3-89e9-0eecca38f284"
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "AAArC-DIA107188-1-SFB389-A1-0-0-F-02x08x11_8008296,321",
+      "label": "Blattspitze, bifazial retuschiert",
+      "title": "Blattspitze, bifazial retuschiert",
+      "subtitle": "Fotografie",
+      "rights": "",
+      "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "https://arachne.dainst.org/entity/7096582",
+      "category": "Kultur",
+      "media": "image",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://creativecommons.org/licenses/by-nc-nd/3.0/de/"
+      },
+      "institution": {
+        "id": "TP3ELLQHHSYDN7NMVUBECADYAMIKGBYT",
+        "url": "http://www.uni-koeln.de/hbi/",
+        "name": "Heinrich-Barth-Institut e.V.",
+        "logo-institution-ddbid": null
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_mus_neu_020",
+              "name": "Objektbezeichnung",
+              "value": [
+                {
+                  "content": "Fotografie",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_050",
+              "name": "Objektbeschreibung",
+              "value": [
+                {
+                  "content": "Archaeology - registered, Archaeology - registered",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_230",
+              "name": "Bezug (wo)",
+              "value": [
+                {
+                  "content": "Universität zu Köln, Forschungsstelle Afrika",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Egypt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Abu Muhariq Plateau",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Djara",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Geistige Schöpfung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Kindermann, Karin",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "03.11.1999",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_060",
+              "name": "Material/Technik",
+              "value": [
+                {
+                  "content": "Diapositiv",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_013",
+              "name": "Identifier",
+              "value": [
+                {
+                  "content": "AAArC-DIA107188-1-SFB389-A1-0-0-F-02x08x11_8008296,321",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_012",
+              "name": "Anmerkungen",
+              "value": [
+                {
+                  "content": "Egypt; Abu Muhariq Plateau; Djara;",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "stat_016",
+              "name": "Förderung",
+              "value": [
+                {
+                  "content": "Die Digitalisierung wurde durch die Deutsche Digi...",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Blattspitze, bifazial retuschiert",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Archaeology - registered, Archaeology - registered",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Blattspitze, bifazial retuschiert",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://creativecommons.org/licenses/by-nc-nd/3.0/de/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_002",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "1825161008239380Hgif",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "Gesamtlieferung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "5952950785722219eFZe",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "oid1615476340869",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "6.2",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "dc_rdf",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://purl.org/dc/elements/1.1/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "2226TW4ETCTDQ4VIJMLZJTLWINBLNMAX",
+      "record": {
+        "ref": "2226TW4ETCTDQ4VIJMLZJTLWINBLNMAX",
+        "href": "/items/2226TW4ETCTDQ4VIJMLZJTLWINBLNMAX/source/record",
+        "type": "http://purl.org/dc/elements/1.1/",
+        "id": null
+      }
+    }
+  },
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "365f7c4c-7371-40b3-89e9-0eecca38f284",
+        "name": "Blattspitze, bifazial retuschiert",
+        "name2": "Urheber*in: Kindermann, Karin",
+        "name3": null,
+        "kind": "http://creativecommons.org/licenses/by-nc-nd/3.0/de/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "https://arachne.uni-koeln.de/images/Abbildungen/FADatenbankabb0768/AAArC-DIA107188-1-SFB389-A1-0-0-F-02x08x11_8008296,321.jpg",
+        "license_group": "rights_002"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

@@ -1,0 +1,20 @@
+# E1 batch 3, graph/ddbedm. CQ10-0004 "Which places is object X associated with, and of which type?"
+# reviewer_cq is cut off ('Which places is associated with '); object X picked from the data:
+# the records titled 'München, St.-Johann-Nepomuk-Kirche (Asamkirche)' (6 records, Museum; e1_cq10_batch_authorities_20261212.csv).
+# Places: dcterms:spatial, edm:currentLocation, dc:subject / dcterms:subject IRIs, and event places (edm:hasMet ->
+# edm:happenedAt; Place type: the place
+# node's rdf:type if any; DDB-EDM places carry no place type, so '?ptype' is expected empty.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?path ?placeLabel ?ptype (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?cho dc:title "München, St.-Johann-Nepomuk-Kirche (Asamkirche)"@ger .
+      VALUES ?path { dcterms:spatial edm:currentLocation dcterms:subject } ?cho ?path ?pl }
+    UNION
+    { ?cho dc:title "München, St.-Johann-Nepomuk-Kirche (Asamkirche)"@ger ; edm:hasMet ?ev . ?ev edm:happenedAt ?pl BIND(edm:happenedAt AS ?path) }
+    OPTIONAL { ?pl skos:prefLabel ?placeLabel }
+    OPTIONAL { ?pl a ?ptype }
+  }
+} GROUP BY ?path ?placeLabel ?ptype ORDER BY ?path

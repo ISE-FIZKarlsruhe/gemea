@@ -1,0 +1,20 @@
+# E1 batch 3, graph/ddbedm. CQ10-0007 "Are there images of Asamkirche?"
+# Asamkirche (St. Johann Nepomuk, Munich) as subject (literal or labelled concept) or in the title (exact titles from
+# e1_cq10_batch_authorities_20261212.csv); images = edm:type "IMAGE".
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?t { "München: St. Johann Nepomuk/Asamkirche"@ger "München, St.-Johann-Nepomuk-Kirche (Asamkirche)"@ger "München, Asamkirche"@ger "München, Asamkirche, Portal"@ger "Sankt Johann Nepomuk, Asamkirche"@ger }
+      ?cho dc:title ?t BIND("title" AS ?via) }
+    UNION
+    { VALUES ?l { "Asamkirche"@ger "München, Sankt Johann Nepomuk & Asamkirche"@ger "München, Sankt Johann Nepomuk & Asamkirche, Südostportal"@ger }
+      ?cho dc:subject ?l BIND("subject literal" AS ?via) }
+    UNION
+    { VALUES ?l2 { "Asamkirche" "München, Sankt Johann Nepomuk & Asamkirche" "München, Sankt Johann Nepomuk & Asamkirche, Südostportal" }
+      ?c skos:prefLabel ?l2 . ?cho dcterms:subject ?c BIND("subject concept" AS ?via) }
+    ?cho edm:type "IMAGE" .
+  }
+} GROUP BY ?via

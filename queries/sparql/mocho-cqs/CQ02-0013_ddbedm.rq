@@ -1,0 +1,30 @@
+# E1 batch 1, graph/ddbedm. CQ02-0013 "Are there pictures of famous German biographers?" (subject; media-type)
+# DDB-EDM Agent nodes carry no occupation (Agent properties: prefLabel, wasPresentAt, type, isPartOf; analysis
+# Parquet, 2026-12-11), so "biographer" cannot be read from the depicted person. Closest reading: images with the
+# subject Biograf (GND 4277852-9, label Biograf). "Famous" and "German" are not tested.
+# Label branch: literal dc:subject values, and record-internal concepts (urn:ddbedm:<id>) under dcterms:subject with
+# their label; both matched by exact label in every language-tag variant seen in the Parquet (plain, de/ger/deu, zxx,
+# en/eng; und for tags the transform normalised). Counts below the Parquet's mean a missing variant, not missing data.
+# Lookups: data/processed/analysis/e1_cq02_batch_authorities_20261211.csv (IRIs), e1_cq02_batch_labels_20261211.csv
+# (exact labels and tags).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?si { <http://d-nb.info/gnd/4277852-9> <https://d-nb.info/gnd/4277852-9> }
+      VALUES ?sp { dc:subject dcterms:subject }
+      ?cho ?sp ?si BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?sl { "Biograf" "Biograf"@de "Biograf"@ger "Biograf"@deu
+                "Biograf"@zxx "Biograf"@und "Biograf"@en "Biograf"@eng }
+      ?cho dc:subject ?sl BIND("literal" AS ?via) }
+    UNION
+    { VALUES ?sl2 { "Biograf" "Biograf"@de "Biograf"@ger "Biograf"@deu
+                "Biograf"@zxx "Biograf"@und "Biograf"@en "Biograf"@eng }
+      ?sc rdfs:label|skos:prefLabel ?sl2 . ?cho dcterms:subject ?sc BIND("concept" AS ?via) }
+    ?cho edm:type "IMAGE" .
+  }
+} GROUP BY ?via

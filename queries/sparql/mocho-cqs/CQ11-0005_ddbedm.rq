@@ -1,0 +1,18 @@
+# E1 batch 4, graph/ddbedm. CQ11-0005 "Which places are linked to the Paralipomena manuscript?"
+# The Paralipomena: the archive record 'Paralipomena aus Johann Wolfgang von Goethes "Faust II"' and the library
+# edition 'Paralipomena zu Goethes Faust : …' (e1_cq11_batch_authorities_20261212.csv). Places: spatial, currentLocation, subject, and event places
+#; each branch starts from the titles.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?t ?path ?placeLabel ?pl WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?t { "Paralipomena aus Johann Wolfgang von Goethes \"Faust II\""@ger "Paralipomena zu Goethes Faust : Entwürfe, Skizzen, Vorarbeiten und Fragmente"@zxx }
+      VALUES ?path { dcterms:spatial edm:currentLocation dcterms:subject } ?cho dc:title ?t ; ?path ?pl }
+    UNION
+    { VALUES ?t { "Paralipomena aus Johann Wolfgang von Goethes \"Faust II\""@ger "Paralipomena zu Goethes Faust : Entwürfe, Skizzen, Vorarbeiten und Fragmente"@zxx }
+      ?cho dc:title ?t ; edm:hasMet ?ev . ?ev edm:happenedAt ?pl BIND(edm:happenedAt AS ?path) }
+    OPTIONAL { ?pl skos:prefLabel ?placeLabel }
+  }
+} ORDER BY ?t ?path LIMIT 100

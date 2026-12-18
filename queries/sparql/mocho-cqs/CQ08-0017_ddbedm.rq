@@ -1,0 +1,22 @@
+# E1 batch 2, graph/ddbedm. CQ08-0017 "How many books were published by publishers located in Leipzig?"
+# No ddbkg query. Read as: text records (edm:type TEXT) with a publication event (LIDO eventType/publication or
+# lido00228) that happened in Leipzig: place IRIs (GeoNames 2879139 in its forms, 2879137, 6548737; GND 4035206-7;
+# TGN 7012329) or a place node labelled Leipzig. The publisher's own location is not in DDB-EDM; the place of
+# publication stands in for it. dc:publisher literals with Leipzig (1,027 records) are not matched (substring scan).
+# Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?pl { <https://www.geonames.org/2879139> <http://sws.geonames.org/2879139/> <https://sws.geonames.org/2879137>
+                   <http://www.geonames.org/2879139> <http://www.geonames.org/6548737> <https://www.geonames.org/6548737>
+                   <http://vocab.getty.edu/tgn/7012329> <http://d-nb.info/gnd/4035206-7> <https://d-nb.info/gnd/4035206-7> }
+      ?ev edm:happenedAt ?pl BIND("iri" AS ?via) }
+    UNION
+    { ?pl skos:prefLabel "Leipzig" . ?ev edm:happenedAt ?pl BIND("label" AS ?via) }
+    VALUES ?et { <http://terminology.lido-schema.org/eventType/publication> <http://terminology.lido-schema.org/lido00228> }
+    ?ev edm:hasType ?et .
+    ?cho edm:hasMet ?ev ; edm:type "TEXT" .
+  }
+} GROUP BY ?via

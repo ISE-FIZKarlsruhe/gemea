@@ -1,0 +1,18 @@
+# E1 batch 3, graph/ddbedm. CQ10-0025 "Which rights, licences and permissions apply to Gounod's Jewel Song?"
+# Records of the Jewel Song: Gounod (GND 118718312) as agent, title with Juwel, bijoux, 'je ris' or Schmuck (e1_cq10_batch_objects_20261212.csv,
+# about 30 records, Media Library). Their rights: edm:rights and dc:rights / dcterms:rights on the Aggregation.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?p ?value (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?a { <http://d-nb.info/gnd/118718312> <https://d-nb.info/gnd/118718312> }
+    VALUES ?ap { dc:creator dc:contributor }
+    ?cho ?ap ?a ; dc:title ?t .
+    FILTER(CONTAINS(LCASE(STR(?t)), "juwel") || CONTAINS(LCASE(STR(?t)), "bijoux") || CONTAINS(LCASE(STR(?t)), "je ris")
+           || CONTAINS(LCASE(STR(?t)), "schmuck"))
+    ?agg edm:aggregatedCHO ?cho .
+    VALUES ?p { edm:rights dc:rights dcterms:rights }
+    ?agg ?p ?value .
+  }
+} GROUP BY ?p ?value ORDER BY DESC(?records)

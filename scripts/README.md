@@ -11,7 +11,7 @@ Two pipelines build GEMEA from the DDB metadata; release and quality tools packa
 | [`../requirements-transform.txt`](../requirements-transform.txt) | the transform runtime |
 | [`../requirements-linking.txt`](../requirements-linking.txt) | GND Werk linking (Flair and torch for step 1) |
 | [`../requirements.txt`](../requirements.txt) | the config generators and the Goethe-Faust scripts |
-<!-- TODO: requirements file for quality/shacl (rdflib >= 7, pyshacl; the graphs v2.0 reports used pyshacl 0.40.2 with rdflib 7.6.0) -->
+| [`../requirements-quality.txt`](../requirements-quality.txt) | the SHACL shapes and their runners in `quality/shacl/` (pyshacl, rdflib) |
 
 Run every script from the repository root. Tests:
 
@@ -28,11 +28,12 @@ A Python package (`python -m transform`) that converts DDB-EDM JSONL or SQLite r
 
 | Folder | Contents |
 |---|---|
-| `transform/` | the package: dispatch, emitters, loaders, prescan, merge |
+| `transform/` | the package: dispatch, emitters, loaders, prescan, merge; agent resolution and roles (`agent_resolution.py`, `agent_roles.py`); `make_ereignis_lookup.py` writes `lookup_ereignis_event_type.csv` from `../data/reference/lido-event-types.csv` |
 | `transform/run/` | drivers for the full corpus and one sector, progress monitor, server venv |
-| `transform/tools/` | N-Quads helpers: split by graph, fix IRIs, merge statistics |
+| `transform/tools/` | N-Quads helpers: split by graph, fix IRIs, merge statistics, count internal DDB IDs used as node IRIs in `graph/mocho` (`count_mocho_node_iris.py`); `oracle_*.py`: one per transform fix, each compares a run before and after the fix with the expected counts and writes a CSV (tests in `transform/tests/test_oracle_*.py`) |
 | `transform/config_gen/` | generators of the lookup tables below |
 | `transform/tests/` | pytest suite and fixtures |
+| `analysis/build_agent_link_table.py` | builds the agent link table the transform reads with `--agent-links`: agent names → URI from the Agent `prefLabel` rows of the analysis Parquet, into one DuckDB file (`link_table` with the labels that have exactly one valid URI, plus `link_tiers`, `agent_label_uri`, `rejected_uris` and `build_info`); `--dry-run`, `--force`. Tests: `tests/test_build_agent_link_table.py` |
 
 The Goethe-Faust test corpus is in [`../goethe-faust/`](../goethe-faust/). The transform and the config generators find it through `GOETHE_FAUST_DIR`, which defaults to a sibling checkout; in this repository run `export GOETHE_FAUST_DIR=$PWD/goethe-faust` first.
 
@@ -90,6 +91,7 @@ Each script's header gives its usage, inputs, outputs and assumptions. Every scr
 
 | Script | Purpose |
 |---|---|
+| `../werk-linking/staging_input.py` | The transform's Werk staging table (`*-werk-staging.duckdb`) → the input of step 1, ordered by `ddb_obj_id`: creators from the staging table, contributors from the analysis Parquet (`--analysis-root`), GND URIs in https form, and the sector, hierarchy type, `edm:hasType`, `dcterms:issued` and `dc:date` values step 2 uses to route playbills to a performance link; `--dry-run`, `--force`. Tests: `werk-linking/tests/test_staging_input.py` |
 | `filter_de_content.py` | Step 0: keep the content records (non-content hierarchy types dropped) whose language is `ger`, `gmh`, `nds` or `lat`; writes `s2_meta_de_content.parquet` and a summary CSV |
 | `extract_werk_spans.py` | Step 1: title spans from the ISBD rule, a volume rule and Flair `WORK_OF_ART`, plus names and DDB authors, one JSON line per record of a linked type group; shards over GPUs, resumes by chunk, `--merge` joins the shards |
 | `t10_rule_baseline.py` | The ISBD title rule step 1 loads; checked against its SHA-256, so it is kept byte for byte |
@@ -140,9 +142,11 @@ Each script's header gives its usage, inputs, outputs and assumptions. Every scr
 
 | Script | Purpose |
 |---|---|
-| `build_graphs_release.py` | One transform run → the files of a graphs release: one gzipped N-Quads file per named graph, `SHA256SUMS`, `MANIFEST.json` (transform commit, input checksum, MOCHO version, checksums), `void.ttl` (VoID and DCAT), the run statistics and, with `--ids`, the sorted object IDs; example: [`../releases/graphs-v2.0/README.md`](../releases/graphs-v2.0/README.md) |
+| `build_graphs_release.py` | One transform run → the files of a graphs release: one gzipped N-Quads file per named graph, `SHA256SUMS`, `MANIFEST.json` (transform commit, input checksum, MOCHO version, checksums), `void.ttl` (VoID and DCAT), the run statistics and, with `--ids`, the sorted object IDs; example: [`../releases/graphs-v2.0-goethe-faust/README.md`](../releases/graphs-v2.0-goethe-faust/README.md); with `--from-sums SHA256SUMS --graph-counts CSV` it writes only `void.ttl` for a release served from the transform's own files, reading no N-Quads (example: [`../releases/graphs-v2.0/void.ttl`](../releases/graphs-v2.0/void.ttl)) |
+| `alignment_to_sssom.py` | The DDB-EDM → MOCHO alignment the transform reads (`config/transform/lookup_class_prop_alignment.csv`) as one SSSOM/TSV mapping set → [`../mappings/gemea-ddbedm-mocho.sssom.tsv`](../mappings/gemea-ddbedm-mocho.sssom.tsv): one class mapping per EDM class and target class, one property mapping per lookup row with a target property, `skos:closeMatch` throughout, class context and WEMI level in extension slots; validate with `sssom validate` (`requirements-dev.txt`) |
 | `nq_graph_class_counts.py` | Lines per named graph and `rdf:type` classes per graph of an N-Quads file, to record a run and compare it with an earlier one |
 | `nq_predicate_object_kinds.py` | Lines of chosen predicates per named graph and object kind (IRI, blank node, literal), to measure the output before and after a fix |
+| `prov_line_profile.py` | The `graph/prov` lines the transform writes for a JSONL input, per part and predicate, with duplicates within a record and distinct lines across records |
 | `inventory_vocab_terms.py` | The vocabulary terms an N-Quads file uses as properties and classes, with the vocabulary files that define each |
 
 Tests: `scripts/py/tests/` and `scripts/tests/test_inventory_vocab_terms.py`.

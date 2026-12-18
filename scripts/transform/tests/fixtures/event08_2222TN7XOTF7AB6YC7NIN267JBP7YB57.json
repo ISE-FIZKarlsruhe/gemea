@@ -1,0 +1,875 @@
+{
+  "properties": {
+    "item-id": "2222TN7XOTF7AB6YC7NIN267JBP7YB57",
+    "dataset-id": "8081772011253218HQLu",
+    "dataset-label": "Zeitungsportal: Gesamtlieferung Teil 3 1621 - München BSB (00005860) - METS/MODS",
+    "revision-id": "1",
+    "ingest-date": "2025-12-18T13:32:13+0100",
+    "cortex-type": "Kultur",
+    "mapping-version": "6.17",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte002",
+      "",
+      ""
+    ],
+    "provider-name": "Bayerische Staatsbibliothek",
+    "provider-europeana-name": "",
+    "provider-parent-id": "",
+    "provider-facebook": "",
+    "provider-twitter": "https://twitter.com/bsb_muenchen",
+    "provider-uri": "http://www.bsb-muenchen.de",
+    "provider-email": "direktion@bsb-muenchen.de",
+    "provider-collection": "",
+    "provider-item-id": "http://www.zvdd.de/object/DE-12/DS_bsb10505139_00157_u001/log_005",
+    "provider-item-id-type": "",
+    "provider-id": "00005860",
+    "provider-ddb-id": "PE423JPDSCU6C72BAC2PUBOHAINDRGFO",
+    "provider-isil": "http://ld.zdb-services.de/resource/organisations/DE-12",
+    "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/00005860.jpg",
+    "provider-longitude": "11.58082",
+    "provider-latitude": "48.14761",
+    "provider-state": "Bayern",
+    "provider-parents": {
+      "parents": null
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "http://www.zvdd.de/record/DE-12/DS_bsb10505139_00157_u001/dmd_0001",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/2222TN7XOTF7AB6YC7NIN267JBP7YB57",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "https://digipress.digitale-sammlungen.de/view/bsb10505139_00157_u001",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": {
+          "resource": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10505139_00157/full/full/0/default.jpg",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://rightsstatements.org/vocab/NoC-NC/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Bayerische Staatsbibliothek"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": null,
+        "aggregator": null,
+        "hasView": null
+      },
+      "WebResource": [
+        {
+          "about": "https://digipress.digitale-sammlungen.de/view/bsb10505139_00157_u001",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt003",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": null,
+          "dcTermsRights": null,
+          "creator": null
+        },
+        {
+          "about": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10505139_00157/full/full/0/default.jpg",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt003",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://rightsstatements.org/vocab/NoC-NC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://rightsstatements.org/vocab/NoC-NC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte002",
+          "notation": "sec_02",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt003",
+          "notation": "mediatype_003",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt003",
+          "notation": "mediatype_003",
+          "prefLabel": null
+        },
+        {
+          "about": "https://d-nb.info/gnd/4704591-7",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "de",
+            "$": "Heft"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Bayerische Staatsbibliothek"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte002",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "DORYC275VTLZORIPEIEQ6DOYUPUWG5LV",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Moy"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "TXOBF6SB26VQ4CP5HZ6VTDUJFBW2SH3V",
+            "$": ""
+          }
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/2222TN7XOTF7AB6YC7NIN267JBP7YB57",
+        "hasType": [
+          {
+            "resource": "https://d-nb.info/gnd/4704591-7",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hasMet": [
+          {
+            "resource": "TXOBF6SB26VQ4CP5HZ6VTDUJFBW2SH3V",
+            "$": ""
+          }
+        ],
+        "edmType": "TEXT",
+        "identifier": [
+          "urn:nbn:de:bvb:12-bsb10505139-2 (urn)",
+          "DE-12 -- 4 Eph.pol. 53-1770"
+        ],
+        "language": "ger",
+        "dcType": {
+          "resource": "http://www.wikidata.org/entity/Q54820068",
+          "lang": "ger",
+          "$": "Heft"
+        },
+        "title": {
+          "resource": null,
+          "lang": "zxx",
+          "$": "Augsburgische Ordinari Postzeitung von Staats-, gelehrten, historisch- u. ökonomischen Neuigkeiten"
+        },
+        "dcTermsLanguage": [
+          {
+            "resource": "http://id.loc.gov/vocabulary/iso639-2/ger",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hierarchyType": "htype_014",
+        "extent": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "4 Seiten"
+          }
+        ],
+        "issued": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "1770-02-15"
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "TXOBF6SB26VQ4CP5HZ6VTDUJFBW2SH3V",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/eventType/publication",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": [
+            {
+              "resource": "VAW3E6QXUF3O5ZHX3QA6SXLD72FZGTB6",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "occuredAt": [
+            {
+              "resource": "66JSPM4X2IEFCC77RDDAHBROKRUXX7XO",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "P11_had_participant": [
+            {
+              "resource": "DORYC275VTLZORIPEIEQ6DOYUPUWG5LV",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        }
+      ],
+      "Place": [
+        {
+          "about": "VAW3E6QXUF3O5ZHX3QA6SXLD72FZGTB6",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Augsburg"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": {
+        "about": "66JSPM4X2IEFCC77RDDAHBROKRUXX7XO",
+        "begin": {
+          "lang": null,
+          "$": "1770-02-15"
+        },
+        "end": {
+          "lang": null,
+          "$": "1770-02-15"
+        }
+      }
+    }
+  },
+  "indexing-profile": {
+    "item-id": "2222TN7XOTF7AB6YC7NIN267JBP7YB57",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Augsburg"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Augsburg"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Moy"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Moy"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Moy",
+          "Moy_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Moy",
+          "Moy_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Heft"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Heft"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Heft"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Heft"
+        ]
+      },
+      {
+        "name": "language_fct",
+        "value": [
+          "ger"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_003"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "Bayerische Staatsbibliothek"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "Bayerische Staatsbibliothek"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO"
+        ]
+      },
+      {
+        "name": "dataprovider_fct",
+        "value": [
+          "Bayerische Staatsbibliothek"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_autocomplete",
+        "value": [
+          "Bayerische Staatsbibliothek"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_02"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2025-12-18T13:32:13+0100"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "text",
+    "type": "Kultur",
+    "title": "Augsburgische Ordinari Postzeitung von Staats-, gelehrten, historisch- u. ökonomischen Neuigkeiten",
+    "subtitle": "1770-02-15",
+    "thumbnail": {
+      "href": "2bbcee8c-a4e4-4ca6-94c0-f88f6c20a476"
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "http://www.zvdd.de/object/DE-12/DS_bsb10505139_00157_u001/log_005",
+      "label": "Augsburgische Ordinari Postzeitung von Staats-, gelehrten, historisch- u. ökonomischen Neuigkeiten",
+      "title": "Augsburgische Ordinari Postzeitung von Staats-, gelehrten, historisch- u. ökonomischen Neuigkeiten",
+      "subtitle": "",
+      "rights": "",
+      "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "https://digipress.digitale-sammlungen.de/view/bsb10505139_00157_u001",
+      "category": "Kultur",
+      "media": "text",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://rightsstatements.org/vocab/NoC-NC/1.0/"
+      },
+      "institution": {
+        "id": "PE423JPDSCU6C72BAC2PUBOHAINDRGFO",
+        "url": "http://www.bsb-muenchen.de",
+        "name": "Bayerische Staatsbibliothek",
+        "logo-institution-ddbid": "PE423JPDSCU6C72BAC2PUBOHAINDRGFO"
+      },
+      "viewers": {
+        "viewer": [
+          {
+            "name": {
+              "value": [
+                "DFG-Viewer"
+              ],
+              "id": "dfgKey"
+            },
+            "url": "http://dfg-viewer.de/show/?tx_dlf[id]/tx_dlf[page]"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_bibl_003",
+              "name": "Dokumenttyp",
+              "value": [
+                {
+                  "content": "Heft",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_004",
+              "name": "Erschienen in",
+              "value": [
+                {
+                  "content": "Augsburgische Ordinari Postzeitung von Staats-, gelehrten, historisch- u. ökonomischen Neuigkeiten",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_008",
+              "name": "Sprache",
+              "value": [
+                {
+                  "content": "Deutsch",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_009",
+              "name": "Umfang",
+              "value": [
+                {
+                  "content": "4 Seiten",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_013b",
+              "name": "URN",
+              "value": [
+                {
+                  "content": "urn:nbn:de:bvb:12-bsb10505139-2",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_014",
+              "name": "Standort",
+              "value": [
+                {
+                  "content": "DE-12 -- 4 Eph.pol. 53-1770",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Augsburgische Ordinari Postzeitung von Staats-, gelehrten, historisch- u. ökonomischen Neuigkeiten",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "apd_document_type",
+              "name": "Archivalientyp",
+              "value": [
+                {
+                  "content": "Heft",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "objecttype_delivered",
+              "name": "Objekttyp aus Lieferdaten",
+              "value": [
+                {
+                  "content": "http://ddb.vocnet.org/hierarchietyp/ht014",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Heft",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "begin_time",
+              "name": "Anfang",
+              "value": [
+                {
+                  "content": "646161",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "end_time",
+              "name": "Ende",
+              "value": [
+                {
+                  "content": "646161",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://rightsstatements.org/vocab/NoC-NC/1.0/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_002",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "8081772011253218HQLu",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "Zeitungsportal: Gesamtlieferung Teil 3 1621 - München BSB (00005860) - METS/MODS",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "901976218191814wdbP",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "00005860",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "6.17",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "newspaper-mets",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://www.loc.gov/METS/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "2222TN7XOTF7AB6YC7NIN267JBP7YB57",
+      "record": {
+        "ref": "2222TN7XOTF7AB6YC7NIN267JBP7YB57",
+        "href": "/items/2222TN7XOTF7AB6YC7NIN267JBP7YB57/source/record",
+        "type": "http://www.loc.gov/METS/",
+        "id": [
+          {
+            "type": "mods:recordIdentifier",
+            "value": ""
+          },
+          {
+            "type": "mets:div/@DMDID",
+            "value": "dmd_0001"
+          },
+          {
+            "type": "mets:div/@ID",
+            "value": "PHYS_0001"
+          }
+        ]
+      }
+    }
+  },
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "2bbcee8c-a4e4-4ca6-94c0-f88f6c20a476",
+        "name": "Augsburgische Ordinari Postzeitung von Staats-, gelehrten, historisch- u. ökonomischen Neuigkeiten",
+        "name2": null,
+        "name3": null,
+        "kind": "http://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10505139_00157/full/full/0/default.jpg",
+        "license_group": "rights_002"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

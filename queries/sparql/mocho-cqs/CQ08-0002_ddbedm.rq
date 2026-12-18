@@ -1,0 +1,29 @@
+# E1 batch 2, graph/ddbedm. CQ08-0002 "Look for all items created by "Schiller" with title "Räuber", exclude partial objects"
+# ddbkg CQ2 (examples page): creator Schiller, title regex 'Räuber', no dcterms:isPartOf. Here: Schiller as agent,
+# then a substring filter on the titles of those records only, parts excluded.
+# Agent: dc:creator or dc:contributor, as GND IRI (http/https) or as the literal forms in the Parquet (@zxx).
+# Direct path only; the event path (edm:hasMet -> crm:P11_had_participant) is tested once, in
+# CQ08-0001_ddbedm_event.rq.
+# Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ai { <http://d-nb.info/gnd/118607626> <https://d-nb.info/gnd/118607626> }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?al { "Schiller, Friedrich"@zxx
+                 "Friedrich Schiller (Geistige Schöpfung)"@zxx
+                 "Schiller, Friedrich (1759-1805) (Verfasser der Textvorlage)"@zxx
+                 "Schiller, Friedrich (1759-1805) (Verfasser des Textes (Kontext))"@zxx
+                 "Schiller, Friedrich von"@zxx }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?al BIND("literal" AS ?via) }
+    ?cho dc:title ?t .
+    FILTER(CONTAINS(STR(?t), "Räuber"))
+    FILTER NOT EXISTS { ?cho dcterms:isPartOf ?parent }
+  }
+} GROUP BY ?via

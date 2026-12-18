@@ -1,0 +1,10 @@
+# E1 batch 1, graph/ddbedm. CQ02-0017 "How many objects are provided by the Bavarian State Library?" (provider)
+# Bayerische Staatsbibliothek = DDB organization PE423JPDSCU6C72BAC2PUBOHAINDRGFO (provider 00005860; ISIL DE-12),
+# on the Aggregation as edm:dataProvider (e1_cq02_batch_authorities_20261211.csv). The KG keeps the IRI only.
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    ?agg edm:dataProvider <http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO> ;
+         edm:aggregatedCHO ?cho .
+  }
+}

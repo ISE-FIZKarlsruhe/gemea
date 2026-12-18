@@ -1,0 +1,23 @@
+# What are Friedrich Schiller's notable works according to Wikidata, and which records match them?
+# Federated query: asks Wikidata for the German labels of Schiller's notable works (P800 of Q22670), then counts the
+# top-level records in graph/mocho (the same records transformed to MOCHO v2.0) with Schiller (GND 118607626) as creator (mocho:hasCreator) or contributor
+# (dcterms:contributor) whose title contains a label (case-insensitive).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX mocho: <https://w3id.org/mocho#>
+PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?workLabel (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  SERVICE <https://query.wikidata.org/sparql> {
+      wd:Q22670 wdt:P800 ?notableWork . #Friedrich Schiller
+      ?notableWork rdfs:label ?workLabel FILTER (LANG(?workLabel)="de") .
+  }
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    ?cho (mocho:hasCreator|dcterms:contributor) <https://d-nb.info/gnd/118607626> ; dc:title ?t .
+    FILTER NOT EXISTS { ?cho (<http://rdaregistry.info/Elements/m/object/P30020>|rico:isDirectlyIncludedIn|dcterms:isPartOf) ?parent }
+  }
+  FILTER(CONTAINS(LCASE(STR(?t)), LCASE(STR(?workLabel))))
+} GROUP BY ?workLabel ORDER BY DESC(?records)

@@ -1,0 +1,15 @@
+# Test tooling for gemea scripts. Install: .venv/bin/python -m pip install -r requirements-dev.txt
+pytest>=8
+rapidfuzz>=3
+# pinned: the German word list and its Zipf values change with the release (werklink-D21)
+wordfreq==3.1.1
+ruff
+mypy
+# sample_werk_links.py writes the labelling workbook (werklink-D37)
+openpyxl==3.1.5
+types-openpyxl
+# quality/shacl/: the DDB quality shapes, their fixture runner and tests (graphs v2.0 release); validate_records.py run also needs langcodes (requirements-transform.txt)
+pyshacl==0.40.2
+rdflib==7.6.0
+# alignment_to_sssom.py: validating mappings/*.sssom.tsv and its parse test (bundles sssom-schema 1.0.0, matching SSSOM 1.0)
+sssom==0.4.16

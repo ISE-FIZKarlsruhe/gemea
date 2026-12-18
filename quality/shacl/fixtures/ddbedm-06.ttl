@@ -1,0 +1,29 @@
+# Fixture for `DDBEDM-06 hasMet event tokens`.
+# Conforming: Goethe-Faust record 5ODCM46WL6NHP2ZVX2ELIOJW6R52P554, triples copied
+# from the passthrough output gemea output/transform/trace-faust-examples/faust-examples.nq.
+# Violating record 23KUA5NVHEDNAAG277H7UQJ4NTADQ5SN (inspected, inventory row):
+# hasMet holds the token event/creation and no Event exists. The emitter writes
+# the token as the relative IRI <event/creation>, which Turtle would resolve
+# against the file location and rdflib cannot parse in N-Quads; the fixture
+# uses an absolute stand-in. The check (sh:class) does not depend on the string.
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- conforming -------------------------------------------------------------
+item:5ODCM46WL6NHP2ZVX2ELIOJW6R52P554 a edm:ProvidedCHO ;
+    edm:hasMet <urn:ddbedm:J6CH4JXNOUIRWNEIZUW63LHWCS76CQT7>, <urn:ddbedm:PXLJT3WAZRW255EPQF3U5GISLLDUEWU3> .
+<urn:ddbedm:J6CH4JXNOUIRWNEIZUW63LHWCS76CQT7> a edm:Event ;
+    edm:hasType lido:lido00012 .
+<urn:ddbedm:PXLJT3WAZRW255EPQF3U5GISLLDUEWU3> a edm:Event ;
+    edm:hasType lido:lido00228 .
+
+# --- violating --------------------------------------------------------------
+item:23KUA5NVHEDNAAG277H7UQJ4NTADQ5SN a edm:ProvidedCHO ;
+    edm:hasMet <urn:fixture-unresolved:event/creation> .

@@ -1,0 +1,11 @@
+# E1 batch 3, graph/ddbedm. CQ10-0018 "Which objects belong to collection C?"
+# Collection C picked from the data: 'Modellsammlung/Architekturmodelle', the only Museum
+# collection named in dcterms:isPartOf (1,289 records; collection_membership_signals_20261207.csv, e1_cq10_batch_authorities_20261212.csv).
+# DDB-EDM has no collection node: membership is a literal.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?c { "Modellsammlung/Architekturmodelle"@ger "Modellsammlung/Architekturmodelle" }
+    ?cho dcterms:isPartOf ?c .
+  }
+}

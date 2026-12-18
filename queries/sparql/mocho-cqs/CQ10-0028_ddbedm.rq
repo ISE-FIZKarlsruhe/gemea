@@ -1,0 +1,11 @@
+# E1 batch 3, graph/ddbedm. CQ10-0028 "Are there objects dedicated to another person?"
+# Dedicatees appear as dc:contributor values with the role '(Widmungsempfänger)'; no LIDO dedication event (lido00878)
+# occurs (e1_cq10_batch_authorities_20261212.csv). A substring filter over all contributors would scan the graph, so the
+# query matches the 20 most frequent dedicatee literals exactly: a lower bound (all 236 values: 1,548 record-value pairs).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) (COUNT(DISTINCT ?d) AS ?dedicatees) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?d { "Grimaldo, Carlo (Widmungsempfänger)"@zxx "Joachim Ernst <Brandenburg-Ansbach, Markgraf> (Widmungsempfänger)"@zxx "Matthias <Heiliges Römisches Reich, Kaiser> (1557-1619) (Widmungsempfänger)"@zxx "Friedrich Wilhelm <Brandenburg, Kurfürst (1620-1688)> (Widmungsempfänger)"@zxx "Maffei, Antonio (Widmungsempfänger)"@zxx "Caetani, Enrico (1550-1599) (Cardinal, Legat) (Widmungsempfänger)"@zxx "Lvillier, Giovana (tätig um 1626), Italien (Widmungsempfänger)"@zxx "Mori, Pompeo dalli doi (Widmungsempfänger)"@zxx "Cosimo II. <Toskana, Großherzog> (1590-1621) (Widmungsempfänger)"@zxx "Georg III. <Großbritannien, König> (1738-1820) (Widmungsempfänger)"@zxx "Karl V. <Heiliges Römisches Reich, Kaiser> (1500-1558) (Widmungsempfänger)"@zxx "Ernst <Österreich, Erzherzog> (Widmungsempfänger)"@zxx "August d.J. <Braunschweig-Lüneburg, Herzog (1579-1666)> (Widmungsempfänger)"@zxx "Olivieri, Bernardino (Widmungsempfänger)"@zxx "Ferdinand II. <Toskana, Großherzog> (Widmungsempfänger)"@zxx "August Wilhelm <Braunschweig-Wolfenbüttel, Herzog (1662-1731)> (Widmungsempfänger)"@zxx "Albert IV., Regensburg, Bischof (Widmungsempfänger)"@zxx "Alamanius / Alm[m]anius, Aloysius / Aloyzius (Widmungsempfänger)"@zxx "Philipp II. <Spanien, König (1527-1598)> (Widmungsempfänger)"@zxx "August II. <Polen, König> (1670-1733) (Widmungsempfänger)"@zxx }
+    ?cho dc:contributor ?d .
+  }
+}

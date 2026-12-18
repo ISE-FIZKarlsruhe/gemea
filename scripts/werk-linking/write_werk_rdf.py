@@ -17,7 +17,9 @@
 #                   gnd-work-links-<run-id>.nq  graph/work and graph/work/<run-id>/{rule-span, model-span}
 #                   prov-<run-id>.nq            the run provenance, all in graph/prov
 #                   werk-rdf-<run-id>.json      this writer's record: its commit and code SHA-256, input
-#                                               and output checksums, counts per graph, gaps
+#                                               and output checksums, link rows per path, link kinds,
+#                                               performance dates (dated/undated/several, only with
+#                                               playbill links), counts per graph, gaps
 #               Exit codes: 0 success, 1 failure, 2 usage error.
 # Dependencies: standard library; nquads.py, run_files.py, ner.py, linking.py, handcheck.py beside this file; git.
 # Assumptions:  Only --decision baseline runs are written. Not written: runs that reused Flair.
@@ -216,6 +218,9 @@ def main(argv: list[str] | None = None) -> int:
     for graph, size in sizes.items():
         logger.info("%s: %d triples", graph, size)
     logger.info("Link rows: %s", ", ".join(f"{path} {n}" for path, n in sorted(counts.rows.items())))
+    logger.info("Link kinds: %s", ", ".join(f"{kind} {n}" for kind, n in sorted(counts.kinds.items())))
+    if counts.kinds.get("performance"):
+        logger.info("Performance dates: %s", ", ".join(f"{state} {n}" for state, n in counts.dates.items()))
     logger.info("Gaps: %s", ", ".join(gaps) or "none")
     # ru_maxrss is bytes on macOS and kilobytes on Linux
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1 << 20 if sys.platform == "darwin" else 1 << 10)
@@ -246,9 +251,13 @@ def main(argv: list[str] | None = None) -> int:
             paths["prov"].name: {"sha256": prov.sha256, "quads": prov.count},
         },
         "link_rows": dict(sorted(counts.rows.items())),
-        "triples_per_graph": sizes,
-        "gaps": gaps,
+        "link_kinds": dict(sorted(counts.kinds.items())),
     }
+    # Only for runs with playbill links, all three states in fixed order.
+    if counts.kinds.get("performance"):
+        record["performance_dates"] = dict(counts.dates)
+    record["triples_per_graph"] = sizes
+    record["gaps"] = gaps
     temp = paths["record"].with_name(paths["record"].name + ".tmp")
     try:
         temp.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")

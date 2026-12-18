@@ -1,0 +1,1492 @@
+{
+  "properties": {
+    "item-id": "223ZWIZMKRPEKXZ567L5J3NCOK7QHZQF",
+    "dataset-id": "6621663927404944kFtp",
+    "dataset-label": "ZBW-DDB-DC",
+    "revision-id": "28",
+    "ingest-date": "2025-03-10T11:44:15+0100",
+    "cortex-type": "Kultur",
+    "mapping-version": "6.2",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte002",
+      "",
+      ""
+    ],
+    "provider-name": "ZBW - Deutsche Zentralbibliothek für Wirtschaftswissenschaften - Leibniz-Informationszentrum Wirtschaft",
+    "provider-europeana-name": "",
+    "provider-parent-id": "",
+    "provider-facebook": "",
+    "provider-twitter": "",
+    "provider-uri": "http://www.zbw.eu/ueber_uns/bibliotheksprofil.htm",
+    "provider-email": "",
+    "provider-collection": "",
+    "provider-item-id": "oai:econstor.eu:10419/146952",
+    "provider-item-id-type": "",
+    "provider-id": "00014280",
+    "provider-ddb-id": "NOFGOYFJNAE4DYCIPNUJXZ7JUX7VGLJG",
+    "provider-isil": "",
+    "provider-logo": "",
+    "provider-longitude": "10.15638",
+    "provider-latitude": "54.33883",
+    "provider-state": "Schleswig-Holstein",
+    "provider-parents": {
+      "parents": null
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "7NW6WZJU7Q46NAKQCCW4RWEBAAFBI3JH",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/223ZWIZMKRPEKXZ567L5J3NCOK7QHZQF",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "http://hdl.handle.net/10419/146952",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": null,
+        "edmRights": {
+          "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "ZBW - Deutsche Zentralbibliothek für Wirtschaftswissenschaften - Leibniz-Informationszentrum Wirtschaft"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/NOFGOYFJNAE4DYCIPNUJXZ7JUX7VGLJG",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": null,
+        "aggregator": null,
+        "hasView": null
+      },
+      "WebResource": [
+        {
+          "about": "http://hdl.handle.net/10419/146952",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt003",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt003",
+          "notation": "mediatype_003",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte002",
+          "notation": "sec_02",
+          "prefLabel": null
+        },
+        {
+          "about": "7TUSC4WR2ITEZ4EBQ74AMHKCENH463IE",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "de",
+            "$": "Arbeitspapier"
+          }
+        },
+        {
+          "about": "N4U2YJTKZGVHBQQ52HPXM2GQVDAKDPLR",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Wirtschaft"
+          }
+        },
+        {
+          "about": "AKQVTHETCMZOY5OFRLRHRRKSZOKZB3GN",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Banks; Depository Institutions; Micro Finance Institutions; Mortgages"
+          }
+        },
+        {
+          "about": "BWSPIBZL6H47UJ22Q7IBUCCLWFROYLZU",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Financial Institutions and Services: Government Policy and Regulation"
+          }
+        },
+        {
+          "about": "LBEXWAQW5P3NKE4WXJLDKGRQP5FFTUBO",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Intergovernmental Relations; Federalism; Secession"
+          }
+        },
+        {
+          "about": "QR3EH5FJSB7VYQ35ZDCWSAPOJIDCEZKD",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Business and Securities Law"
+          }
+        },
+        {
+          "about": "6HWKXT5VDTSJKDDUEYEYJAJDA33B2XYW",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Regulated Industries and Administrative Law"
+          }
+        },
+        {
+          "about": "L7X5GPEW2QZWGUFGDVHAYV3I77Z46TGO",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Firm Organization and Market Structure"
+          }
+        },
+        {
+          "about": "B52UREIUIDZHJGECR3D6CHQNSBQ2OERE",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "prudential supervision"
+          }
+        },
+        {
+          "about": "7YKQZ6CP2H6P6ZQBDZBGG2KO437HPL5D",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "banking union"
+          }
+        },
+        {
+          "about": "YDXXNP7VR43QIHMFTMUQN2JIPO3RDSVK",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "regulatory capture"
+          }
+        },
+        {
+          "about": "GKIC7BHWAHHQQRWTTABFBSW7EDSVH7JY",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "political economy of bureaucracy"
+          }
+        },
+        {
+          "about": "C3A2TKBYNUDMFZQEB436KJ52OR3RUWNF",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Single Supervisory Mechanism (SSM)"
+          }
+        },
+        {
+          "about": "ROCCJVKRZLHPVI5N3M5A7ECIRWJIL5U3",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "European Central Bank (ECB)"
+          }
+        },
+        {
+          "about": "CEQOOFUUWO364B73IF2RRBAQQAS2QEUM",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "zxx",
+            "$": "European Banking Authority (EBA)"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/NOFGOYFJNAE4DYCIPNUJXZ7JUX7VGLJG",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "ZBW - Deutsche Zentralbibliothek für Wirtschaftswissenschaften - Leibniz-Informationszentrum Wirtschaft"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte002",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "JHJ3NXM7F4Y335QUBK6B7RWYOMVEZXQZ",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Tröger, Tobias H."
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "C66OWP3V2O7LORUOKE6H7S53N6SL35EG",
+            "$": ""
+          }
+        },
+        {
+          "about": "MHUE2ZHJSR3KV3X5G3U26NH4ZSGAOPAQ",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Goethe University Frankfurt, SAFE - Sustainable Architecture for Finance in Europe"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "AM4QS4L3GS6YEJWLZO6J2ENPAHTAFTEU",
+            "$": ""
+          }
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/223ZWIZMKRPEKXZ567L5J3NCOK7QHZQF",
+        "currentLocation": {
+          "resource": "#/currentLocation/",
+          "lang": null,
+          "$": ""
+        },
+        "hasType": [
+          {
+            "resource": "7TUSC4WR2ITEZ4EBQ74AMHKCENH463IE",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hasMet": [
+          {
+            "resource": "C66OWP3V2O7LORUOKE6H7S53N6SL35EG",
+            "$": ""
+          },
+          {
+            "resource": "AM4QS4L3GS6YEJWLZO6J2ENPAHTAFTEU",
+            "$": ""
+          }
+        ],
+        "edmType": "TEXT",
+        "description": [
+          {
+            "resource": null,
+            "lang": "eng",
+            "$": "This paper analyzes the new architecture for the prudential supervision of banks in the euro area. It is primarily concerned with the likely effectiveness of the SSM as a regime that intends to bolster financial stability in the steady state. By using insights from the political economy of bureaucracy it finds that the SSM is overly focused on sharp tools to discipline captured national supervisors and thus underincentivizes their top-level personnel to voluntarily contribute to rigid supervision. The success of the SSM in this regard will hinge on establishing a common supervisory culture that provides positive incentives for national supervisors. To this end, the internal decision making structure of the ECB in supervisory matters provides some integrative elements. Yet, the complex procedures also impede swift decision making and do not solve the problem adequately. Ultimately, a careful design and animation of the ECB-defined supervisory framework and the development of inter-agency career opportunities will be critical. The ECB will become a de facto standard setter that competes with the EBA. A likely standoff in the EBA's Board of Supervisors will lead to a growing gap in regulatory integration between SSM-participants and other EU Member States. Joining the SSM as a non-euro area Member State is unattractive because the current legal framework grants no voting rights in the ECB's ultimate decision making body. It also does not supply a credible commitment opportunity for Member States who seek to bond to high quality supervision."
+          }
+        ],
+        "creator": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Tröger, Tobias H."
+          }
+        ],
+        "identifier": [
+          "DOI: doi:10.2139/ssrn.2311353",
+          "Handle: http://hdl.handle.net/10419/146952"
+        ],
+        "language": "eng",
+        "dcType": {
+          "resource": null,
+          "lang": "de",
+          "$": "Arbeitspapier"
+        },
+        "dcSubject": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Wirtschaft"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Banks; Depository Institutions; Micro Finance Institutions; Mortgages"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Financial Institutions and Services: Government Policy and Regulation"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Intergovernmental Relations; Federalism; Secession"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Business and Securities Law"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Regulated Industries and Administrative Law"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Firm Organization and Market Structure"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "prudential supervision"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "banking union"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "regulatory capture"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "political economy of bureaucracy"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Single Supervisory Mechanism (SSM)"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "European Central Bank (ECB)"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "European Banking Authority (EBA)"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": "eng",
+          "$": "The single supervisory mechanism - Panacea of quack banking regulation? Preliminary assessment of the evolving regime for the prudential supervision of banks with ECB involvement"
+        },
+        "dcTermsSubject": [
+          {
+            "resource": "N4U2YJTKZGVHBQQ52HPXM2GQVDAKDPLR",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "AKQVTHETCMZOY5OFRLRHRRKSZOKZB3GN",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "BWSPIBZL6H47UJ22Q7IBUCCLWFROYLZU",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "LBEXWAQW5P3NKE4WXJLDKGRQP5FFTUBO",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "QR3EH5FJSB7VYQ35ZDCWSAPOJIDCEZKD",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "6HWKXT5VDTSJKDDUEYEYJAJDA33B2XYW",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "L7X5GPEW2QZWGUFGDVHAYV3I77Z46TGO",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "B52UREIUIDZHJGECR3D6CHQNSBQ2OERE",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "7YKQZ6CP2H6P6ZQBDZBGG2KO437HPL5D",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "YDXXNP7VR43QIHMFTMUQN2JIPO3RDSVK",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "GKIC7BHWAHHQQRWTTABFBSW7EDSVH7JY",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "C3A2TKBYNUDMFZQEB436KJ52OR3RUWNF",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "ROCCJVKRZLHPVI5N3M5A7ECIRWJIL5U3",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "CEQOOFUUWO364B73IF2RRBAQQAS2QEUM",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "dcTermsLanguage": [
+          {
+            "resource": "http://id.loc.gov/vocabulary/iso639-2/eng",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "issued": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "2014"
+          }
+        ],
+        "dcTermSubject": [
+          {
+            "resource": "N4U2YJTKZGVHBQQ52HPXM2GQVDAKDPLR",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "AKQVTHETCMZOY5OFRLRHRRKSZOKZB3GN",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "BWSPIBZL6H47UJ22Q7IBUCCLWFROYLZU",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "LBEXWAQW5P3NKE4WXJLDKGRQP5FFTUBO",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "QR3EH5FJSB7VYQ35ZDCWSAPOJIDCEZKD",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "6HWKXT5VDTSJKDDUEYEYJAJDA33B2XYW",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "L7X5GPEW2QZWGUFGDVHAYV3I77Z46TGO",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "B52UREIUIDZHJGECR3D6CHQNSBQ2OERE",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "7YKQZ6CP2H6P6ZQBDZBGG2KO437HPL5D",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "YDXXNP7VR43QIHMFTMUQN2JIPO3RDSVK",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "GKIC7BHWAHHQQRWTTABFBSW7EDSVH7JY",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "C3A2TKBYNUDMFZQEB436KJ52OR3RUWNF",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "ROCCJVKRZLHPVI5N3M5A7ECIRWJIL5U3",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "CEQOOFUUWO364B73IF2RRBAQQAS2QEUM",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "C66OWP3V2O7LORUOKE6H7S53N6SL35EG",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00012",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null,
+          "occuredAt": null,
+          "P11_had_participant": [
+            {
+              "resource": "JHJ3NXM7F4Y335QUBK6B7RWYOMVEZXQZ",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        },
+        {
+          "about": "AM4QS4L3GS6YEJWLZO6J2ENPAHTAFTEU",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00228",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": [
+            {
+              "resource": "YCQU2WMFHXUFY35B5GDJIPVZIEZGFWWM",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "occuredAt": [
+            {
+              "resource": "KKTBKOB5S2SAFPH36FTM7H56IUCFAKJG",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "P11_had_participant": [
+            {
+              "resource": "MHUE2ZHJSR3KV3X5G3U26NH4ZSGAOPAQ",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        }
+      ],
+      "Place": [
+        {
+          "about": "YCQU2WMFHXUFY35B5GDJIPVZIEZGFWWM",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Frankfurt a. M."
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": {
+        "about": "KKTBKOB5S2SAFPH36FTM7H56IUCFAKJG",
+        "begin": {
+          "lang": null,
+          "$": "2014"
+        },
+        "end": {
+          "lang": null,
+          "$": "2014"
+        }
+      }
+    }
+  },
+  "indexing-profile": {
+    "item-id": "223ZWIZMKRPEKXZ567L5J3NCOK7QHZQF",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Frankfurt a. M."
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Frankfurt a. M."
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Goethe University Frankfurt, SAFE - Sustainable Architecture for Finance in Europe",
+          "Tröger, Tobias H."
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Goethe University Frankfurt, SAFE - Sustainable Architecture for Finance in Europe",
+          "Tröger, Tobias H."
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Goethe University Frankfurt, SAFE - Sustainable Architecture for Finance in Europe",
+          "Tröger, Tobias H.",
+          "Goethe University Frankfurt, SAFE - Sustainable Architecture for Finance in Europe_1_affiliate_fct_involved",
+          "Tröger, Tobias H._1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Goethe University Frankfurt, SAFE - Sustainable Architecture for Finance in Europe",
+          "Tröger, Tobias H.",
+          "Goethe University Frankfurt, SAFE - Sustainable Architecture for Finance in Europe_1_affiliate_fct_involved",
+          "Tröger, Tobias H._1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Arbeitspapier",
+          "Banks; Depository Institutions; Micro Finance Institutions; Mortgages",
+          "Business and Securities Law",
+          "European Banking Authority (EBA)",
+          "European Central Bank (ECB)",
+          "Financial Institutions and Services: Government Policy and Regulation",
+          "Firm Organization and Market Structure",
+          "Intergovernmental Relations; Federalism; Secession",
+          "Regulated Industries and Administrative Law",
+          "Single Supervisory Mechanism (SSM)",
+          "Wirtschaft",
+          "banking union",
+          "political economy of bureaucracy",
+          "prudential supervision",
+          "regulatory capture"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Arbeitspapier",
+          "Banks; Depository Institutions; Micro Finance Institutions; Mortgages",
+          "Business and Securities Law",
+          "European Banking Authority (EBA)",
+          "European Central Bank (ECB)",
+          "Financial Institutions and Services: Government Policy and Regulation",
+          "Firm Organization and Market Structure",
+          "Intergovernmental Relations; Federalism; Secession",
+          "Regulated Industries and Administrative Law",
+          "Single Supervisory Mechanism (SSM)",
+          "Wirtschaft",
+          "banking union",
+          "political economy of bureaucracy",
+          "prudential supervision",
+          "regulatory capture"
+        ]
+      },
+      {
+        "name": "topic_fct",
+        "value": [
+          "Banks; Depository Institutions; Micro Finance Institutions; Mortgages",
+          "Business and Securities Law",
+          "European Banking Authority (EBA)",
+          "European Central Bank (ECB)",
+          "Financial Institutions and Services: Government Policy and Regulation",
+          "Firm Organization and Market Structure",
+          "Intergovernmental Relations; Federalism; Secession",
+          "Regulated Industries and Administrative Law",
+          "Single Supervisory Mechanism (SSM)",
+          "Wirtschaft",
+          "banking union",
+          "political economy of bureaucracy",
+          "prudential supervision",
+          "regulatory capture"
+        ]
+      },
+      {
+        "name": "topic_fct_autocomplete",
+        "value": [
+          "Banks; Depository Institutions; Micro Finance Institutions; Mortgages",
+          "Business and Securities Law",
+          "European Banking Authority (EBA)",
+          "European Central Bank (ECB)",
+          "Financial Institutions and Services: Government Policy and Regulation",
+          "Firm Organization and Market Structure",
+          "Intergovernmental Relations; Federalism; Secession",
+          "Regulated Industries and Administrative Law",
+          "Single Supervisory Mechanism (SSM)",
+          "Wirtschaft",
+          "banking union",
+          "political economy of bureaucracy",
+          "prudential supervision",
+          "regulatory capture"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Arbeitspapier"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Arbeitspapier"
+        ]
+      },
+      {
+        "name": "language_fct",
+        "value": [
+          "eng"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_003"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "ZBW - Deutsche Zentralbibliothek für Wirtschaftswissenschaften - Leibniz-Informationszentrum Wirtschaft"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "ZBW - Deutsche Zentralbibliothek für Wirtschaftswissenschaften - Leibniz-Informationszentrum Wirtschaft"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/NOFGOYFJNAE4DYCIPNUJXZ7JUX7VGLJG"
+        ]
+      },
+      {
+        "name": "dataprovider_fct",
+        "value": [
+          "ZBW - Deutsche Zentralbibliothek für Wirtschaftswissenschaften - Leibniz-Informationszentrum Wirtschaft"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_autocomplete",
+        "value": [
+          "ZBW - Deutsche Zentralbibliothek für Wirtschaftswissenschaften - Leibniz-Informationszentrum Wirtschaft"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/NOFGOYFJNAE4DYCIPNUJXZ7JUX7VGLJG"
+        ]
+      },
+      {
+        "name": "apd_keywords_fct",
+        "value": [
+          "Banks; Depository Institutions; Micro Finance Institutions; Mortgages",
+          "Business and Securities Law",
+          "European Banking Authority (EBA)",
+          "European Central Bank (ECB)",
+          "Financial Institutions and Services: Government Policy and Regulation",
+          "Firm Organization and Market Structure",
+          "Intergovernmental Relations; Federalism; Secession",
+          "Regulated Industries and Administrative Law",
+          "Single Supervisory Mechanism (SSM)",
+          "Wirtschaft",
+          "banking union",
+          "political economy of bureaucracy",
+          "prudential supervision",
+          "regulatory capture"
+        ]
+      },
+      {
+        "name": "apd_keywords_fct_autocomplete",
+        "value": [
+          "Banks; Depository Institutions; Micro Finance Institutions; Mortgages",
+          "Business and Securities Law",
+          "European Banking Authority (EBA)",
+          "European Central Bank (ECB)",
+          "Financial Institutions and Services: Government Policy and Regulation",
+          "Firm Organization and Market Structure",
+          "Intergovernmental Relations; Federalism; Secession",
+          "Regulated Industries and Administrative Law",
+          "Single Supervisory Mechanism (SSM)",
+          "Wirtschaft",
+          "banking union",
+          "political economy of bureaucracy",
+          "prudential supervision",
+          "regulatory capture"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_02"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2025-03-10T11:44:15+0100"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "text",
+    "type": "Kultur",
+    "title": "The single supervisory mechanism - Panacea of quack banking regulation? Preliminary assessment of the evolving regime for the prudential supervision of banks with ECB involvement",
+    "subtitle": "Arbeitspapier, Scientific paper",
+    "thumbnail": {
+      "href": null
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "oai:econstor.eu:10419/146952",
+      "label": "The single supervisory mechanism - Panacea of quack banking regulation? Preliminary assessment of the evolving regime for the prudential supervision of banks with ECB involvement",
+      "title": "The single supervisory mechanism - Panacea of quack banking regulation? Preliminary assessment of the evolving regime for the prudential supervision of banks with ECB involvement",
+      "subtitle": "Arbeitspapier, Scientific paper",
+      "rights": "",
+      "metdata-rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "origin": "http://hdl.handle.net/10419/146952",
+      "category": "Kultur",
+      "media": "text",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://rightsstatements.org/vocab/InC/1.0/"
+      },
+      "institution": {
+        "id": "NOFGOYFJNAE4DYCIPNUJXZ7JUX7VGLJG",
+        "url": "http://www.zbw.eu/ueber_uns/bibliotheksprofil.htm",
+        "name": "ZBW - Deutsche Zentralbibliothek für Wirtschaftswissenschaften - Leibniz-Informationszentrum Wirtschaft",
+        "logo-institution-ddbid": null
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_mus_neu_020",
+              "name": "Objektbezeichnung",
+              "value": [
+                {
+                  "content": "Arbeitspapier",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_050",
+              "name": "Objektbeschreibung",
+              "value": [
+                {
+                  "content": "This paper analyzes the new architecture for the prudential supervision of banks in the euro area. It is primarily concerned with the likely effectiveness of the SSM as a regime that intends to bolster financial stability in the steady state. By using insights from the political economy of bureaucracy it finds that the SSM is overly focused on sharp tools to discipline captured national supervisors and thus underincentivizes their top-level personnel to voluntarily contribute to rigid supervision. The success of the SSM in this regard will hinge on establishing a common supervisory culture that provides positive incentives for national supervisors. To this end, the internal decision making structure of the ECB in supervisory matters provides some integrative elements. Yet, the complex procedures also impede swift decision making and do not solve the problem adequately. Ultimately, a careful design and animation of the ECB-defined supervisory framework and the development of inter-agency career opportunities will be critical. The ECB will become a de facto standard setter that competes with the EBA. A likely standoff in the EBA's Board of Supervisors will lead to a growing gap in regulatory integration between SSM-participants and other EU Member States. Joining the SSM as a non-euro area Member State is unattractive because the current legal framework grants no voting rights in the ECB's ultimate decision making body. It also does not supply a credible commitment opportunity for Member States who seek to bond to high quality supervision.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_340",
+              "name": "Klassifikation",
+              "value": [
+                {
+                  "content": "Wirtschaft",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Banks; Depository Institutions; Micro Finance Institutions; Mortgages",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Financial Institutions and Services: Government Policy and Regulation",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Intergovernmental Relations; Federalism; Secession",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Business and Securities Law",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Regulated Industries and Administrative Law",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Firm Organization and Market Structure",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_011",
+              "name": "Thema",
+              "value": [
+                {
+                  "content": "prudential supervision",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "banking union",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "regulatory capture",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "political economy of bureaucracy",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Single Supervisory Mechanism (SSM)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "European Central Bank (ECB)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "European Banking Authority (EBA)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Geistige Schöpfung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Tröger, Tobias H.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Veröffentlichung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Goethe University Frankfurt, SAFE - Sustainable Architecture for Finance in Europe",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_120",
+              "name": "(wo)",
+              "value": [
+                {
+                  "content": "Frankfurt a. M.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "2014",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_004",
+              "name": "Erschienen in",
+              "value": [
+                {
+                  "content": "Series: SAFE Working Paper ; No. 27 [rev.]",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_008",
+              "name": "Sprache",
+              "value": [
+                {
+                  "content": "Englisch",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_013b",
+              "name": "URN",
+              "value": [
+                {
+                  "content": "urn:nbn:de:hebis:30:3-315503",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_013f",
+              "name": "Handle",
+              "value": [
+                {
+                  "content": "http://hdl.handle.net/10419/146952",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_013e",
+              "name": "DOI",
+              "value": [
+                {
+                  "content": "doi:10.2139/ssrn.2311353",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "The single supervisory mechanism - Panacea of quack banking regulation? Preliminary assessment of the evolving regime for the prudential supervision of banks with ECB involvement",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "The single supervisory mechanism - Panacea of quack banking regulation? Preliminary assessment of the evolving regime for the prudential supervision of banks with ECB involvement",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://rightsstatements.org/vocab/InC/1.0/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_003",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "6621663927404944kFtp",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "ZBW-DDB-DC",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "80867880696967465lGoI",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "00014280",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "6.2",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "dc_rdf",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://purl.org/dc/elements/1.1/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "223ZWIZMKRPEKXZ567L5J3NCOK7QHZQF",
+      "record": {
+        "ref": "223ZWIZMKRPEKXZ567L5J3NCOK7QHZQF",
+        "href": "/items/223ZWIZMKRPEKXZ567L5J3NCOK7QHZQF/source/record",
+        "type": "http://purl.org/dc/elements/1.1/",
+        "id": null
+      }
+    }
+  },
+  "aggregator-info": null,
+  "binaries": {
+    "binary": null
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

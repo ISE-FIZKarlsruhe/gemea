@@ -1,0 +1,29 @@
+# E1 batch 2, graph/ddbedm. CQ08-0003 "Look for digitized copies of "Die Räuber""
+# ddbkg CQ3: title regex 'Die Räuber' over all expressions. A substring filter over every title times out
+#, so the titles are those of records with Schiller as agent (Die Räuber is his).
+# Digitized = the record has an edm:type; grouped by it.
+# Agent: dc:creator or dc:contributor, as GND IRI (http/https) or as the literal forms in the Parquet (@zxx).
+# Direct path only; the event path (edm:hasMet -> crm:P11_had_participant) is tested once, in
+# CQ08-0001_ddbedm_event.rq.
+# Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?etype (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ai { <http://d-nb.info/gnd/118607626> <https://d-nb.info/gnd/118607626> }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?al { "Schiller, Friedrich"@zxx
+                 "Friedrich Schiller (Geistige Schöpfung)"@zxx
+                 "Schiller, Friedrich (1759-1805) (Verfasser der Textvorlage)"@zxx
+                 "Schiller, Friedrich (1759-1805) (Verfasser des Textes (Kontext))"@zxx
+                 "Schiller, Friedrich von"@zxx }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?al BIND("literal" AS ?via) }
+    ?cho dc:title ?t .
+    FILTER(CONTAINS(STR(?t), "Die Räuber"))
+    ?cho edm:type ?etype .
+  }
+} GROUP BY ?etype

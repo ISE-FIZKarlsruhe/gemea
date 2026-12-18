@@ -1,0 +1,43 @@
+# E1 batch 1, graph/ddbedm. CQ02-0003 "Which objects are about women in legal history (Frauen in der Rechtsgeschichte)?" (subject)
+# Read as two subjects on one record: Frau (GND 4018202-2, 4113617-2; labels Frau, Frauen) and Rechtsgeschichte
+# (GND 4121564-3, 7504001-3). No combined heading occurs in the Parquet.
+# Label branch: literal dc:subject values, and record-internal concepts (urn:ddbedm:<id>) under dcterms:subject with
+# their label; both matched by exact label in every language-tag variant seen in the Parquet (plain, de/ger/deu, zxx,
+# en/eng; und for tags the transform normalised). Counts below the Parquet's mean a missing variant, not missing data.
+# Lookups: data/processed/analysis/e1_cq02_batch_authorities_20261211.csv (IRIs), e1_cq02_batch_labels_20261211.csv
+# (exact labels and tags).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?viaR ?viaF (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ri { <http://d-nb.info/gnd/4121564-3> <https://d-nb.info/gnd/4121564-3> <http://d-nb.info/gnd/7504001-3> <https://d-nb.info/gnd/7504001-3> }
+      VALUES ?rp { dc:subject dcterms:subject }
+      ?cho ?rp ?ri BIND("iri" AS ?viaR) }
+    UNION
+    { VALUES ?rl { "Rechtsgeschichte" "Rechtsgeschichte"@de "Rechtsgeschichte"@ger "Rechtsgeschichte"@deu
+                "Rechtsgeschichte"@zxx "Rechtsgeschichte"@und "Rechtsgeschichte"@en "Rechtsgeschichte"@eng }
+      ?cho dc:subject ?rl BIND("literal" AS ?viaR) }
+    UNION
+    { VALUES ?rl2 { "Rechtsgeschichte" "Rechtsgeschichte"@de "Rechtsgeschichte"@ger "Rechtsgeschichte"@deu
+                "Rechtsgeschichte"@zxx "Rechtsgeschichte"@und "Rechtsgeschichte"@en "Rechtsgeschichte"@eng }
+      ?rc rdfs:label|skos:prefLabel ?rl2 . ?cho dcterms:subject ?rc BIND("concept" AS ?viaR) }
+    { { VALUES ?fi { <http://d-nb.info/gnd/4018202-2> <https://d-nb.info/gnd/4018202-2> <http://d-nb.info/gnd/4113617-2> <https://d-nb.info/gnd/4113617-2> }
+      VALUES ?fp { dc:subject dcterms:subject }
+      ?cho ?fp ?fi BIND("iri" AS ?viaF) }
+    UNION
+    { VALUES ?fl { "Frau" "Frau"@de "Frau"@ger "Frau"@deu
+                "Frau"@zxx "Frau"@und "Frau"@en "Frau"@eng
+                "Frauen" "Frauen"@de "Frauen"@ger "Frauen"@deu
+                "Frauen"@zxx "Frauen"@und "Frauen"@en "Frauen"@eng }
+      ?cho dc:subject ?fl BIND("literal" AS ?viaF) }
+    UNION
+    { VALUES ?fl2 { "Frau" "Frau"@de "Frau"@ger "Frau"@deu
+                "Frau"@zxx "Frau"@und "Frau"@en "Frau"@eng
+                "Frauen" "Frauen"@de "Frauen"@ger "Frauen"@deu
+                "Frauen"@zxx "Frauen"@und "Frauen"@en "Frauen"@eng }
+      ?fc rdfs:label|skos:prefLabel ?fl2 . ?cho dcterms:subject ?fc BIND("concept" AS ?viaF) } }
+  }
+} GROUP BY ?viaR ?viaF

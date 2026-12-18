@@ -1,0 +1,16 @@
+# E1 batch 3, graph/ddbedm. CQ10-0020 "Which record sets (fonds, series, subseries) does object "Faust Der Tragödie erster Teil" belong to?"
+# Archive records titled 'Faust Der Tragödie erster Teil' (114) or '... der ...' (47) (e1_cq10_batch_authorities_20261212.csv), and every record
+# above them (dcterms:isPartOf+), with the ancestor's DDB hierarchy type (ddbedm:hierarchyType) and title.
+# The KG holds no Bestand or Tektonik records, so the chain may stop at the Findbuch.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX ddbedm: <http://www.deutsche-digitale-bibliothek.de/edm/>
+SELECT ?htype ?ancTitle (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?t { "Faust Der Tragödie erster Teil"@zxx "Faust der Tragödie erster Teil"@zxx }
+    ?cho dc:title ?t ; dcterms:isPartOf+ ?anc .
+    OPTIONAL { ?anc ddbedm:hierarchyType ?htype }
+    OPTIONAL { ?anc dc:title ?ancTitle }
+  }
+} GROUP BY ?htype ?ancTitle ORDER BY DESC(?records) LIMIT 100

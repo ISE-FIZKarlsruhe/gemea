@@ -1,0 +1,15 @@
+# E1 batch 1, graph/ddbedm. CQ02-0018 "Which digitized artworks are royalty free?" (rights)
+# Royalty free = reuse without a fee: Public Domain Mark, CC0, CC BY and CC BY-SA (3.0, 4.0), on the Aggregation as
+# edm:rights (the object's rights; dcterms:rights on the Aggregation is the metadata licence). IRIs as in
+# e1_cq02_batch_authorities_20261211.csv. Digitized = edm:type "IMAGE" on the record.
+# "Artwork" is not tested: graph/ddbedm has no sector, and no type set marks artworks across sectors.
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?rights (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?rights { <http://creativecommons.org/publicdomain/mark/1.0/> <http://creativecommons.org/publicdomain/zero/1.0/>
+                     <http://creativecommons.org/licenses/by/3.0/> <http://creativecommons.org/licenses/by/4.0/>
+                     <http://creativecommons.org/licenses/by-sa/3.0/> <http://creativecommons.org/licenses/by-sa/4.0/> }
+    ?agg edm:rights ?rights ; edm:aggregatedCHO ?cho .
+    ?cho edm:type "IMAGE" .
+  }
+} GROUP BY ?rights ORDER BY DESC(?records)
