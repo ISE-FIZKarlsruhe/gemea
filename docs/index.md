@@ -22,7 +22,7 @@ GEMEA asks how this information can be kept when the records are aggregated as d
 GEMEA migrates the records alongside their source rather than replacing it.
 Its pipeline runs in three steps, and each step writes its own named graph over the same records: the DDB-EDM records as delivered, their alignment to MOCHO, and their links to Works in the German Integrated Authority File (GND).
 Because every step keeps the same records, the quality of the metadata can be assessed before and after each step, and each quality issue traced to the step where it appears.
-The quality issues found in the DDB's cortex records, the form in which the DDB stores each object after mapping it (see [Heterogeneous Metadata](/00-heterogeneous-metadata)), are collected in an inventory that can inform the DDB.
+The quality issues found in the DDB's cortex records, the form in which the DDB stores each object after mapping it (see [Heterogeneous Metadata](/00-heterogeneous-metadata)), are collected in [an inventory](/08-quality-inventory) that can inform the DDB.
 
 GEMEA is released in versions and can be queried through a SPARQL endpoint, explored in a Linked Data browser, or used by AI agents through the Model Context Protocol.
 
@@ -136,6 +136,8 @@ The first presentation of GEMEA:
 - [Heterogeneous Metadata](/00-heterogeneous-metadata)
 - [Data Source: From the DDB Cortex Export to Parquet](/01-parquet-source)
 - [Types in DDB and GEMEA](/02-types)
+- [Metadata Quality](/03-metadata-quality)
+- [Quality Inventory](/08-quality-inventory)
 - [Languages and Dates Across Sectors](/04-lang-by-year-write-up)
 
 **Model**: how GEMEA represents them
