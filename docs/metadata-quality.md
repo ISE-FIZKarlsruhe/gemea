@@ -121,7 +121,6 @@ These defects can be fixed at the DDB or by the provider, and the inventory is m
 
 - Defects whose status in the inventory is "to confirm" are not on this page.
 - Several metric mappings are adaptations: Zaveri et al. assess datasets, not links inside one record.
-- Validation shapes (SHACL) exist for most defects, but so far they have run only on the Goethe-Faust subset; corpus-wide results will follow the release.
 - Name matching in the queries is approximate (lower case, trimmed).
 - In the Archive sector, each record repeats the nodes of the records above it, so counts per record include copies.
 - The Goethe-Faust subset comes from the DDB API and differs in places from the full sector dump; some defects therefore show different counts in the subset.
