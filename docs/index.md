@@ -7,7 +7,7 @@ title: "GEMEA: German Memory Atlas"
 
 **GEMEA** /dʒəˈmeɪ.jə/ (German Memory Atlas) is an open knowledge graph over approximately 27.5 million digitised records from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB). The corpus spans seven cultural heritage sectors (archives, libraries, monument preservation, research, media libraries, museums and others) and is aligned to the [MOCHO](https://ise-fizkarlsruhe.github.io/mocho/) Middle Ontology for Cultural Heritage Objects for interoperability.
 The name is written both GEMEA and GeMeA; the two spellings are used interchangeably.
-The alignment is documented in [DDB-EDM to MOCHO Alignment](/mocho-alignment).
+The alignment is documented in [DDB-EDM to MOCHO Alignment](/05-alignment).
 
 The graph is indexed in [QLever](https://github.com/ad-freiburg/qlever) for high-performance SPARQL querying and published through [SHMARQL](https://github.com/epoz/shmarql) as a dereferenceable Linked Data browser. AI agents can query it directly through [mcp-server-qlever](https://github.com/xorwell/mcp-server-qlever), a Model Context Protocol server.
 
@@ -22,7 +22,7 @@ GEMEA asks how this information can be kept when the records are aggregated as d
 GEMEA migrates the records alongside their source rather than replacing it.
 Its pipeline runs in three steps, and each step writes its own named graph over the same records: the DDB-EDM records, with malformed IRIs encoded and internal IDs replaced by `urn:` identifiers, their alignment to MOCHO, and their links to Works in the German Integrated Authority File (GND).
 Because every step keeps the same records, the quality of the metadata can be assessed before and after each step, and each defect traced to the step where it appears.
-The defects found in the DDB's cortex records, the form in which the DDB stores each object after mapping it (see [Heterogeneous Metadata](/heterogeneous-metadata)), are collected in [an inventory](/quality-inventory) that can inform the DDB.
+The defects found in the DDB's cortex records, the form in which the DDB stores each object after mapping it (see [Heterogeneous Metadata](/00-heterogeneous-metadata)), are collected in [an inventory](/08-quality-inventory) that can inform the DDB.
 
 GEMEA is released in versions and can be queried through a SPARQL endpoint, explored in a Linked Data browser, or used by AI agents through the Model Context Protocol.
 
@@ -134,16 +134,17 @@ The first presentation of GEMEA:
 
 **Data**: what the DDB records contain
 
-- [Heterogeneous Metadata](/heterogeneous-metadata)
+- [Heterogeneous Metadata](/00-heterogeneous-metadata)
 - [DDB-EDM](/ddb-edm/)
   - [Types in DDB-EDM](/ddb-edm/types)
+  - [Title Length, 1500–2024](/ddb-edm/title-length)
   - [Languages and Dates Across Sectors](/ddb-edm/languages-and-dates)
 
 **Model and quality**: how GEMEA represents them
 
-- [DDB-EDM to MOCHO Alignment](/mocho-alignment)
-- [Metadata Quality](/metadata-quality), with the [Quality Inventory](/quality-inventory)
-- [Competency Questions](/competency-questions)
+- [DDB-EDM to MOCHO Alignment](/05-alignment)
+- [Competency Questions](/07-competency-questions)
+- [Metadata Quality](/03-metadata-quality), with the [Defect Inventory](/08-quality-inventory)
 - [Provenance](/provenance)
 
 **Data Story**
@@ -153,7 +154,7 @@ The first presentation of GEMEA:
 **Use**
 
 - [Using this site](#using-this-site)
-- [SWIB26 slides](https://doi.org/10.5281/zenodo.24348224)
+- [SWIB26 slides](https://zenodo.org/records/24348224)
 - [GitHub](https://github.com/ISE-FIZKarlsruhe/gemea)
 
 [^ruehle2014]: Rühle, S., Schulze, F., Büchner, M.: Applying a linked data compliant model: The usage of the Europeana Data Model by the Deutsche Digitale Bibliothek. In: Proceedings of the International Conference on Dublin Core and Metadata Applications. Dublin Core Conference, Dublin Core Metadata Initiative, Dublin, OH, USA (2014). [https://doi.org/10.23106/dcmi.952136503](https://doi.org/10.23106/dcmi.952136503)

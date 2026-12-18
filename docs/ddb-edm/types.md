@@ -146,4 +146,4 @@ In GEMEA v2.0, the class comes from the fields filled most reliably per sector:
 - **Where no rule gives a class**, the object is a `mocho:Manifestation`. This holds for the images of Monument Preservation, the Media Library and the Museum, and for all Museum records except videos.
 
 `dc:type` does not otherwise decide a class, because in most sectors it holds each provider's own cataloguing terms as free text (§4), and these terms differ from provider to provider.
-How each DDB field maps to MOCHO is described in [DDB-EDM to MOCHO Alignment](/mocho-alignment).
+How each DDB field maps to MOCHO is described in [DDB-EDM to MOCHO Alignment](/05-alignment).

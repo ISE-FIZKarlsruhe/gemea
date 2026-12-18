@@ -14,6 +14,13 @@ Provenance in GEMEA answers three questions:
 All provenance is written in [PROV-O](https://www.w3.org/TR/prov-o/) to the named graph `https://gemea.ise.fiz-karlsruhe.de/graph/prov`.
 The GND links are described with PROV-CRED ([Tan et al., 2026](https://ceur-ws.org/Vol-4293/paper67.pdf)), an extension of PROV-O for enrichment activities.
 
+PROV-CRED starts from the observation that “KG construction is rarely a single, homogeneous pipeline… It is a mixture of methods with varying reliability and credibility, all writing to the same triple store, where a hallucinated fact looks exactly like a correctly-extracted one” (PROV-CRED poster, [Tan et al., 2026](https://ceur-ws.org/Vol-4293/paper67.pdf)).
+GEMEA's GND Work links are such a mixture: the title in a record is found by rules or by a named-entity recognition model, and each link records which (§3).
+
+![Four enrichment methods write to one knowledge graph; an LLM that retrieves the triples cannot see which method wrote them](/images/provcred-kg-pipeline.svg)
+
+**Figure 1.** Four enrichment methods, from human editorial review to model inference, write to the same knowledge graph; once an LLM retrieves the triples, the method that wrote each one is no longer visible. The percentages are illustrative. From the PROV-CRED poster ([Tan et al., 2026](https://ceur-ws.org/Vol-4293/paper67.pdf)).
+
 This page describes GEMEA v2.0: the full corpus with MOCHO v2.0, as served by the SPARQL endpoint.
 The Goethe-Faust reference build of the v2.0 transform, a separate download, was built earlier and has the earlier record model (§2.3).
 
