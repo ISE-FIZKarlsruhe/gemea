@@ -4,7 +4,7 @@ nav_order: 20
 ---
 # DDB-EDM
 
-The DDB describes each object in DDB-EDM, its extension of the [Europeana Data Model (EDM)](https://pro.europeana.eu/page/edm-documentation) [[1]](#ref-1), and graph/ddbedm holds these records as the DDB delivers them.
+The DDB describes each object in DDB-EDM, its extension of the [Europeana Data Model (EDM)](https://pro.europeana.eu/page/edm-documentation) [[1]](#ref-1), and graph/ddbedm holds these records as the DDB delivers them, with malformed IRIs encoded and internal IDs replaced by `urn:` identifiers.
 A DDB-EDM record is a small graph: the object itself, an `edm:ProvidedCHO`, is linked to the agents, places, concepts, events and time spans that describe it, and an `ore:Aggregation` adds who provides it and where its digital copies are.
 This page shows how these parts are connected, using one real record: [Auguste Hüssener after Emma Körner, portrait of Theodor Körner](https://www.deutsche-digitale-bibliothek.de/item/DBLVUEY5S4WRSZX5YEN4HUZLIBK7D5CB), a stipple engraving of 1858 in the Stiftung Stadtmuseum Berlin.
 

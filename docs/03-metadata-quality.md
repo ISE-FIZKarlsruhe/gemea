@@ -17,7 +17,7 @@ The defect tables, with one example record per defect, are on the [Quality Inven
 | 3 | graph/mocho → GND and Works | a value is linked to an authority or a Work |
 
 Each defect is assigned to the pipeline step at which it first stops a value from being present, usable or linked.
-That assignment is a proposal and is still being checked.
+The assignment is the one of release v2026.12.18 and may change in later releases.
 The same measure is taken on a step's input and on its output, as a share of records.
 
 Knowledge graph research calls for evaluating "the quality of each step of the construction pipeline" and notes that "the complex interaction of the pipeline tasks is not well researched yet" [1] (pp. 11, 42).
@@ -78,7 +78,7 @@ Two examples show the scale:
 | `DDBEDM-16 location ID without node` | `CS9 domain/range type violations` (adapted) | not assigned | no current location is written for a missing node |
 | `DDBEDM-17 time-span link without node` | `CS9 domain/range type violations` (adapted) | not assigned | graph/mocho links the object to each time span that exists; links to a missing span are dropped and counted |
 | `DDBEDM-19 dc:relation as text` | `SA4 misused properties` | 2 | stays in the source: not in the data GEMEA reads |
-| `DDBEDM-23 building history missing in EDM` | `CM3 missing real-world objects` (adapted) | 1 | stays in the source: only in the provider's DenkXweb |
+| `DDBEDM-23 building history missing in EDM` | `CM3 missing real-world objects` | 1 | stays in the source: only in the provider's DenkXweb |
 | `DDBEDM-26 event IDs shared across records` | `CN3 ambiguous annotations` | 1 | events are scoped per record |
 | `DDBEDM-27 unlinked Agents` | `CM2 missing property values` | 2 | not handled in v2.0 |
 | `DDBEDM-29 isPartOf as text` | `CS3 datatype vs. object property misuse` (adapted) | 1 | graph/mocho writes part-whole links only to IRIs |

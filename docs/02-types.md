@@ -6,7 +6,7 @@ nav_order: 30
 
 A DDB record says what kind of object it describes in four different fields: the media type, the hierarchy type, `dc:type` and `edm:hasType`.
 They answer different questions, use different vocabularies, and each of the seven DDB sectors fills them in its own way, following its own cataloguing practice.
-This page shows what each field holds, and how GEMEA uses them: graph/ddbedm keeps all four as DDB delivers them, and graph/mocho derives a class for each object from them.
+This page shows what each field holds, and how GEMEA uses them: graph/ddbedm keeps all four as DDB delivers them (only malformed IRIs are encoded), and graph/mocho derives a class for each object from them.
 
 All counts are for the 27,526,560 DDB records in GEMEA v2.0. Hover over a chart to see the numbers.
 
@@ -135,7 +135,7 @@ The exceptions are the Library, where 22.17 % of the records with both fields ca
 
 ## 5. Type fields in GEMEA
 
-graph/ddbedm keeps all four fields as DDB delivers them.
+graph/ddbedm keeps all four fields as DDB delivers them, with malformed IRIs encoded.
 graph/mocho reads them to give each object a class in [MOCHO](https://ise-fizkarlsruhe.github.io/mocho), and keeps the media type, the hierarchy type and the linked `edm:hasType` values as IRIs.
 
 In GEMEA v2.0, the class comes from the fields filled most reliably per sector:

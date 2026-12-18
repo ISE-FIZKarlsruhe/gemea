@@ -86,7 +86,7 @@ All records arrive in GEMEA as DDB-EDM [[1]](#ref-1), the DDB's extension of the
 - The DDB mapping sends *refers to*, *is about* and *depicts* to one property, `dcterms:subject`, which is enough to separate what an object is about from its lifecycle, as the portal's search facets require [[1]](#ref-1).
 - In the data, many agent names under `dc:creator` or `dc:contributor` carry the agent's role in brackets, e.g. "Name (Fotograf)".
 
-GEMEA keeps DDB-EDM as delivered in graph/ddbedm, and aligns it to [MOCHO](/05-alignment) in graph/mocho, where each object gets a specific class and agent roles written in the name become typed links.
+GEMEA keeps DDB-EDM in graph/ddbedm, with malformed IRIs encoded and internal IDs replaced by `urn:` identifiers, and aligns it to [MOCHO](/05-alignment) in graph/mocho, where each object gets a specific class and agent roles written in the name become typed links.
 
 ## 5. Acknowledgement
 

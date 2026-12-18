@@ -34,7 +34,7 @@ The 71.5% corpus-wide year coverage masks variation from 2.2% in Museum to 89.9%
 
 ![Date coverage by sector](https://raw.githubusercontent.com/ISE-FIZKarlsruhe/gemea/main/docs/images/fig_date_coverage_sector.png)
 
-Monument (52.5%) and Archive (67.6%) have gaps for different reasons. In Monument Preservation, many records hold no value in the date fields GEMEA reads; in the Archive, the gaps lie in records with empty date slots, not in objects without temporal context.
+Monument Preservation (52.5%) and Archive (67.6%) have gaps for different reasons. In Monument Preservation, many records hold no value in the date fields GEMEA reads; in the Archive, the gaps lie in records with empty date slots, not in objects without temporal context.
 
 ## 4. Date-type structure reflects each sector's cataloguing convention
 
@@ -42,4 +42,4 @@ The type of date struct — `creation`, `publication`, or `unknown_event` — is
 
 ![Date-type composition by sector](https://raw.githubusercontent.com/ISE-FIZKarlsruhe/gemea/main/docs/images/fig_date_types_sector.png)
 
-Monument produces no `publication` structs — its 46,512 date structs split between `creation` (24,444) and `unknown_event` (22,068) — because preservation records express temporal information as creation or survey dates, not publication events. Media Library mirrors Archive structurally: `unknown_event` dominates (1,109,988 structs) because its media objects are linked through LIDO event chains whose type URIs are not in the set GEMEA recognises. For GeMeA's temporal queries, `publication` is the reliable date signal in Library and Research; outside those sectors, `unknown_event` structs must be parsed further or treated as approximate.
+Monument Preservation produces no `publication` structs — its 46,512 date structs split between `creation` (24,444) and `unknown_event` (22,068) — because preservation records express temporal information as creation or survey dates, not publication events. Media Library mirrors Archive structurally: `unknown_event` dominates (1,109,988 structs) because its media objects are linked through LIDO event chains whose type URIs are not in the set GEMEA recognises. For GEMEA's temporal queries, `publication` is the reliable date signal in Library and Research; outside those sectors, `unknown_event` structs must be parsed further or treated as approximate.

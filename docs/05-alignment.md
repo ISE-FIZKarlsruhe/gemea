@@ -32,7 +32,7 @@ Each is set out with charts in [Types in DDB-EDM](/02-types).
 
 1. **Sectors use different fields.** 21.39 % of the records have no hierarchy type, and Monument Preservation, the Media Library and the Museum do not use it. A rule that types objects by hierarchy type would therefore leave every museum object untyped.
 2. **The same field uses different vocabularies in different sectors.** Where the hierarchy type is filled, the Archive uses archival levels (83.24 % of its records are a File), while the Library spreads over 27 bibliographic types, such as Issue, Article and Chapter. One rule for both sectors would mix archival arrangement with bibliographic parts.
-3. **Authority links depend on the field and the sector.** `dc:type` carries an authority URI for 5.75 % of the Archive's records but 86.34 % of the Media Library's, and the Museum uses 48,484 distinct `dc:type` texts. `edm:hasType`, which holds the same information as a concept, is linked far more often: in the Archive, 67.7 % of the records carry an external IRI there.
+3. **Authority links depend on the field and the sector.** `dc:type` carries an authority URI for 5.75 % of the Archive's records but 86.34 % of the Media Library's, and the Museum uses 48,484 distinct `dc:type` texts. `edm:hasType`, which holds the same information as a concept, is linked far more often: in the Archive, 61.81 % of the records carry an IRI of an outside vocabulary there (67.67 % with the DDB's own vocnet).
 
 ## 3. Consequences for the alignment
 

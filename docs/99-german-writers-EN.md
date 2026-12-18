@@ -4,11 +4,11 @@ nav_order: 90
 ---
 # 📖 How to Become Immortal
 
-*A true story, measured in 3.15 billion triples, told by a knowledge graph that doesn't know who's famous — and gives it away anyway.*
+*A true story, measured in 3.15 billion triples of the graph before v2.0, told by a knowledge graph that doesn't know who's famous — and gives it away anyway.*
 
 **Author:** Harald Sack, revised by Mary Ann Tan
 
-**Source:** GEMEA Knowledge Graph (German Digital Library / Deutsche Digitale Bibliothek), ~3.15 bn triples · ~27.5 m objects
+**Source:** GEMEA Knowledge Graph (German Digital Library / Deutsche Digitale Bibliothek), ~3.15 bn triples before v2.0 (v2.0 serves 2.03 bn distinct triples) · ~27.5 m objects
 **Subject:** German writers of the 19th and 20th centuries
 **As of:** 17 November 2026
 

@@ -95,11 +95,13 @@ ArCo's "When was the catalogue record about the cultural property X edited or up
 | CQ sets | Sets | CQs | Keep? | Reason |
 |---|---:|---:|---|---|
 | ArCo [[2]](#ref-2), [[4]](#ref-4) | 1 | 53 | yes | Matches DDB's museum and monument records at the scale of a national catalogue; ships SPARQL queries |
-| ArDO [[5]](#ref-5), DDB-KG [[6]](#ref-6) | 2 | 28 | yes, marked as not independent | The research group's own sets: ArDO for archives, DDB-KG for DDB's library data |
+| ArDO [[5]](#ref-5), DDB-KG [[6]](#ref-6) | 2 | 28 ¹ | yes, marked as not independent | The research group's own sets: ArDO for archives, DDB-KG for DDB's library data |
 | PolifoniaCQ | 1 | 361 | no | About music content; GEMEA models the metadata of cultural objects |
 | AskCQ (human-written CQs only) | 1 | 136 | no | Its paper studies methods for writing CQs; it does not describe a cultural heritage ontology |
 | Narrower sets | 14 | 248 | no | Each is narrower than DDB in sector or scale |
 | **Total** | **19** | **826** | | |
+
+¹ DDB-KG is counted here with the 16 CQs of its examples page; its paper adds a 17th, which is also taken in, so §1 lists 17.
 
 ### 3.2 Step 2: Europeana requests to CQs
 
