@@ -89,14 +89,35 @@ Three examples show the scale:
 - `DDBEDM-17 time-span link without node`: 359,426 of 21,668,670 event time-span links (1.66 %) point to no node, in 290,133 records.
 - `DDBEDM-27 unlinked Agents`: in the Museum sector, 1,597,536 of the 2,020,489 records in mapping version 4 (79.07 %) have Agent nodes that nothing in the record links to.
 
-## 6. What GEMEA v2.0 repairs and what stays in the source
+<a id="frequencies"></a>
+## 6. Frequencies per defect and sector
+
+The table gives, for each value defect with a corpus count, the share of records in each sector that the defect reaches, in the DDB source as extracted on 25 November 2026 (count of 30 November 2026).
+
+| **Defect** | **Archive** | **Library** | **Monument Preservation** | **Research** | **Media Library** | **Museum** | **Other** | **All sectors** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `CORTEX-05 concatenated URIs` | 1.01 % | 0.39 % | 21.59 % | 14.29 % | 0.03 % | 2.45 % | 0.24 % | 1.29 % |
+| `CORTEX-18 LIDO alias type URIs` | 5.86 % | 70.44 % | 0.00 % | 41.35 % | 0.00 % | 0.49 % | 16.19 % | 50.23 % |
+| `CORTEX-21 event type lost` | 0.21 % | 0.15 % | 24.25 % | 2.96 % | 0.00 % | 10.11 % | 0.97 % | 1.11 % |
+| `CORTEX-22 century offset in time-span` | 0.00 % | 0.00 % | 1.00 % | 0.06 % | 0.00 % | 0.01 % | 0.00 % | 0.01 % |
+| `CORTEX-24 day-count index dates` | 66.79 % | 94.52 % | 46.43 % | 82.71 % | 66.75 % | 78.37 % | 62.59 % | 87.02 % |
+| `CORTEX-25 internal IDs instead of URIs` | 100.00 % | 99.26 % | 100.00 % | 99.99 % | 100.00 % | 100.00 % | 100.00 % | 99.50 % |
+
+- Sector sizes range from 83,572 records (Monument Preservation) to 18,570,245 (Library), so a small share of the Library can hold more records than a large share of Monument Preservation.
+- `CORTEX-21 event type lost` is a lower bound: a record counts only if all its events lost their type.
+- `CORTEX-22 century offset in time-span` is counted here on either date text, the creation date or the date shown in the portal (1,931 records in all); on the creation date alone, the field GEMEA reads, it is 1,474 records (§4), none of them in the Library or the Museum. Of the records whose date text names a single century and whose time span has a start year, the share is 44.84 % in Monument Preservation and 12.53 % in the Museum.
+- A share of 0.00 % may still hold a few records.
+
+The same shares for the defects in connections, and the measure taken on the input and the output of each pipeline step, will be added to this section.
+
+## 7. What GEMEA v2.0 repairs and what stays in the source
 
 The counts above describe the DDB source as extracted on 25 November 2026, before any GEMEA repair.
 GEMEA v2.0 repairs a defect where the information needed is in the record: it splits concatenated URIs, repairs URIs broken by a blank, writes one form of each GND IRI, gives internal identifiers global IRIs, and scopes events to their record.
 Eight of the defects on this page stay in the source, because the information is missing, sits outside the data GEMEA reads, or cannot be told apart from a genuine value: `CORTEX-20 repeated value in one literal`, `CORTEX-22 century offset in time-span`, `CORTEX-24 day-count index dates`, `DDBEDM-06 hasMet event tokens`, `DDBEDM-10 unlinked Events`, `DDBEDM-19 dc:relation as text`, `DDBEDM-23 building history missing in EDM` and `DDBEDM-27 unlinked Agents`.
 These defects can be fixed at the DDB or by the provider, and the inventory is meant to inform that work.
 
-## 7. Limits
+## 8. Limits
 
 - Defects whose status in the inventory is "to confirm" are not on this page.
 - Metric mappings marked "to confirm" are a reading not yet checked against the survey; they may change.
@@ -105,7 +126,7 @@ These defects can be fixed at the DDB or by the provider, and the inventory is m
 - In the Archive sector, each record repeats the nodes of the records above it, so counts per record include copies.
 - The Goethe-Faust subset comes from the DDB API and differs in places from the full sector dump; some defects therefore show different counts in the subset.
 
-## 8. References
+## 9. References
 
 [1] Hofer, M., Obraczka, D., Saeedi, A., Köpcke, H., Rahm, E.: Construction of knowledge graphs: Current state and challenges. Information 15(8), 509 (2024). [https://www.mdpi.com/2078-2489/15/8/509](https://www.mdpi.com/2078-2489/15/8/509)
 
