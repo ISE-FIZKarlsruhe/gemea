@@ -54,7 +54,7 @@ Both measures are valid, but they differ in unit, so GEMEA's shares cannot be co
 | `CORTEX-08 space in URI` | `SV1 syntax errors` | 1 | a URI broken by a blank is repaired by fixed rules; the broken rest is no longer written |
 | `CORTEX-12 GND http and https` | `CN2 redundant objects` (adapted) | 3 | every GND IRI is written in one form, `https://d-nb.info/gnd/` |
 | `CORTEX-18 LIDO alias type URIs` | no metric; `IO1 re-use of existing terms` and `IO2 re-use of existing vocabularies` pass | 1 | both URI forms map to the same event type |
-| `CORTEX-20 repeated value in one literal` | `CN2 redundant objects` or `SV2 syntactically inaccurate values` (adapted, to confirm) | 1 | stays in the source |
+| `CORTEX-20 repeated value in one literal` | `SV2 syntactically inaccurate values` (adapted) | 1 | stays in the source |
 | `CORTEX-21 event type lost` | `SA3 inaccurate annotations, labellings or classifications` (classification) | 1 | the event label shown in the portal becomes the event type where it matches exactly |
 | `CORTEX-22 century offset in time-span` | `SA2 inaccurate values` | 1 | kept as delivered and reported by a validation shape |
 | `CORTEX-24 day-count index dates` | `IN2 inappropriate notation` (by analogy) | 1 | stays in the source: portal index values, not RDF |
@@ -77,11 +77,11 @@ Two examples show the scale:
 | `DDBEDM-14 parallel paths` | `CN1 redundant attributes` | 2 | the value text is kept with the linked resource |
 | `DDBEDM-16 location ID without node` | `CS9 domain/range type violations` (adapted) | not assigned | no current location is written for a missing node |
 | `DDBEDM-17 time-span link without node` | `CS9 domain/range type violations` (adapted) | not assigned | graph/mocho links the object to each time span that exists; links to a missing span are dropped and counted |
-| `DDBEDM-19 dc:relation as text` | `CS3 datatype vs. object property misuse` (adapted, to confirm) | 2 | stays in the source: not in the data GEMEA reads |
+| `DDBEDM-19 dc:relation as text` | `SA4 misused properties` | 2 | stays in the source: not in the data GEMEA reads |
 | `DDBEDM-23 building history missing in EDM` | `CM3 missing real-world objects` (adapted) | 1 | stays in the source: only in the provider's DenkXweb |
 | `DDBEDM-26 event IDs shared across records` | `CN3 ambiguous annotations` | 1 | events are scoped per record |
-| `DDBEDM-27 unlinked Agents` | `CM2 missing property values` (by analogy, to confirm) | 2 | not handled in v2.0 |
-| `DDBEDM-29 isPartOf as text` | `CS3 datatype vs. object property misuse` (adapted, to confirm) | 1 | graph/mocho writes part-whole links only to IRIs |
+| `DDBEDM-27 unlinked Agents` | `CM2 missing property values` | 2 | not handled in v2.0 |
+| `DDBEDM-29 isPartOf as text` | `CS3 datatype vs. object property misuse` (adapted) | 1 | graph/mocho writes part-whole links only to IRIs |
 
 Three examples show the scale:
 
@@ -120,7 +120,7 @@ These defects can be fixed at the DDB or by the provider, and the inventory is m
 ## 8. Limits
 
 - Defects whose status in the inventory is "to confirm" are not on this page.
-- Metric mappings marked "to confirm" are a reading not yet checked against the survey; they may change.
+- Several metric mappings are adaptations: Zaveri et al. assess datasets, not links inside one record.
 - Validation shapes (SHACL) exist for most defects, but so far they have run only on the Goethe-Faust subset; corpus-wide results will follow the release.
 - Name matching in the queries is approximate (lower case, trimmed).
 - In the Archive sector, each record repeats the nodes of the records above it, so counts per record include copies.
