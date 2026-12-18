@@ -5,7 +5,7 @@ title: "GEMEA: German Memory Atlas"
 
 <img src="/public/img/gemea-logo-word.png" alt="GEMEA logo" style="width: 33%; min-width: 180px; height: auto;">
 
-**GEMEA** /dʒəˈmeɪ.jə/ (German Memory Atlas) is an open knowledge graph over approximately 27.5 million digitised records from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB). The corpus spans seven cultural heritage sectors (archives, libraries, monument preservation, research, media libraries, museums and others) and is aligned to the [MOCHO](https://ise-fizkarlsruhe.github.io/mocho/) mid-level ontology for interoperability.
+**GEMEA** /dʒəˈmeɪ.jə/ (German Memory Atlas) is an open knowledge graph over approximately 27.5 million digitised records from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB). The corpus spans seven cultural heritage sectors (archives, libraries, monument preservation, research, media libraries, museums and others) and is aligned to the [MOCHO](https://ise-fizkarlsruhe.github.io/mocho/) Middle Ontology for Cultural Heritage Objects for interoperability.
 The name is written both GEMEA and GeMeA; the two spellings are used interchangeably.
 The alignment is documented in [DDB-EDM to MOCHO Alignment](/mocho-alignment).
 
@@ -20,9 +20,9 @@ The records themselves carry more than the view needs, such as values on unexpec
 GEMEA asks how this information can be kept when the records are aggregated as data.
 
 GEMEA migrates the records alongside their source rather than replacing it.
-Its pipeline runs in three steps, and each step writes its own named graph over the same records: the DDB-EDM records as delivered, their alignment to MOCHO, and their links to Works in the German Integrated Authority File (GND).
-Because every step keeps the same records, the quality of the metadata can be assessed before and after each step, and each quality issue traced to the step where it appears.
-The quality issues found in the DDB's cortex records, the form in which the DDB stores each object after mapping it (see [Heterogeneous Metadata](/heterogeneous-metadata)), are collected in [an inventory](/quality-inventory) that can inform the DDB.
+Its pipeline runs in three steps, and each step writes its own named graph over the same records: the DDB-EDM records, with malformed IRIs encoded and internal IDs replaced by `urn:` identifiers, their alignment to MOCHO, and their links to Works in the German Integrated Authority File (GND).
+Because every step keeps the same records, the quality of the metadata can be assessed before and after each step, and each defect traced to the step where it appears.
+The defects found in the DDB's cortex records, the form in which the DDB stores each object after mapping it (see [Heterogeneous Metadata](/heterogeneous-metadata)), are collected in [an inventory](/quality-inventory) that can inform the DDB.
 
 GEMEA is released in versions and can be queried through a SPARQL endpoint, explored in a Linked Data browser, or used by AI agents through the Model Context Protocol.
 
@@ -31,7 +31,7 @@ GEMEA is released in versions and can be queried through a SPARQL endpoint, expl
 ![The GEMEA data pipeline and its named graphs](/public/img/gemea-resource.svg)
 
 Each pipeline step writes one named graph over the same records, and the provenance of each record is written to `graph/prov`.
-The labels above the steps name the quality dimensions assessed at each step, and dashed elements cover the Library sector only.
+The labels above the steps name the kind of defect assessed at each step, and dashed elements show pipeline step 3.
 QLever, SHMARQL and the MCP server serve the graph and are not part of the resource.
 
 ## Using this site
@@ -85,20 +85,21 @@ Triples per named graph: written by the v2.0 transform and its patches, and serv
 | `graph/mocho` | 757,858,592 + 561,911 | 644,103,454 |
 | `graph/prov` | 286,399,031 + 161 | 267,750,082 |
 | `graph/work` | 200,732 | 200,732 |
-| other graphs | | 40,253 |
-| **Total** | **2,254,982,691** | **2,032,122,833** |
+| other graphs | | 40,492 |
+| **Total**, including the patches and `graph/work` | **2,254,982,691** | **2,032,122,833** |
 
 `graph/prov` includes 50,531,502 triples of provenance shared across sectors.
 After the transform, two patches were loaded: 561,911 `mocho:hasCreator` links in `graph/mocho`, and the GND Work links in `graph/work` with 161 triples of their provenance in `graph/prov`; both are downloadable with checksums.
 `graph/work` holds the GND Work links of the current linking run, with the linked Works and, for playbills, the dated performances.
-The run graphs `graph/work/<run>/rule-span` and `…/model-span` hold the same triples again, split by how the title span was found (rules or the Flair NER model); they are not added to the total.
-The endpoint serves fewer triples than were written; the cause is not yet established.
+The run graphs `graph/work/<run>/rule-span` and `…/model-span` repeat the links of `graph/work`, split by how the title span was found (rules or the Flair NER model); they hold 206,063 triples together and are not added to the total.
+The served counts per graph overlap by 239 triples, so the column adds up to slightly more than the distinct total.
+The endpoint serves fewer triples than were written: the N-Quads files hold every line the transform wrote, including duplicates, and the endpoint counts each distinct triple once.
 
 ## Explore
 
 - **[SPARQL endpoint](https://gemea.ise.fiz-karlsruhe.de/sparql)**: query the full corpus.
-- **[Download data](https://gemea.ise.fiz-karlsruhe.de/downloads)**: RDF datasets and artefacts from the GEMEA knowledge graph.
-- **Checksums**: a SHA-256 checksum file for each release will be published with the release, next to the dumps; patches added after a release carry their own `.sha256` file.
+- **[Download data](https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/)**: RDF datasets and artefacts from the GEMEA knowledge graph.
+- **Checksums**: a SHA-256 checksum file for each release is published with the release, next to the dumps; patches added after a release carry their own `.sha256` file.
 - **[Goethe-Faust corpus](https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/)**: JSON and N-Quads.
 - **[Example queries](https://github.com/ISE-FIZKarlsruhe/gemea/tree/main/queries)**: SPARQL and SQL.
 - **[GitHub](https://github.com/ISE-FIZKarlsruhe/gemea)**: source code of the GEMEA knowledge graph.

@@ -23,7 +23,7 @@ The Goethe-Faust reference build of the v2.0 transform, a separate download, was
 
 | Pipeline step | Output | Provenance recorded |
 | --- | --- | --- |
-| 1. cortex → DDB-EDM (DDB's XSLT mapping) | `graph/ddbedm` | Per record: source record, dataset, DDB mapping (source format and version), revision, ingest time, provider (§2) |
+| 1. cortex → DDB-EDM (serialisation of the DDB's DDB-EDM records) | `graph/ddbedm` | Per record: source record, dataset, DDB mapping (source format and version), revision, ingest time, provider (§2) |
 | 2. DDB-EDM → MOCHO (GEMEA transform) | `graph/mocho` | `graph/mocho` as a whole is derived from `graph/ddbedm`; each MOCHO object is linked to its DDB-EDM record by `owl:sameAs`; each agent, place, concept and physical thing node that GEMEA mints is linked to its DDB-EDM node by `prov:wasDerivedFrom`; no run provenance yet (§5) |
 | 3. → GND (Work linking) | `graph/work` | Per run: one activity per method, the software and model used, settings, inputs and the graph each run wrote (§3) |
 
