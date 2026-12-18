@@ -246,6 +246,26 @@ GROUP BY ?via ?isPart
 Every record with a linked creator carries `mocho:hasCreator`, so one creator property is enough for the linked case.
 The counts are records, not works: an edition and its reprint are two records.
 
+### 4.5 Results on GEMEA v2.0
+
+Seven CQs were run on the GEMEA v2.0 index on 17 December 2026, all on graph/mocho and one also on graph/ddbedm.
+Each query ran once cold and once warm with the same result; the table gives the warm time.
+
+| **Question** | **Graph** | **Verdict** | **Answer** | **Seconds** |
+|---|---|---|---|---|
+| Which objects are about Ludwig II of Bavaria? | mocho | yes | 377 records | 0.13 |
+| Are there pictures of Stuttgart? | mocho | yes | 3,920 records | 0.17 |
+| Thomas Mann's "Der Zauberberg" | mocho | no | 0 records: Mann occurs only as the subject of such records, never as creator | 0.09 |
+| Which paintings were created by Gabriele Münter? | mocho | partial | 3 records by her, none typed as a painting | 0.14 |
+| What are the works of Thomas Mann and the DDB objects associated with them? | mocho | partial | 68 top-level records by his GND IRI: records, not works | 0.08 |
+| What are Schiller's notable works according to Wikidata? | mocho | yes | 9 works found in DDB titles, led by *Wallenstein* with 422 records (federated query) | 0.75 |
+| Which images are linked to Goethe's Faust? | mocho | partial | 8 images: 2 are parts of Faust records, 6 share a parent with them | 22.93 |
+| Which images are linked to Goethe's Faust? | ddbedm | partial | the same 8 images | 0.18 |
+
+*Yes* means the query answers the question, *partial* that it answers a narrower form of it, and *no* that the data hold no answer.
+On graph/mocho, the creator questions need only `mocho:hasCreator`, plus `dcterms:contributor` for contributors; the Thomas Mann, Schiller and Faust answers are the same with these two properties as with the four agent properties used before.
+The verdicts for the other CQs come from runs on the previous release and are not repeated here until they are rerun on v2.0.
+
 ## 5. References
 
 <a id="ref-1"></a>[1] Clough, P. D., Hill, T., Paramita, M. L., Goodale, P. (2017). Europeana: What Users Search for and Why. In: *Research and Advanced Technology for Digital Libraries (TPDL 2017)*, LNCS, pp. 207–219. <https://doi.org/10.1007/978-3-319-67008-9_17>
