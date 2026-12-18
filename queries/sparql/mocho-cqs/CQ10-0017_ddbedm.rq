@@ -1,0 +1,15 @@
+# E1 batch 3, graph/ddbedm. CQ10-0017 "Who holds the rights to the image of object X?"
+# Object X as in CQ10-0016 (the Musikinstrument record). Rights of its Aggregation and of its image (edm:isShownBy,
+# edm:object web resources): edm:rights (a licence), dc:rights / dcterms:rights (often the holder as text).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?on ?p ?value WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?agg edm:aggregatedCHO <http://www.deutsche-digitale-bibliothek.de/item/22IHPHQJF3RXWKOP3KJ4Z2FMX5UDVMVD> . VALUES ?p { edm:rights dc:rights dcterms:rights }
+      ?agg ?p ?value BIND("aggregation" AS ?on) }
+    UNION
+    { ?agg edm:aggregatedCHO <http://www.deutsche-digitale-bibliothek.de/item/22IHPHQJF3RXWKOP3KJ4Z2FMX5UDVMVD> . VALUES ?p { edm:rights dc:rights dcterms:rights }
+      VALUES ?wp { edm:isShownBy edm:object } ?agg ?wp ?wr . ?wr ?p ?value BIND("web resource" AS ?on) }
+  }
+}

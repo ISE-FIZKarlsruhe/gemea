@@ -1,0 +1,28 @@
+# Fixture for `CORTEX-21 event type lost` (shape is a deactivated stub).
+# Conforming: Goethe-Faust record 5ODCM46WL6NHP2ZVX2ELIOJW6R52P554, triples copied
+# from the passthrough output gemea output/transform/trace-faust-examples/faust-examples.nq.
+# Node IDs containing FIXTURE are made up; the obj_ids are real (quality/data CSVs).
+# Candidate obj_id ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM = example record of the row
+# (portal field Ereignis names the type; DDB-EDM has lido00003). The V1 graph
+# cannot tell this event from a truly unknown one: "candidate", not "violating".
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- conforming -------------------------------------------------------------
+item:5ODCM46WL6NHP2ZVX2ELIOJW6R52P554 a edm:ProvidedCHO ;
+    edm:hasMet <urn:ddbedm:J6CH4JXNOUIRWNEIZUW63LHWCS76CQT7> .
+<urn:ddbedm:J6CH4JXNOUIRWNEIZUW63LHWCS76CQT7> a edm:Event ;
+    edm:hasType lido:lido00012 .
+
+# --- candidate --------------------------------------------------------------
+item:ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM a edm:ProvidedCHO ;
+    edm:hasMet <urn:ddbedm:FIXTURE21EVENT> .
+<urn:ddbedm:FIXTURE21EVENT> a edm:Event ;
+    edm:hasType lido:lido00003 .

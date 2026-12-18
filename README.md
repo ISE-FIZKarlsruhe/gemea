@@ -5,7 +5,7 @@ The alignment of DDB metadata to MOCHO classes and properties is documented in t
 The corpus is served through [SHMARQL](https://github.com/epoz/shmarql) as a dereferenceable Linked Data browser and SPARQL endpoint, and is queryable by AI agents via [mcp-server-qlever](https://github.com/xorwell/mcp-server-qlever).
 
 > Presented at: Mary Ann Tan. **GEMEA: Germany's Cultural Memory as a Linked Knowledge Graph.** *SWIB26: Semantic Web in Libraries*, online, 18 November 2026.
-<!-- TODO: add the ESWC 2027 resource paper once submitted, and the release DOI -->
+> Release: v2026.12.17, [doi:10.5281/zenodo.25364967](https://doi.org/10.5281/zenodo.25364967).
 
 ---
 
@@ -13,11 +13,15 @@ The corpus is served through [SHMARQL](https://github.com/epoz/shmarql) as a der
 
 | Resource | URL |
 |---|---|
+| GEMEA (persistent address) | <https://w3id.org/gemea/> |
 | GEMEA N-Quads dump | <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea> |
 | Goethe-Faust corpus (JSON + N-Quads) | <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/> |
-| GEMEA graphs v2.0 (Goethe-Faust corpus, MOCHO v2.0): checksums, manifest, VoID/DCAT, object IDs, SHACL summaries | [`releases/graphs-v2.0/`](releases/graphs-v2.0/); N-Quads and SHACL reports: <!-- TODO: Zenodo DOI or download URL --> |
+| GEMEA graphs v2.0 (full corpus, MOCHO v2.0): checksums of the dump and the patches, VoID/DCAT, input checksums | [`releases/graphs-v2.0/`](releases/graphs-v2.0/) |
+| Goethe-Faust reference build of the v2.0 transform: checksums, manifest, VoID/DCAT, object IDs, SHACL summaries | [`releases/graphs-v2.0-goethe-faust/`](releases/graphs-v2.0-goethe-faust/); N-Quads and SHACL reports: <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/> |
 | Example SPARQL and SQL queries | [`queries/`](queries/) |
-| SHMARQL Linked Data browser | <https://gemea.ise.fiz-karlsruhe.de/> |
+| DDB-EDM → MOCHO alignment (SSSOM mapping set) | [`mappings/gemea-ddbedm-mocho.sssom.tsv`](mappings/gemea-ddbedm-mocho.sssom.tsv) |
+| SHMARQL Linked Data browser | <https://gemea.ise.fiz-karlsruhe.de/shmarql/> |
+| Documentation site | <https://gemea.ise.fiz-karlsruhe.de/> |
 | SPARQL endpoint | <https://gemea.ise.fiz-karlsruhe.de/sparql> |
 
 ### 1.1 Dump layout
@@ -26,27 +30,23 @@ The corpus is served through [SHMARQL](https://github.com/epoz/shmarql) as a der
 
 | Path | Contents |
 |---|---|
-| `nq/sN.nq`, `nq/sN-<offset>.nq` | N-Quads per DDB sector, split into shards of ~4 GB (112 files, ~474 GB in total) |
+| `nq/sN-<offset>.nq`, `nq/sN.nq` | N-Quads per DDB sector: shards of ~4 GB for split sectors, one file for the others |
 | `nq/prov-shared.nq` | Provenance shared across sectors |
-| `nq/werk-links/` | GND Werk links (`gnd-work-links-<timestamp>.nq`) and their provenance |
+| `nq/ontology/` | The DDB-EDM 1.0 and MOCHO 2.0 ontologies as N-Quads, loaded into the knowledge graph with the data |
+| `patches/` | Files added to the served graph after the dump, each with its `.sha256`: `mocho-hascreator-20261217.nq` adds `mocho:hasCreator` next to each `dcterms:creator` IRI in `graph/mocho`; `gnd-work-links-20261217.nq` holds the GND Werk links (links from DDB records to GND Works in `graph/work`, plus two graphs with the same links split by method, rule-based or model-based) and `gnd-work-links-prov-20261217.nq` (provenance of the linking run) |
+| `parquet/sN_meta.parquet` | Per-record metadata table of each sector (one row per DDB record), written by the prescan |
 | `duckdb/` | Label lookup tables (agents, concepts), provenance, and GND Werk staging tables per sector |
 | `stats/sN-stats.json` | Per-sector transform statistics (records, media types, hierarchy types) |
 | `logs/` | Transform logs and error files per sector |
-| `archive/<yyyymmdd>/` | Statistics of earlier releases |
+| `archive/<yyyymmdd>/` | Earlier releases: statistics, and for 2026-05-23 the full N-Quads dump and QLever index of v1.0 as archives |
 
-| Prefix | Sector | Objects | Shards | Size |
-|---|---|---:|---:|---:|
-| `s1` | Archive | 3,638,021 | 20 | 85 GB |
-| `s2` | Library | 18,570,245 | 50 | 295 GB |
-| `s3` | Monument Preserv. | 83,572 | 1 | 1.5 GB |
-| `s4` | Research | 1,227,252 | 10 | 21 GB |
-| `s5` | Media Library | 1,799,838 | 15 | 38 GB |
-| `s6` | Museum | 2,117,728 | 15 | 31.5 GB |
-| `s7` | Others | 89,904 | 1 | 1.5 GB |
+Sector prefixes: `s1` Archive, `s2` Library, `s3` Monument Preservation, `s4` Research, `s5` Media Library, `s6` Museum, `s7` Other. The download folder lists every file with its size.
 
 ---
 
 ## 2. Resource statistics
+
+GEMEA v2.0 covers the whole DDB corpus (27.5 million objects, 7 sectors), converted for MOCHO v2.0.
 
 Triples written by the v2.0 transform, per sector and named graph. The shared provenance nodes and facts are written once, to `prov-shared.nq`, not per sector.
 
@@ -69,9 +69,10 @@ The QLever index is organised into four named graphs:
 | `graph/ddbedm` | Verbatim EDM passthrough |
 | `graph/mocho` | MOCHO-aligned triples |
 | `graph/prov` | PROV-O provenance |
-| `graph/work` | GND work links |
+| `graph/work` | GND work links (loaded separately) |
 
-The counts above are the triples written by the v2.0 transform for the full corpus. The endpoint serves 2,032,122,833 triples: `graph/ddbedm` 1,120,028,312, `graph/mocho` 644,103,454, `graph/prov` 267,750,082, `graph/work` 200,732 and 40,253 in other graphs. This count includes two patches loaded after the transform: 561,911 `mocho:hasCreator` links in `graph/mocho`, and the GND Work links in `graph/work` with 161 triples of their provenance in `graph/prov`.
+The counts above are the triples written by the v2.0 transform for the full corpus. The endpoint serves 2,032,122,833 triples: `graph/ddbedm` 1,120,028,312, `graph/mocho` 644,103,454, `graph/prov` 267,750,082, `graph/work` 200,732 and 40,253 in other graphs. This count includes two patches loaded after the transform: 561,911 `mocho:hasCreator` links in `graph/mocho`, and the GND Work links in `graph/work` with 161 triples of their provenance in `graph/prov`; [`releases/graphs-v2.0/`](releases/graphs-v2.0/) states the creator rule.
+The [Goethe-Faust reference build](releases/graphs-v2.0-goethe-faust/) runs the same v2.0 transform on 115,432 records, small enough to download, check and rebuild.
 
 ---
 
@@ -132,9 +133,11 @@ gemea/
 │   ├── werk-linking/            GND Werk links and their provenance as RDF; QLever loader
 │   ├── sh/                      Local GND SPARQL server
 │   └── tests/                   Tests of scripts/py/
-├── queries/                     Example SPARQL queries and the SQL behind the published counts
+├── queries/                     SPARQL competency-question and example queries; saved SQL analysis queries
+├── mappings/                    DDB-EDM → MOCHO alignment as an SSSOM/TSV mapping set
 ├── quality/shacl/               SHACL shapes per quality-inventory row, fixtures, test and validation runners
-├── releases/graphs-v2.0/        Release metadata: checksums, manifest, VoID/DCAT, object IDs, SHACL summaries
+├── releases/graphs-v2.0/        Full corpus: checksums of the dump and the patches, VoID/DCAT, input checksums
+├── releases/graphs-v2.0-goethe-faust/   Goethe-Faust reference build: checksums, manifest, VoID/DCAT, object IDs, SHACL summaries
 ├── docs/                        Site pages and images
 ├── goethe-faust/                Goethe-Faust reference corpus
 │   ├── config.env.example       Settings template for the Goethe-Faust compose files
@@ -146,6 +149,8 @@ gemea/
 ├── requirements.txt             Python dependencies for the config generators and Goethe-Faust scripts
 ├── requirements-transform.txt   Transform runtime
 ├── requirements-linking.txt     GND Werk linking (Flair, torch)
+├── requirements-quality.txt     SHACL shapes and their runners
+├── requirements-dev.txt         Test tooling, linters and the SSSOM validator
 ├── CITATION.cff
 ├── LICENSE                      MIT (code)
 └── LICENSE-DATA                 CC BY 4.0 (data)
@@ -155,7 +160,7 @@ gemea/
 
 ## 5. Self-hosting
 
-The SPARQL endpoint is available at `https://gemea.ise.fiz-karlsruhe.de/sparql`; no setup is required to query it. The Linked Data browser is at `https://gemea.ise.fiz-karlsruhe.de/`. For the LLM client, choose between a commercial option (Claude) or a fully open-source option (Ollama + OpenWebUI).
+The SPARQL endpoint is available at `https://gemea.ise.fiz-karlsruhe.de/sparql`; no setup is required to query it. The Linked Data browser is at `https://gemea.ise.fiz-karlsruhe.de/shmarql/`. For the LLM client, choose between a commercial option (Claude) or a fully open-source option (Ollama + OpenWebUI).
 
 ### 5.1 LLM client
 
@@ -222,7 +227,7 @@ Small local models write weaker SPARQL than Claude: if an answer looks wrong, re
 To run QLever, SHMARQL, and MCPO on your own machine instead of using the hosted endpoint, download the N-Quads dump and use `docker-compose.qlever.yml`. Its QLever settings match the hosted deployment; all ports bind to `127.0.0.1`.
 
 **1. Download the N-Quads dump**
-All sectors take ~474 GB (see §1.1); for a first test, download one small sector such as `s3` (1.5 GB).
+All sectors take several hundred GB; the download folder lists the file sizes. For a first test, download the smallest sector, `s3`.
 ```bash
 B=https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/
 # list the files; add `| grep '^s3'` before `> nq-files.txt` to fetch one sector only
@@ -232,7 +237,7 @@ curl -s -H 'Accept: application/json' "$B" \
 # download (resumable)
 xargs -I{} curl -C - -O "$B{}" < nq-files.txt
 ```
-The GND Werk links in `nq/werk-links/` are not included; download them separately if needed.
+The two ontology files in `nq/ontology/` and the three `.nq` files in `patches/` (the creator patch and the GND Werk links with their provenance) are not in that list; add them to `NQ_INPUT_DIR` to match the hosted graph.
 
 **2. Configure**
 ```bash
@@ -268,7 +273,10 @@ To make the endpoint public, put a reverse proxy with TLS in front of SHMARQL on
 |---|---|
 | Code (scripts, transform, compose files) | [MIT](LICENSE) |
 | Data (KG dump, lookup tables, statistics, Goethe-Faust outputs) | [CC BY 4.0](LICENSE-DATA) |
-| Digital objects referenced by the KG | Per object, given in `edm:rights` and `dcterms:rights` |
+| DDB source metadata | [CC0](https://www.deutsche-digitale-bibliothek.de/content/lizenzen) (Deutsche Digitale Bibliothek) |
+| Digital objects referenced by the KG | Per object, set by the data provider, given in `edm:rights` and `dcterms:rights` |
+
+Some digital objects may not be used to train AI systems (VG Bild-Kunst restriction, see the DDB [Nutzungshinweise](https://www.deutsche-digitale-bibliothek.de/content/nutzungshinweise)); this also applies to use through the MCP interface.
 
 ---
 
@@ -304,9 +312,9 @@ docker compose --env-file config.env -f docker-compose.qlever.yml logs qlever
 ## 8. Caveats
 
 - The Goethe-Faust POC covers 115,432 records; the full GEMEA corpus covers 27.5M objects.
-- GND Werk linking (Phase 1b) is partial; the `graph/work` named graph may be incomplete.
+- The GND Werk links (`graph/work`) are not part of the v2.0 dump; they are loaded from `patches/` of the download folder, each file with its own `.sha256`.
 - NER enrichment (Phase 2) is deferred and not included in this release.
-- VoID and DCAT ship with graphs v2.0 ([`releases/graphs-v2.0/void.ttl`](releases/graphs-v2.0/void.ttl)); a persistent URI is not yet available. <!-- TODO: w3id URI -->
+- VoID and DCAT ship with both release folders ([`releases/graphs-v2.0/void.ttl`](releases/graphs-v2.0/void.ttl), [`releases/graphs-v2.0-goethe-faust/void.ttl`](releases/graphs-v2.0-goethe-faust/void.ttl)); the persistent address of GEMEA is <https://w3id.org/gemea/>.
 
 ---
 
@@ -334,3 +342,21 @@ The first presentation of GEMEA:
   howpublished = {{Presentation at SWIB26: Semantic Web in Libraries, online, 18 November 2026}}
 }
 ```
+
+---
+
+## 10. Development and contributing
+
+Set up one virtual environment per task, from the matching requirements file: `requirements-transform.txt` (transform), `requirements-linking.txt` (GND Werk linking), `requirements-quality.txt` (SHACL shapes), `requirements.txt` (config generators and Goethe-Faust scripts); `requirements-dev.txt` adds pytest, the linters and the SSSOM validator.
+Run the tests from the repository root:
+
+```bash
+python -m pytest scripts/transform/tests scripts/tests scripts/py/tests scripts/werk-linking/tests quality/shacl/tests -q
+bash scripts/tests/test_run_gemea_transform.sh
+python quality/shacl/run_shacl_tests.py
+```
+
+Issues and pull requests are welcome.
+For a problem in the data, give the DDB object ID or item URI, the graph, and the SPARQL query that shows it.
+This repository receives the releases of GEMEA's development repository, so an accepted pull request is applied there and ships in the next release; the pull request is then closed with a pointer to that release.
+Contributions are licensed like the rest of the repository: code under [MIT](LICENSE), data and queries under [CC BY 4.0](LICENSE-DATA).

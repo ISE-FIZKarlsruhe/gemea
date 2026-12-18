@@ -11,7 +11,11 @@
 #               --num-shards 2 and --shard 0 or 1, on the same --output-dir.
 #               Resumes by default. Rerunning a finished shard does nothing.
 # Inputs:       --input parquet with obj_id, title, hierarchy_type, dc_type, lang, dc_creator,
-#                   dc_contributor (default: data/out/s2/s2_meta_de_content.parquet).
+#                   dc_contributor (default: data/out/s2/s2_meta_de_content.parquet); an optional
+#                   type_group column, as written by scripts/werk-linking/staging_input.py from the
+#                   transform's Werk staging table, is used instead of computing the group; optional
+#                   sector, has_type, dc_issued and dc_date columns (same converter) are passed on
+#                   to step 2.
 #               --rule-script the bibner-werk ISBD rule, loaded unchanged; its SHA-256 must be
 #                   RULE_SHA256 (bibner-werk 050820b; default: scripts/py/t10_rule_baseline.py).
 #               --model Flair model (default: flair/ner-english-ontonotes-large).
@@ -21,7 +25,8 @@
 #               --merge writes --output (default: data/processed/nerl-gnd/werk_spans.jsonl),
 #                   the parts in chunk order. One line per record of a linked type group:
 #                   obj_id, title, type_group, htype, dc_type, lang, title_spans, span_sources,
-#                   persons, ddb_creators, ddb_contributors, flair.
+#                   persons, ddb_creators, ddb_contributors, flair; sector, has_type, dc_issued and
+#                   dc_date (null, [], [] and [] when the input lacks them).
 #               Exit codes: 0 success, 1 failure, 2 usage error, 130 interrupted.
 # Dependencies: pyarrow, rapidfuzz (through werk_link_rules.py); flair and torch unless
 #               --no-flair or --dry-run.
@@ -91,6 +96,10 @@ CODE_FILES = [
     "scripts/py/collect_run_provenance.py",
 ]
 COLUMNS = ["obj_id", "title", "hierarchy_type", "dc_type", "lang", "dc_creator", "dc_contributor"]
+# Read when present: the transform's staging table carries the type group, not htype and dc:type, and
+# sector and edm:hasType, which step 2 uses to route playbills (werk_link_rules.link_kind), and
+# dcterms:issued and dc:date as delivered (release staging, 2026-12-16), passed on unused.
+OPTIONAL_COLUMNS = ["type_group", "sector", "has_type", "dc_issued", "dc_date"]
 FLAIR_LABELS = ("WORK_OF_ART", "PERSON", "GPE", "DATE", "ORG")
 LINKED_GROUPS = set(GROUP_CLASSES)
 # A volume number such as "12. " before a capitalised word: the volume's own title follows.
@@ -219,6 +228,10 @@ def record_line(row: dict[str, Any], group: str, rule: ModuleType, predictions: 
         "ddb_creators": creators,
         "ddb_contributors": [] if creators else authors(row.get("dc_contributor")),
         "flair": flair,
+        "sector": row.get("sector"),
+        "has_type": list(row.get("has_type") or []),
+        "dc_issued": list(row.get("dc_issued") or []),
+        "dc_date": list(row.get("dc_date") or []),
     }
 
 
@@ -226,7 +239,7 @@ def chunk_lines(rows: list[dict[str, Any]], rule: ModuleType, tag: Tagger | None
     """Lines for the records of a chunk that belong to a linked type group, in input order."""
     kept = []
     for row in rows:
-        group = type_group(row.get("hierarchy_type") or "", row.get("dc_type") or "")
+        group = row.get("type_group") or type_group(row.get("hierarchy_type") or "", row.get("dc_type") or "")
         if group in LINKED_GROUPS:
             kept.append((row, group))
     predictions: list[list[Prediction] | None] = [None] * len(kept)
@@ -245,7 +258,8 @@ def chunk_lines(rows: list[dict[str, Any]], rule: ModuleType, tag: Tagger | None
 def read_chunks(path: Path, chunk_size: int, limit: int | None) -> Iterator[list[dict[str, Any]]]:
     """Stream the records as lists of exactly chunk_size (the last may be shorter)."""
     parquet = pq.ParquetFile(path)
-    all_rows = (row for batch in parquet.iter_batches(batch_size=chunk_size, columns=COLUMNS) for row in batch.to_pylist())
+    columns = COLUMNS + [c for c in OPTIONAL_COLUMNS if c in parquet.schema_arrow.names]
+    all_rows = (row for batch in parquet.iter_batches(batch_size=chunk_size, columns=columns) for row in batch.to_pylist())
     rows = itertools.islice(all_rows, limit)
     while True:
         chunk = list(itertools.islice(rows, chunk_size))
@@ -445,7 +459,7 @@ def dry_run(args: argparse.Namespace, rule: ModuleType) -> int:
     shown = 0
     for rows in read_chunks(args.input, args.chunk_size, args.limit or DRY_RUN_RECORDS):
         for row in rows:
-            groups[type_group(row.get("hierarchy_type") or "", row.get("dc_type") or "")] += 1
+            groups[row.get("type_group") or type_group(row.get("hierarchy_type") or "", row.get("dc_type") or "")] += 1
         for line in chunk_lines(rows, rule, None, args.batch_size):
             if shown < DRY_RUN_RECORDS:
                 print(json.dumps(line, ensure_ascii=False))

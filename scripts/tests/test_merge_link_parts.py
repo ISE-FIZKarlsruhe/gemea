@@ -41,16 +41,19 @@ def write_csv(path: Path, columns: list[str], rows: list[dict[str, Any]]) -> Non
 
 def write_part(
     folder: Path, name: str, rows: list[dict[str, str]], summary: list[dict[str, Any]], timing: list[dict[str, Any]],
-    **overrides: Any,
+    flags: list[dict[str, str]] | None = None, **overrides: Any,
 ) -> Path:  # fmt: skip
-    """A finished part: output CSV, its two side CSVs and <part>.parts/run.json."""
+    """A finished part: output CSV, its three side CSVs and <part>.parts/run.json."""
+    flags = flags or []
     part = folder / name
     write_csv(part, local.OUTPUT_COLUMNS, rows)
     summary_path, timing_path = local.side_outputs(part)
     write_csv(summary_path, local.SUMMARY_COLUMNS, summary)
     write_csv(timing_path, local.TIMING_COLUMNS, timing)
+    write_csv(local.creator_flag_path(part), local.CREATOR_FLAG_COLUMNS, flags)
     state = {**SHARED, "input": {"path": f"{name}.jsonl", "records": len(rows)}, **overrides}
-    state["output"] = {"sha256": local.sha256(part), "rows": len(rows), "statuses": {}}
+    counts = {"records": len({f["obj_id"] for f in flags}), "values": len(flags)}
+    state["output"] = {"sha256": local.sha256(part), "rows": len(rows), "statuses": {}, "creator_is_work": counts}
     parts_dir = part.with_name(part.name + ".parts")
     parts_dir.mkdir()
     (parts_dir / "run.json").write_text(json.dumps(state), encoding="utf-8")
@@ -74,6 +77,7 @@ def parts(tmp_path: Path) -> dict[str, Any]:
          {"type_group": "all", "status": "linked", "records": 1, "high_confidence": 1},
          {"type_group": "all", "status": "no_candidate", "records": 1, "high_confidence": 0}],
         [timing("die", 1, 100, 2.0), timing("faust", 1, 10, 0.1, candidates=484)],
+        [{"obj_id": "a2", "field": "dc_creator", "gnd_id": "4441165-0"}],
     )  # fmt: skip
     second = write_part(
         folder, "werk_links_part01.csv",
@@ -83,6 +87,8 @@ def parts(tmp_path: Path) -> dict[str, Any]:
          {"type_group": "all", "status": "linked", "records": 1, "high_confidence": 1},
          {"type_group": "all", "status": "no_candidate", "records": 1, "high_confidence": 0}],
         [timing("die", 2, 300, 5.0)],
+        [{"obj_id": "b1", "field": "dc_creator", "gnd_id": "4099197-0"},
+         {"obj_id": "b1", "field": "dc_contributor", "gnd_id": "4099198-2"}],
     )  # fmt: skip
     spans = folder / "werk_spans.jsonl"
     spans.write_text("".join(f'{{"obj_id": "{i}"}}\n' for i in ("a1", "a2", "b1", "b2")), encoding="utf-8")
@@ -138,6 +144,42 @@ def test_main_records_the_parts_and_the_output(parts):
     assert record["output"]["sha256"] == local.sha256(parts["output"])
     assert [p["output"]["rows"] for p in record["parts"]] == [2, 2]
     assert record["settings"] == SHARED["settings"]
+
+
+def test_main_joins_the_creator_check_and_records_its_counts(parts):
+    merge.main(argv(parts))
+
+    rows = read(local.creator_flag_path(parts["output"]))
+    assert [(r["obj_id"], r["field"]) for r in rows] == [("a2", "dc_creator"), ("b1", "dc_creator"), ("b1", "dc_contributor")]
+    record = json.loads(parts["output"].with_name("werk_links_merge.json").read_text(encoding="utf-8"))
+    assert record["output"]["creator_is_work"] == {"records": 2, "values": 3}
+
+
+def test_main_part_from_before_the_creator_check_exits_1(parts, capsys):
+    state_path = parts["parts"][1].with_name("werk_links_part01.csv.parts") / "run.json"
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    del state["output"]["creator_is_work"]
+    state_path.write_text(json.dumps(state), encoding="utf-8")
+
+    with pytest.raises(SystemExit) as exc:
+        merge.main(argv(parts))
+
+    assert exc.value.code == 1
+    assert "before the check" in capsys.readouterr().err
+    assert not parts["output"].exists()
+
+
+def test_main_creator_check_csv_out_of_step_with_run_json_exits_1(parts, capsys):
+    path = local.creator_flag_path(parts["parts"][0])
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("a1,dc_creator,4099197-0\n")
+
+    with pytest.raises(SystemExit) as exc:
+        merge.main(argv(parts))
+
+    assert exc.value.code == 1
+    assert "creator check" in capsys.readouterr().err
+    assert not [p.name for p in merge.outputs(parts["output"]) if p.exists()]
 
 
 def test_main_dry_run_writes_nothing(parts, capsys):

@@ -1,0 +1,12 @@
+# E1 batch 3, graph/ddbedm. CQ10-0027 "What are the dimensions of the photo of Makart's Faust postcard?"
+# No template fits. The digital image of the record of CQ10-0026: every property
+# of its web resources (edm:isShownBy, edm:object), to see whether width / height are recorded.
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?wp ?wr ?p ?value WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    ?agg edm:aggregatedCHO <http://www.deutsche-digitale-bibliothek.de/item/YUHB35CBB6X6EQECCN2MY2P3SG5XRSBK> .
+    VALUES ?wp { edm:isShownBy edm:object }
+    ?agg ?wp ?wr .
+    OPTIONAL { ?wr ?p ?value }
+  }
+}

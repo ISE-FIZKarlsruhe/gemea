@@ -1,0 +1,15 @@
+# E1 batch 3, graph/ddbedm. CQ10-0005 "Which museum has in its holdings Dürer's "Self-Portrait in a Fur-Lined Cloak"?"
+# The painting (Alte Pinakothek, Munich) as found in DDB-EDM: the Museum records with the alternative title
+# 'Bildnis Albrecht Dürer im Pelzrock (Titel)' (5 records; e1_cq10_batch_authorities_20261212.csv). Holding museum read from
+# edm:currentLocation and from the data provider (Aggregation edm:dataProvider, IRI only).
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?cho ?via ?value WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?cho dcterms:alternative "Bildnis Albrecht Dürer im Pelzrock (Titel)"@ger ; edm:currentLocation ?value
+      BIND("currentLocation" AS ?via) }
+    UNION
+    { ?cho dcterms:alternative "Bildnis Albrecht Dürer im Pelzrock (Titel)"@ger .
+      ?agg edm:aggregatedCHO ?cho ; edm:dataProvider ?value FILTER(isIRI(?value)) BIND("dataProvider" AS ?via) }
+  }
+} ORDER BY ?cho ?via

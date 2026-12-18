@@ -1,0 +1,17 @@
+# E1 batch 2, graph/ddbedm, revision 2. CQ08-0014 "Are there audio books in the DDB?"
+# v1: HTTP 504 cold and warm;
+# note 3.3). v2: edm:type "SOUND" inside each branch, so each branch starts from the 44k audio records.
+# ddbkg CQ14 proxied 'audio book' as an AudioItem typed Monografie (broken). The Parquet has no Hörbuch / audio book
+# type. Two readings: audio records typed Monografie (vocnet ht021, GND 4454906-4, Wikidata Q193495), and audio
+# records whose title contains Hörbuch (substring filter on the SOUND records only). Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?reading (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?cho edm:type "SOUND" .
+      VALUES ?ty { <http://ddb.vocnet.org/hierarchietyp/ht021> <http://d-nb.info/gnd/4454906-4> <https://d-nb.info/gnd/4454906-4> <http://www.wikidata.org/entity/Q193495> }
+      ?cho edm:hasType|dc:type ?ty BIND("type Monografie" AS ?reading) }
+    UNION
+    { ?cho edm:type "SOUND" ; dc:title ?t FILTER(CONTAINS(LCASE(STR(?t)), "hörbuch")) BIND("title Hörbuch" AS ?reading) }
+  }
+} GROUP BY ?reading

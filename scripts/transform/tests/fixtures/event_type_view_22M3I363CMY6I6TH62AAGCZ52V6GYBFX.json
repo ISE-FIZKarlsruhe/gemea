@@ -1,0 +1,1548 @@
+{
+  "properties": {
+    "item-id": "22M3I363CMY6I6TH62AAGCZ52V6GYBFX",
+    "dataset-id": "2173834104634062sqCf",
+    "dataset-label": "Gesamtlieferung – LIDO",
+    "revision-id": "14",
+    "ingest-date": "2023-11-09T12:32:33+0100",
+    "cortex-type": "Kultur",
+    "mapping-version": "4.26",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "provider-name": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum",
+    "provider-europeana-name": "",
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte006",
+      "",
+      ""
+    ],
+    "provider-parent-id": "00012362",
+    "provider-facebook": "",
+    "provider-twitter": "",
+    "provider-uri": "http://www.goethehaus-frankfurt.de",
+    "provider-email": "",
+    "provider-collection": "",
+    "provider-item-id": "DE-MUS-046417/767",
+    "provider-item-id-type": "",
+    "provider-id": "99900860",
+    "provider-ddb-id": "YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+    "provider-isil": "",
+    "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/99900860.png",
+    "provider-longitude": "8.6776257",
+    "provider-latitude": "50.1114425",
+    "provider-state": "Hessen",
+    "provider-parents": {
+      "parents": [
+        {
+          "provider-name": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum",
+          "domains": [
+            "http://ddb.vocnet.org/sparte/sparte006",
+            "",
+            ""
+          ],
+          "provider-parent-id": "",
+          "provider-uri": "http://www.goethehaus-frankfurt.de",
+          "provider-email": "",
+          "provider-collection": "",
+          "provider-item-id-type": "",
+          "provider-id": "00012362",
+          "provider-ddb-id": "6MZ5APQTMS5AH2UGHRWBKVAOZ7LSCCMS",
+          "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/00012362.png",
+          "provider-longitude": "8.6775836",
+          "provider-latitude": "50.1113392",
+          "aggregator": false
+        }
+      ]
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "KQDYDGEL3A5RJ5MW6DZVG7MKBZLZPHUF",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/22M3I363CMY6I6TH62AAGCZ52V6GYBFX",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "https://hessen.museum-digital.de/object/767",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": {
+          "resource": "https://hessen.museum-digital.de/data/hessen/images/import_1/201312/14105459862.jpg",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "WebResource": {
+        "about": "https://hessen.museum-digital.de/data/hessen/images/import_1/201312/14105459862.jpg",
+        "type": {
+          "resource": "http://ddb.vocnet.org/medientyp/mt002",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "lang": null,
+          "$": ""
+        },
+        "creator": null
+      },
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte006",
+          "notation": "sec_06",
+          "prefLabel": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/4021845-4",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "gerger",
+            "$": "Druckgraphik"
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/4047497-5",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Prosa"
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/4006804-3",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Biographie"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": [
+            {
+              "resource": "http://www.deutsche-digitale-bibliothek.de/organization/6MZ5APQTMS5AH2UGHRWBKVAOZ7LSCCMS",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/6MZ5APQTMS5AH2UGHRWBKVAOZ7LSCCMS",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/118519875",
+          "prefLabel": [
+            {
+              "lang": "ger",
+              "$": "Benvenuto Cellini"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "5Z7ZGDRKBKE3HPHNDDGF2PZG52CU4DVP",
+          "prefLabel": [
+            {
+              "lang": "ger",
+              "$": "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/118869000",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Bruno Cassirer"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "5HKQD7VVJF6LJB6NV5JP4VNJRVQYFANT",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Clot, Auguste"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/118614940",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Max Slevogt"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null
+        }
+      ],
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/22M3I363CMY6I6TH62AAGCZ52V6GYBFX",
+        "currentLocation": {
+          "resource": "MJAGY57VRJTSRGTE2GTOBADK2Z3SF5E6",
+          "lang": null,
+          "$": ""
+        },
+        "hasType": {
+          "resource": "http://d-nb.info/gnd/4021845-4",
+          "lang": null,
+          "$": ""
+        },
+        "hasMet": {
+          "resource": "KGLS5BK2S3BH7IMM4AA2X52D7BNQY2TT",
+          "$": ""
+        },
+        "edmType": "IMAGE",
+        "dcType": {
+          "resource": "http://d-nb.info/gnd/4021845-4",
+          "lang": "gerger",
+          "$": "Druckgraphik"
+        },
+        "dcSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/4047497-5",
+            "lang": "ger",
+            "$": "Prosa"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/4006804-3",
+            "lang": "ger",
+            "$": "Biographie"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/118519875",
+            "lang": "ger",
+            "$": "Benvenuto Cellini"
+          },
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": "ger",
+          "$": "Benvenuto mit vier Gehilfen in seiner Werkstatt"
+        },
+        "dcTermsSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/4047497-5",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "http://d-nb.info/gnd/4006804-3",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "http://d-nb.info/gnd/118519875",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "5Z7ZGDRKBKE3HPHNDDGF2PZG52CU4DVP",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "spatial": [
+          {
+            "resource": "https://sws.geonames.org/2968815",
+            "lang": "ger",
+            "$": "Paris (Gedruckt)"
+          }
+        ],
+        "dcTermSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/4047497-5",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "http://d-nb.info/gnd/4006804-3",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "http://d-nb.info/gnd/118519875",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "5Z7ZGDRKBKE3HPHNDDGF2PZG52CU4DVP",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "QVPF5A6OJVWCPHXQG37PYIXA5MVDSTJB",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00003",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null
+        },
+        {
+          "about": "CQJFHUNC5S5Y2QYGJZW3JVOICNSGKBTR",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00003",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": [
+            {
+              "resource": "https://sws.geonames.org/2968815",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        },
+        {
+          "about": "KGLS5BK2S3BH7IMM4AA2X52D7BNQY2TT",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00003",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null
+        }
+      ],
+      "Place": [
+        {
+          "about": "https://sws.geonames.org/2968815",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Paris"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "isPartOf": null
+        },
+        {
+          "about": "MJAGY57VRJTSRGTE2GTOBADK2Z3SF5E6",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "ger",
+              "$": "Frankfurt am Main"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "isPartOf": null
+        }
+      ]
+    }
+  },
+  "indexing-profile": {
+    "item-id": "22M3I363CMY6I6TH62AAGCZ52V6GYBFX",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Paris",
+          "Frankfurt am Main"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Paris",
+          "Frankfurt am Main"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Bruno Cassirer",
+          "Clot, Auguste",
+          "Max Slevogt",
+          "Benvenuto Cellini",
+          "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Bruno Cassirer",
+          "Clot, Auguste",
+          "Max Slevogt",
+          "Benvenuto Cellini",
+          "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Bruno Cassirer",
+          "Clot, Auguste",
+          "Max Slevogt",
+          "Benvenuto Cellini",
+          "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)",
+          "Bruno Cassirer_1_affiliate_fct_involved",
+          "Clot, Auguste_1_affiliate_fct_involved",
+          "Max Slevogt_1_affiliate_fct_involved",
+          "Benvenuto Cellini_1_affiliate_fct_subject",
+          "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)_1_affiliate_fct_subject"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Bruno Cassirer",
+          "Clot, Auguste",
+          "Max Slevogt",
+          "Benvenuto Cellini",
+          "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)",
+          "Bruno Cassirer_1_affiliate_fct_involved",
+          "Clot, Auguste_1_affiliate_fct_involved",
+          "Max Slevogt_1_affiliate_fct_involved",
+          "Benvenuto Cellini_1_affiliate_fct_subject",
+          "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)_1_affiliate_fct_subject"
+        ]
+      },
+      {
+        "name": "affiliate_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/118614940",
+          "http://d-nb.info/gnd/118869000",
+          "http://d-nb.info/gnd/118519875"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_normdata",
+        "value": [
+          "http://d-nb.info/gnd/118614940",
+          "http://d-nb.info/gnd/118869000",
+          "http://d-nb.info/gnd/118519875",
+          "http://d-nb.info/gnd/118614940_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/118869000_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/118519875_1_affiliate_fct_subject"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Druckgraphik",
+          "Biographie",
+          "Prosa"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Druckgraphik",
+          "Biographie",
+          "Prosa"
+        ]
+      },
+      {
+        "name": "keywords_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/4021845-4",
+          "http://d-nb.info/gnd/4006804-3",
+          "http://d-nb.info/gnd/4047497-5"
+        ]
+      },
+      {
+        "name": "topic_fct",
+        "value": [
+          "Biographie",
+          "Prosa"
+        ]
+      },
+      {
+        "name": "topic_fct_autocomplete",
+        "value": [
+          "Biographie",
+          "Prosa"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Druckgraphik"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Druckgraphik"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_002"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum",
+          "Freies Deutsches Hochstift / Frankfurter Goethe-Museum"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum",
+          "Freies Deutsches Hochstift / Frankfurter Goethe-Museum"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+          "http://www.deutsche-digitale-bibliothek.de/organization/6MZ5APQTMS5AH2UGHRWBKVAOZ7LSCCMS"
+        ]
+      },
+      {
+        "name": "apd_keywords_fct",
+        "value": [
+          "Biographie",
+          "Prosa"
+        ]
+      },
+      {
+        "name": "apd_keywords_fct_autocomplete",
+        "value": [
+          "Biographie",
+          "Prosa"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_06"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2023-11-09T12:32:33+0100"
+        ]
+      }
+    ]
+  },
+  "view": {
+    "item": {
+      "identifier": "DE-MUS-046417/767",
+      "label": "Benvenuto mit vier Gehilfen in seiner Werkstatt",
+      "title": "Benvenuto mit vier Gehilfen in seiner Werkstatt",
+      "subtitle": "Druckgraphik",
+      "rights": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum",
+      "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "https://hessen.museum-digital.de/object/767",
+      "category": "Kultur",
+      "media": "image",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "institution": {
+        "id": "YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS",
+        "url": "http://www.goethehaus-frankfurt.de",
+        "name": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum - Kunstsammlung / Museum",
+        "logo-institution-ddbid": "YNKIAG7DFC4HZOATBPG75IFEY5BUDYUS"
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_mus_neu_020",
+              "name": "Objekt Bezeichnung",
+              "value": [
+                {
+                  "content": "Druckgraphik",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_060",
+              "name": "Material/Technik",
+              "value": [
+                {
+                  "content": "Tuschelithographie; Abzug auf Japan-Bütten",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_070",
+              "name": "Maße",
+              "value": [
+                {
+                  "content": "Darstellung: 5,8 x 11,8 cm - Blatt: 32,4 x 26,3 cm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Auftrag",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Bruno Cassirer (1872-1941)",
+                  "resource": "http://d-nb.info/gnd/118869000",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_460",
+              "name": "(Beschreibung)",
+              "value": [
+                {
+                  "content": "Beauftragt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Herstellung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Auguste Clot (1858-1936)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_120",
+              "name": "(wo)",
+              "value": [
+                {
+                  "content": "Paris",
+                  "resource": "http://d-nb.info/gnd/4044660-8",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "1911-1913",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_460",
+              "name": "(Beschreibung)",
+              "value": [
+                {
+                  "content": "Gedruckt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Herstellung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Max Slevogt (1868-1932)",
+                  "resource": "http://d-nb.info/gnd/118614940",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_460",
+              "name": "(Beschreibung)",
+              "value": [
+                {
+                  "content": "Hergestellt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_210",
+              "name": "Bezug (was)",
+              "value": [
+                {
+                  "content": "Prosa",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Biographie",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_220",
+              "name": "Bezug (wer)",
+              "value": [
+                {
+                  "content": "Benvenuto Cellini (1500-1571)",
+                  "resource": "http://d-nb.info/gnd/118519875",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_400",
+              "name": "Standort",
+              "value": [
+                {
+                  "content": "Freies Deutsches Hochstift / Frankfurter Goethe-Museum, Frankfurt am Main",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_410",
+              "name": "Inventarnummer",
+              "value": [
+                {
+                  "content": "III-14850-144",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_450",
+              "name": "Sammlung",
+              "value": [
+                {
+                  "content": "Sammlung der Goethe-Illustrationen",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Benvenuto mit vier Gehilfen in seiner Werkstatt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Bruno Cassirer (1872-1941)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Auguste Clot (1858-1936)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt (1868-1932)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Cassirer, Bruno",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "برونو كاسيرر",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bruno Cassirer",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bruno Cassirer",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bruno Cassirer",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bruno Cassirer",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bruno Cassirer",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bruno Cassirer",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "ブルーノ・カッシーラー",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bruno Cassirer",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Clot, Auguste",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Auguste Clot",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Auguste Clot",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Auguste Clot",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Auguste Clot",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Slevogt, Max",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Μαξ Σλεβόκτ",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "ماکس اسلیوگت",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "מקס סלבוגות",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "マックス・スレーフォークト",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "막스 슬레포크트",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Макс Слефогт",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Max Slevogt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Benvenuto Cellini (1500-1571)Benvenuto Cellini (Figur in Goethes Benvenuto Cellini)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_002",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "2173834104634062sqCf",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "Gesamtlieferung – LIDO",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "53328696512366903cKsn",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "99900860",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "4.26",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "lido",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://www.lido-schema.org/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "preview": {
+    "media": "image",
+    "type": "Kultur",
+    "title": "Benvenuto mit vier Gehilfen in seiner Werkstatt",
+    "subtitle": "Druckgraphik",
+    "thumbnail": {
+      "href": "1dd789f1-d48d-4d4a-af30-fa1efa659877"
+    }
+  },
+  "source": null,
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "1dd789f1-d48d-4d4a-af30-fa1efa659877",
+        "name": "Benvenuto mit vier Gehilfen in seiner Werkstatt",
+        "name2": null,
+        "name3": null,
+        "kind": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "https://hessen.museum-digital.de/data/hessen/images/import_1/201312/14105459862.jpg",
+        "license_group": "rights_002"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

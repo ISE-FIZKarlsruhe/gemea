@@ -1,0 +1,32 @@
+# Which languages was Johann Wolfgang von Goethe's Faust translated into, and how many objects exist per translation?
+# Counts the records in graph/ddbedm (the DDB-EDM records as DDB publishes them) with Goethe as dc:creator or dc:contributor,
+# by his GND IRI (http and https) or by his name where the source gives no identifier, and "Faust" in the title,
+# parts excluded, grouped by language (dcterms:language IRI or dc:language literal).
+# "Translated" is read as any language other than German (ger); the original is not told apart.
+# Direct agent path only; the event path (edm:hasMet -> crm:P11_had_participant) is not followed.
+# Revision 2: records that are parts are excluded with OPTIONAL and !BOUND, because FILTER NOT EXISTS returns no rows on the v2.0 index;
+# on v2.0 it returns the same 15 rows as revision 1 did on the index before v2.0 (2026-12-11).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?lang (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ai { <http://d-nb.info/gnd/118540238> <https://d-nb.info/gnd/118540238> }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?al { "Goethe, Johann Wolfgang von"@zxx
+                 "Johann Wolfgang von Goethe (Geistige Schöpfung)"@zxx
+                 "Goethe, Johann Wolfgang"@zxx
+                 "Goethe, Johann Wolfgang von (1749-1832) (Verfasser des Textes (Kontext))"@zxx
+                 "Goethe, Johann Wolfgang von (1749-1832) (Verfasser der Textvorlage)"@zxx }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?al BIND("literal" AS ?via) }
+    ?cho dc:title ?t .
+    FILTER(CONTAINS(STR(?t), "Faust"))
+    OPTIONAL { ?cho dcterms:isPartOf ?parent }
+    FILTER(!BOUND(?parent))
+    OPTIONAL { ?cho dcterms:language|dc:language ?lang }
+  }
+} GROUP BY ?lang ORDER BY DESC(?records)

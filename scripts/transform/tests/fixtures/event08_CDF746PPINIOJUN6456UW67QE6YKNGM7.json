@@ -1,0 +1,2215 @@
+{
+  "properties": {
+    "item-id": "CDF746PPINIOJUN6456UW67QE6YKNGM7",
+    "dataset-id": "3213756661822993sChG",
+    "dataset-label": "Hauptportal: Testlieferung 1683 - ulbdihd - ULB Düsseldorf (00012506) -METS/MODS",
+    "revision-id": "1",
+    "ingest-date": "2025-12-08T13:24:52+0100",
+    "cortex-type": "Kultur",
+    "mapping-version": "6.17",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte002",
+      "",
+      ""
+    ],
+    "provider-name": "Heinrich-Heine-Universität Düsseldorf. Universitäts- und Landesbibliothek Düsseldorf",
+    "provider-europeana-name": "",
+    "provider-parent-id": "00006993",
+    "provider-facebook": "",
+    "provider-twitter": "",
+    "provider-uri": "https://www.ulb.hhu.de/",
+    "provider-email": "",
+    "provider-collection": "",
+    "provider-item-id": "http://www.zvdd.de/object/DE-61/HT018808562/log9389019",
+    "provider-item-id-type": "",
+    "provider-id": "00012506",
+    "provider-ddb-id": "A5MCTVQDBFJTFJDZRTIZX5W6YKSHWOVC",
+    "provider-isil": "http://ld.zdb-services.de/resource/organisations/DE-61",
+    "provider-logo": "",
+    "provider-longitude": "6.7926717",
+    "provider-latitude": "51.191773",
+    "provider-state": "Nordrhein-Westfalen",
+    "provider-parents": {
+      "parents": [
+        {
+          "provider-name": "Heinrich-Heine-Universität Düsseldorf",
+          "domains": [
+            "http://ddb.vocnet.org/sparte/sparte004",
+            "",
+            ""
+          ],
+          "provider-parent-id": "",
+          "provider-uri": "http://www.hhu.de",
+          "provider-email": "",
+          "provider-collection": "",
+          "provider-item-id-type": "",
+          "provider-id": "00006993",
+          "provider-ddb-id": "SVL3ETE2GCMGJX45JIR3DOXEBBV2SO7U",
+          "provider-logo": "",
+          "provider-longitude": "6.7926717",
+          "provider-latitude": "51.191773",
+          "aggregator": false
+        }
+      ]
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "http://www.zvdd.de/record/DE-61/HT018808562/md9389019",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/CDF746PPINIOJUN6456UW67QE6YKNGM7",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "https://digital.ulb.hhu.de/ihd/id/9389019",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": {
+          "resource": "https://digital.ulb.hhu.de/ihd/download/webcache/1000/8975617",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://creativecommons.org/publicdomain/mark/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Heinrich-Heine-Universität Düsseldorf. Universitäts- und Landesbibliothek Düsseldorf"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/A5MCTVQDBFJTFJDZRTIZX5W6YKSHWOVC",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": null,
+        "aggregator": null,
+        "hasView": null
+      },
+      "WebResource": [
+        {
+          "about": "https://digital.ulb.hhu.de/ihd/id/9389019",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt003",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": null,
+          "dcTermsRights": null,
+          "creator": null
+        },
+        {
+          "about": "https://digital.ulb.hhu.de/ihd/download/webcache/1000/8975617",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt003",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://creativecommons.org/publicdomain/mark/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://creativecommons.org/publicdomain/mark/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte002",
+          "notation": "sec_02",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt003",
+          "notation": "mediatype_003",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt003",
+          "notation": "mediatype_003",
+          "prefLabel": null
+        },
+        {
+          "about": "https://d-nb.info/gnd/4008570-3",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "de",
+            "$": "Buch"
+          }
+        },
+        {
+          "about": "https://d-nb.info/gnd/4454906-4",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "de",
+            "$": "Monografie"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/A5MCTVQDBFJTFJDZRTIZX5W6YKSHWOVC",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Heinrich-Heine-Universität Düsseldorf. Universitäts- und Landesbibliothek Düsseldorf"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte002",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": [
+            {
+              "resource": "http://www.deutsche-digitale-bibliothek.de/organization/SVL3ETE2GCMGJX45JIR3DOXEBBV2SO7U",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/SVL3ETE2GCMGJX45JIR3DOXEBBV2SO7U",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Heinrich-Heine-Universität Düsseldorf"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/118713507",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Theodor Körner"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/116210877",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Adolf Klein"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/1057771457",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "August Springer"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/1014945895",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Robert Weberg"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/117279714",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Karl Uhlig"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/1078318859",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Hermann Paris"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/116206659",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Karl Platen"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/117171409",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Alexander Otto"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/1038072964",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Arnauld, Alice v."
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/11626151X",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Hilde Knoth"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/132698323",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Heinrich Gärtner"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/1078879648",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Karel Dostal"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/1062399242",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Wilhelm Chandon"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/107892774X",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Kurt Uhlig"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/1038073006",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Carl Eichholz"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/135223598",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Karl Zander"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/1061563057",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Gerhard Tandar"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/16038198-8",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Rheinischer Goethe-Verein für Festspiele in Düsseldorf"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/2129686-8",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Stadttheater zu Düsseldorf"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          }
+        },
+        {
+          "about": "GP5FWNBIQ4XFJF7RUAUJR4MCR6GTVATI",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Girardet"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "WXXQMUTNR2GL6FOEEYQGNNCPZQDMFIYK",
+            "$": ""
+          }
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/CDF746PPINIOJUN6456UW67QE6YKNGM7",
+        "hasType": [
+          {
+            "resource": "https://d-nb.info/gnd/4008570-3",
+            "lang": null,
+            "$": ""
+          },
+          {
+            "resource": "https://d-nb.info/gnd/4454906-4",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hasMet": [
+          {
+            "resource": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+            "$": ""
+          },
+          {
+            "resource": "WXXQMUTNR2GL6FOEEYQGNNCPZQDMFIYK",
+            "$": ""
+          }
+        ],
+        "edmType": "TEXT",
+        "description": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "statement of responsibility: von Theodor Körner. [Personen:] Adolf Klein, August Springer, Robert Weberg, Karl Uhlig, Hermann Paris, Karl Platen, Alexander Otto, Alice v. Arnauld, Hilde Knoth, Heinrich Gärtner, Karl Dostal, Wilhelm Chandon, Kurt Uhlig, Karl Eichholz, Karl Zander, Gerhard Tandar. Rheinischer Goethe-Verein"
+          }
+        ],
+        "contributor": [
+          {
+            "resource": "http://d-nb.info/gnd/118713507",
+            "lang": "zxx",
+            "$": "Körner, Theodor"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/116210877",
+            "lang": "zxx",
+            "$": "Klein, Adolf"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1057771457",
+            "lang": "zxx",
+            "$": "Springer, August"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1014945895",
+            "lang": "zxx",
+            "$": "Weberg, Robert"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/117279714",
+            "lang": "zxx",
+            "$": "Uhlig, Karl"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1078318859",
+            "lang": "zxx",
+            "$": "Paris, Hermann"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/116206659",
+            "lang": "zxx",
+            "$": "Platen, Karl"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/117171409",
+            "lang": "zxx",
+            "$": "Otto, Alexander"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1038072964",
+            "lang": "zxx",
+            "$": "Arnauld, Alice v."
+          },
+          {
+            "resource": "http://d-nb.info/gnd/11626151X",
+            "lang": "zxx",
+            "$": "Knoth, Hilde"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/132698323",
+            "lang": "zxx",
+            "$": "Gärtner, Heinrich"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1078879648",
+            "lang": "zxx",
+            "$": "Dostal, Karel"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1062399242",
+            "lang": "zxx",
+            "$": "Chandon, Wilhelm"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/107892774X",
+            "lang": "zxx",
+            "$": "Uhlig, Kurt"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1038073006",
+            "lang": "zxx",
+            "$": "Eichholz, Carl"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/135223598",
+            "lang": "zxx",
+            "$": "Zander, Karl"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1061563057",
+            "lang": "zxx",
+            "$": "Tandar, Gerhard"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/16038198-8",
+            "lang": "zxx",
+            "$": "Rheinischer Goethe-Verein für Festspiele in Düsseldorf"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/2129686-8",
+            "lang": "zxx",
+            "$": "Stadttheater zu Düsseldorf"
+          }
+        ],
+        "identifier": [
+          "urn:nbn:de:hbz:061:1-517679 (urn)"
+        ],
+        "language": "ger",
+        "dcType": {
+          "resource": "http://www.wikidata.org/entity/Q193495",
+          "lang": "ger",
+          "$": "Monografie"
+        },
+        "title": {
+          "resource": null,
+          "lang": "zxx",
+          "$": "Zriny : Donnerstag, den 17. Juli 1913, abends 6 1/2 Uhr ; Volksvorstellung ; ein Trauerspiel in fünf Aufzügen"
+        },
+        "dcTermsLanguage": [
+          {
+            "resource": "http://id.loc.gov/vocabulary/iso639-2/ger",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "isPartOf": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Festspiele im Düsseldorfer Stadttheater"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/item/5FJFL54BKZ5LQMQQDNMREZZWSSLSU6PQ",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hierarchyType": "htype_021",
+        "extent": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "1 Bl. ; 28 x 15 cm"
+          }
+        ],
+        "issued": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "1913"
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "RUBX7R2QQ4KYHEDJQNGPATTRR6JUEUPZ",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/eventType/creation",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null,
+          "occuredAt": null,
+          "P11_had_participant": [
+            {
+              "resource": "http://d-nb.info/gnd/118713507",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/116210877",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1057771457",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1014945895",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/117279714",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1078318859",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/116206659",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/117171409",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1038072964",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/11626151X",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/132698323",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1078879648",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1062399242",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/107892774X",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1038073006",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/135223598",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1061563057",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/16038198-8",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/2129686-8",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        },
+        {
+          "about": "WXXQMUTNR2GL6FOEEYQGNNCPZQDMFIYK",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/eventType/publication",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": [
+            {
+              "resource": "I7QT36IWP7SOB74V5GDKK4GFJY2FCFBB",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "occuredAt": [
+            {
+              "resource": "2QELMWCCLP5GLSJIUJ2CGFZOUH2VOF42",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "P11_had_participant": [
+            {
+              "resource": "GP5FWNBIQ4XFJF7RUAUJR4MCR6GTVATI",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        }
+      ],
+      "Place": [
+        {
+          "about": "I7QT36IWP7SOB74V5GDKK4GFJY2FCFBB",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "[Düsseldorf]"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": {
+        "about": "2QELMWCCLP5GLSJIUJ2CGFZOUH2VOF42",
+        "begin": {
+          "lang": null,
+          "$": "1913"
+        },
+        "end": {
+          "lang": null,
+          "$": "1913"
+        }
+      }
+    }
+  },
+  "indexing-profile": {
+    "item-id": "CDF746PPINIOJUN6456UW67QE6YKNGM7",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "[Düsseldorf]"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "[Düsseldorf]"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Adolf Klein",
+          "Alexander Otto",
+          "Arnauld, Alice v.",
+          "August Springer",
+          "Carl Eichholz",
+          "Gerhard Tandar",
+          "Girardet",
+          "Heinrich Gärtner",
+          "Hermann Paris",
+          "Hilde Knoth",
+          "Karel Dostal",
+          "Karl Platen",
+          "Karl Uhlig",
+          "Karl Zander",
+          "Kurt Uhlig",
+          "Rheinischer Goethe-Verein für Festspiele in Düsseldorf",
+          "Robert Weberg",
+          "Stadttheater zu Düsseldorf",
+          "Theodor Körner",
+          "Wilhelm Chandon"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Adolf Klein",
+          "Alexander Otto",
+          "Arnauld, Alice v.",
+          "August Springer",
+          "Carl Eichholz",
+          "Gerhard Tandar",
+          "Girardet",
+          "Heinrich Gärtner",
+          "Hermann Paris",
+          "Hilde Knoth",
+          "Karel Dostal",
+          "Karl Platen",
+          "Karl Uhlig",
+          "Karl Zander",
+          "Kurt Uhlig",
+          "Rheinischer Goethe-Verein für Festspiele in Düsseldorf",
+          "Robert Weberg",
+          "Stadttheater zu Düsseldorf",
+          "Theodor Körner",
+          "Wilhelm Chandon"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Adolf Klein",
+          "Alexander Otto",
+          "Arnauld, Alice v.",
+          "August Springer",
+          "Carl Eichholz",
+          "Gerhard Tandar",
+          "Girardet",
+          "Heinrich Gärtner",
+          "Hermann Paris",
+          "Hilde Knoth",
+          "Karel Dostal",
+          "Karl Platen",
+          "Karl Uhlig",
+          "Karl Zander",
+          "Kurt Uhlig",
+          "Rheinischer Goethe-Verein für Festspiele in Düsseldorf",
+          "Robert Weberg",
+          "Stadttheater zu Düsseldorf",
+          "Theodor Körner",
+          "Wilhelm Chandon",
+          "Adolf Klein_1_affiliate_fct_involved",
+          "Alexander Otto_1_affiliate_fct_involved",
+          "Arnauld, Alice v._1_affiliate_fct_involved",
+          "August Springer_1_affiliate_fct_involved",
+          "Carl Eichholz_1_affiliate_fct_involved",
+          "Gerhard Tandar_1_affiliate_fct_involved",
+          "Girardet_1_affiliate_fct_involved",
+          "Heinrich Gärtner_1_affiliate_fct_involved",
+          "Hermann Paris_1_affiliate_fct_involved",
+          "Hilde Knoth_1_affiliate_fct_involved",
+          "Karel Dostal_1_affiliate_fct_involved",
+          "Karl Platen_1_affiliate_fct_involved",
+          "Karl Uhlig_1_affiliate_fct_involved",
+          "Karl Zander_1_affiliate_fct_involved",
+          "Kurt Uhlig_1_affiliate_fct_involved",
+          "Rheinischer Goethe-Verein für Festspiele in Düsseldorf_1_affiliate_fct_involved",
+          "Robert Weberg_1_affiliate_fct_involved",
+          "Stadttheater zu Düsseldorf_1_affiliate_fct_involved",
+          "Theodor Körner_1_affiliate_fct_involved",
+          "Wilhelm Chandon_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Adolf Klein",
+          "Alexander Otto",
+          "Arnauld, Alice v.",
+          "August Springer",
+          "Carl Eichholz",
+          "Gerhard Tandar",
+          "Girardet",
+          "Heinrich Gärtner",
+          "Hermann Paris",
+          "Hilde Knoth",
+          "Karel Dostal",
+          "Karl Platen",
+          "Karl Uhlig",
+          "Karl Zander",
+          "Kurt Uhlig",
+          "Rheinischer Goethe-Verein für Festspiele in Düsseldorf",
+          "Robert Weberg",
+          "Stadttheater zu Düsseldorf",
+          "Theodor Körner",
+          "Wilhelm Chandon",
+          "Adolf Klein_1_affiliate_fct_involved",
+          "Alexander Otto_1_affiliate_fct_involved",
+          "Arnauld, Alice v._1_affiliate_fct_involved",
+          "August Springer_1_affiliate_fct_involved",
+          "Carl Eichholz_1_affiliate_fct_involved",
+          "Gerhard Tandar_1_affiliate_fct_involved",
+          "Girardet_1_affiliate_fct_involved",
+          "Heinrich Gärtner_1_affiliate_fct_involved",
+          "Hermann Paris_1_affiliate_fct_involved",
+          "Hilde Knoth_1_affiliate_fct_involved",
+          "Karel Dostal_1_affiliate_fct_involved",
+          "Karl Platen_1_affiliate_fct_involved",
+          "Karl Uhlig_1_affiliate_fct_involved",
+          "Karl Zander_1_affiliate_fct_involved",
+          "Kurt Uhlig_1_affiliate_fct_involved",
+          "Rheinischer Goethe-Verein für Festspiele in Düsseldorf_1_affiliate_fct_involved",
+          "Robert Weberg_1_affiliate_fct_involved",
+          "Stadttheater zu Düsseldorf_1_affiliate_fct_involved",
+          "Theodor Körner_1_affiliate_fct_involved",
+          "Wilhelm Chandon_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/1014945895",
+          "http://d-nb.info/gnd/1038072964",
+          "http://d-nb.info/gnd/1038073006",
+          "http://d-nb.info/gnd/1057771457",
+          "http://d-nb.info/gnd/1061563057",
+          "http://d-nb.info/gnd/1062399242",
+          "http://d-nb.info/gnd/1078318859",
+          "http://d-nb.info/gnd/1078879648",
+          "http://d-nb.info/gnd/107892774X",
+          "http://d-nb.info/gnd/116206659",
+          "http://d-nb.info/gnd/116210877",
+          "http://d-nb.info/gnd/11626151X",
+          "http://d-nb.info/gnd/117171409",
+          "http://d-nb.info/gnd/117279714",
+          "http://d-nb.info/gnd/118713507",
+          "http://d-nb.info/gnd/132698323",
+          "http://d-nb.info/gnd/135223598",
+          "http://d-nb.info/gnd/16038198-8",
+          "http://d-nb.info/gnd/2129686-8"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_normdata",
+        "value": [
+          "http://d-nb.info/gnd/1014945895",
+          "http://d-nb.info/gnd/1038072964",
+          "http://d-nb.info/gnd/1038073006",
+          "http://d-nb.info/gnd/1057771457",
+          "http://d-nb.info/gnd/1061563057",
+          "http://d-nb.info/gnd/1062399242",
+          "http://d-nb.info/gnd/1078318859",
+          "http://d-nb.info/gnd/1078879648",
+          "http://d-nb.info/gnd/107892774X",
+          "http://d-nb.info/gnd/116206659",
+          "http://d-nb.info/gnd/116210877",
+          "http://d-nb.info/gnd/11626151X",
+          "http://d-nb.info/gnd/117171409",
+          "http://d-nb.info/gnd/117279714",
+          "http://d-nb.info/gnd/118713507",
+          "http://d-nb.info/gnd/132698323",
+          "http://d-nb.info/gnd/135223598",
+          "http://d-nb.info/gnd/16038198-8",
+          "http://d-nb.info/gnd/2129686-8",
+          "http://d-nb.info/gnd/1014945895_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/1038072964_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/1038073006_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/1057771457_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/1061563057_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/1062399242_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/1078318859_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/1078879648_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/107892774X_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/116206659_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/116210877_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/11626151X_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/117171409_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/117279714_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/118713507_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/132698323_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/135223598_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/16038198-8_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/2129686-8_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Buch",
+          "Monografie"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Buch",
+          "Monografie"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Buch",
+          "Monografie"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Buch",
+          "Monografie"
+        ]
+      },
+      {
+        "name": "language_fct",
+        "value": [
+          "ger"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_003"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "Heinrich-Heine-Universität Düsseldorf. Universitäts- und Landesbibliothek Düsseldorf",
+          "Heinrich-Heine-Universität Düsseldorf"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "Heinrich-Heine-Universität Düsseldorf. Universitäts- und Landesbibliothek Düsseldorf",
+          "Heinrich-Heine-Universität Düsseldorf"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/A5MCTVQDBFJTFJDZRTIZX5W6YKSHWOVC",
+          "http://www.deutsche-digitale-bibliothek.de/organization/SVL3ETE2GCMGJX45JIR3DOXEBBV2SO7U"
+        ]
+      },
+      {
+        "name": "dataprovider_fct",
+        "value": [
+          "Heinrich-Heine-Universität Düsseldorf. Universitäts- und Landesbibliothek Düsseldorf"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_autocomplete",
+        "value": [
+          "Heinrich-Heine-Universität Düsseldorf. Universitäts- und Landesbibliothek Düsseldorf"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/A5MCTVQDBFJTFJDZRTIZX5W6YKSHWOVC"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_02"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2025-12-08T13:24:52+0100"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "text",
+    "type": "Kultur",
+    "title": "Zriny : Donnerstag, den 17. Juli 1913, abends 6 1/2 Uhr ; Volksvorstellung ; ein Trauerspiel in fünf Aufzügen",
+    "subtitle": "; . -  Festspiele im Düsseldorfer Stadttheater",
+    "thumbnail": {
+      "href": "8f5d2534-6508-4f2a-a4ee-b18bd2836141"
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "http://www.zvdd.de/object/DE-61/HT018808562/log9389019",
+      "label": "Zriny : Donnerstag, den 17. Juli 1913, abends 6 1/2 Uhr ; Volksvorstellung ; ein Trauerspiel in fünf Aufzügen",
+      "title": "Zriny : Donnerstag, den 17. Juli 1913, abends 6 1/2 Uhr ; Volksvorstellung ; ein Trauerspiel in fünf Aufzügen",
+      "subtitle": "",
+      "rights": "",
+      "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "https://digital.ulb.hhu.de/ihd/id/9389019",
+      "category": "Kultur",
+      "media": "text",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "institution": {
+        "id": "A5MCTVQDBFJTFJDZRTIZX5W6YKSHWOVC",
+        "url": "https://www.ulb.hhu.de/",
+        "name": "Heinrich-Heine-Universität Düsseldorf. Universitäts- und Landesbibliothek Düsseldorf",
+        "logo-institution-ddbid": null
+      },
+      "viewers": {
+        "viewer": [
+          {
+            "name": {
+              "value": [
+                "DFG-Viewer"
+              ],
+              "id": "dfgKey"
+            },
+            "url": "http://dfg-viewer.de/show/?tx_dlf[id]/tx_dlf[page]"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_bibl_002",
+              "name": "Beteiligte Personen und Organisationen",
+              "value": [
+                {
+                  "content": "Körner, Theodor (Textverf.)",
+                  "resource": "http://d-nb.info/gnd/118713507",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Klein, Adolf (Darst.)",
+                  "resource": "http://d-nb.info/gnd/116210877",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Springer, August (Darst.)",
+                  "resource": "http://d-nb.info/gnd/1057771457",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Weberg, Robert (Darst.)",
+                  "resource": "http://d-nb.info/gnd/1014945895",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Uhlig, Karl (Darst.)",
+                  "resource": "http://d-nb.info/gnd/117279714",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Paris, Hermann (Darst.)",
+                  "resource": "http://d-nb.info/gnd/1078318859",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Platen, Karl (Darst.)",
+                  "resource": "http://d-nb.info/gnd/116206659",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Otto, Alexander (Darst.)",
+                  "resource": "http://d-nb.info/gnd/117171409",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Arnauld, Alice v. (Darst.)",
+                  "resource": "http://d-nb.info/gnd/1038072964",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Knoth, Hilde (Darst.)",
+                  "resource": "http://d-nb.info/gnd/11626151X",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Gärtner, Heinrich (Darst.)",
+                  "resource": "http://d-nb.info/gnd/132698323",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Dostal, Karel (Darst.)",
+                  "resource": "http://d-nb.info/gnd/1078879648",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Chandon, Wilhelm (Darst.)",
+                  "resource": "http://d-nb.info/gnd/1062399242",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Uhlig, Kurt (Darst.)",
+                  "resource": "http://d-nb.info/gnd/107892774X",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Eichholz, Carl (Darst.)",
+                  "resource": "http://d-nb.info/gnd/1038073006",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Zander, Karl (Darst.)",
+                  "resource": "http://d-nb.info/gnd/135223598",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Tandar, Gerhard (Darst.)",
+                  "resource": "http://d-nb.info/gnd/1061563057",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Rheinischer Goethe-Verein für Festspiele in Düsseldorf (Assoziierter Name)",
+                  "resource": "http://d-nb.info/gnd/16038198-8",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Stadttheater zu Düsseldorf (Assoziierter Name)",
+                  "resource": "http://d-nb.info/gnd/2129686-8",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_003",
+              "name": "Dokumenttyp",
+              "value": [
+                {
+                  "content": "Buch",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Monografie",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_004",
+              "name": "Erschienen in",
+              "value": [
+                {
+                  "content": "Festspiele im Düsseldorfer Stadttheater",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_006",
+              "name": "Erschienen",
+              "value": [
+                {
+                  "content": "[Düsseldorf] : Girardet , 1913",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_008",
+              "name": "Sprache",
+              "value": [
+                {
+                  "content": "Deutsch",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_009",
+              "name": "Umfang",
+              "value": [
+                {
+                  "content": "1 Bl. ; 28 x 15 cm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_010",
+              "name": "Reihe",
+              "value": [
+                {
+                  "content": "Festspiele im Düsseldorfer Stadttheater",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_012",
+              "name": "Anmerkungen",
+              "value": [
+                {
+                  "content": "von Theodor Körner. [Personen:] Adolf Klein, August Springer, Robert Weberg, Karl Uhlig, Hermann Paris, Karl Platen, Alexander Otto, Alice v. Arnauld, Hilde Knoth, Heinrich Gärtner, Karl Dostal, Wilhelm Chandon, Kurt Uhlig, Karl Eichholz, Karl Zander, Gerhard Tandar. Rheinischer Goethe-Verein",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_bibl_013b",
+              "name": "URN",
+              "value": [
+                {
+                  "content": "urn:nbn:de:hbz:061:1-517679",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Zriny : Donnerstag, den 17. Juli 1913, abends 6 1/2 Uhr ; Volksvorstellung ; ein Trauerspiel in fünf Aufzügen",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "apd_document_type",
+              "name": "Archivalientyp",
+              "value": [
+                {
+                  "content": "Buch",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Monografie",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "objecttype_delivered",
+              "name": "Objekttyp aus Lieferdaten",
+              "value": [
+                {
+                  "content": "book",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "http://ddb.vocnet.org/hierarchietyp/ht021",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "BuchMonografie",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "begin_time",
+              "name": "Anfang",
+              "value": [
+                {
+                  "content": "698345",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "end_time",
+              "name": "Ende",
+              "value": [
+                {
+                  "content": "698709",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://creativecommons.org/publicdomain/mark/1.0/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_001",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "3213756661822993sChG",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "Hauptportal: Testlieferung 1683 - ulbdihd - ULB Düsseldorf (00012506) -METS/MODS",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "3213813832071658IdpD",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "00012506",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "6.17",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "mets",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://www.loc.gov/METS/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "CDF746PPINIOJUN6456UW67QE6YKNGM7",
+      "record": {
+        "ref": "CDF746PPINIOJUN6456UW67QE6YKNGM7",
+        "href": "/items/CDF746PPINIOJUN6456UW67QE6YKNGM7/source/record",
+        "type": "http://www.loc.gov/METS/",
+        "id": [
+          {
+            "type": "mods:recordIdentifier",
+            "value": ""
+          },
+          {
+            "type": "mets:div/@DMDID",
+            "value": "md9389019"
+          },
+          {
+            "type": "mets:div/@ID",
+            "value": "phys8975617"
+          }
+        ]
+      }
+    }
+  },
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "8f5d2534-6508-4f2a-a4ee-b18bd2836141",
+        "name": "Zriny : Donnerstag, den 17. Juli 1913, abends 6 1/2 Uhr ; Volksvorstellung ; ein Trauerspiel in fünf Aufzügen",
+        "name2": null,
+        "name3": "Digitalisierung: Universitäts- und Landesbibliothek",
+        "kind": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "https://digital.ulb.hhu.de/ihd/download/webcache/1000/8975617",
+        "license_group": "rights_001"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

@@ -1,5 +1,5 @@
 """
-Purpose: Unit tests for transform.prescan — extract_record, _write_prov_db, _write_labels_db.
+Purpose: Unit tests for transform.prescan — extract_record, the graph/prov scan (ProvScan), _write_labels_db.
 Usage:   pytest scripts/transform/tests/test_prescan.py -q
 Deps:    pytest, pyarrow; duckdb required for TestPrescanProv / TestPrescanConceptLabels /
          TestPrescanAgentLabels (auto-skipped if absent).
@@ -11,17 +11,19 @@ from __future__ import annotations
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from transform.constants import GRAPH_PROV, DDB_ITEM_BASE
-from transform.emitters import emit_prov_triples
+from transform.constants import DDB_ITEM_BASE
+from transform.loaders import default_schema_tokens
 from transform.prescan import (
+    ProvScan,
     _write_labels_db,
-    _write_prov_db,
     extract_record,
+    init_prov_db,
     regenerate_prov_nq,
 )
 
@@ -44,34 +46,13 @@ def _rec(item_id, *, xslt=None, provider_ddb_id=None, dataset_id=None, cho=None)
     }
 
 
-def _scan_prov(records):
-    """Simulate prescan's PROV-O emission: collect shared-node URIs + metadata."""
-    local_emitted: dict[str, str] = {}
-    prov_meta: dict[str, dict]    = {}
+def _prescan_prov(records: list[dict[str, Any]], prov_db: Path) -> None:
+    """Run prescan's graph/prov part (init step, scan, close) over records."""
+    init_prov_db(prov_db)
+    scan = ProvScan(prov_db, default_schema_tokens())
     for rec in records:
-        obj_id   = rec["properties"]["item-id"]
-        cho_uri  = DDB_ITEM_BASE + obj_id
-        prev     = set(local_emitted.keys())
-        emit_prov_triples(rec, cho_uri, GRAPH_PROV, local_emitted)
-        for uri in set(local_emitted.keys()) - prev:
-            etype     = local_emitted[uri]
-            prov_info = rec.get("provider-info") or {}
-            props_    = rec.get("properties") or {}
-            if etype == "prov_provider":
-                prov_meta[uri] = {
-                    "label":      prov_info.get("provider-name") or "",
-                    "url":        prov_info.get("provider-uri")  or "",
-                    "identifier": prov_info.get("provider-id")   or "",
-                    "isil":       prov_info.get("provider-isil") or "",
-                }
-            elif etype == "prov_dataset":
-                ddb_id = prov_info.get("provider-ddb-id") or ""
-                prov_meta[uri] = {
-                    "label":        props_.get("dataset-label") or "",
-                    "rec_type":     "",
-                    "provider_uri": f"urn:ddbedm:provider:{ddb_id}" if ddb_id else "",
-                }
-    return local_emitted, prov_meta
+        scan.add(rec, DDB_ITEM_BASE + rec["properties"]["item-id"])
+    scan.close()
 
 
 # ── TestPrescanProv ────────────────────────────────────────────────────────────
@@ -87,48 +68,48 @@ class TestPrescanProv:
 
     def test_prov_entities_count_and_types(self, tmp_path):
         duckdb = pytest.importorskip("duckdb")
-        emitted, prov_meta = _scan_prov(self._RECORDS)
         prov_db = tmp_path / "prov.duckdb"
-        _write_prov_db(prov_db, dict(emitted), prov_meta)
+        _prescan_prov(self._RECORDS, prov_db)
 
         conn = duckdb.connect(str(prov_db))
         rows = conn.execute("SELECT entity_type FROM prov_entities").fetchall()
         conn.close()
 
         c = Counter(r[0] for r in rows)
-        assert len(rows) == 4
+        assert len(rows) == 5
         assert c["prov_xslt"]     == 1
         assert c["prov_provider"] == 2
         assert c["prov_ddb"]      == 1
+        assert c["prov_graph"]    == 1
 
     def test_prov_nq_line_count(self, tmp_path):
-        # xslt: 3 lines, ddb_agent: 3 lines, prov001: 2 lines, prov002: 2 lines = 10
-        # (provider type-only: no names in test fixtures)
+        # xslt: 4 lines, ddb_agent: 3, prov001: 2, prov002: 2, graph-level: 2 = 13
+        # (provider type-only: no names in test fixtures; no href, so no source-record facts)
         pytest.importorskip("duckdb")
-        emitted, prov_meta = _scan_prov(self._RECORDS)
         prov_db = tmp_path / "prov.duckdb"
         prov_nq = tmp_path / "prov-shared.nq"
-        _write_prov_db(prov_db, dict(emitted), prov_meta)
+        _prescan_prov(self._RECORDS, prov_db)
         regenerate_prov_nq(prov_db, prov_nq)
 
         nq_lines = [l for l in prov_nq.read_text().splitlines() if l.strip()]
-        assert len(nq_lines) == 10
+        assert len(nq_lines) == 13
 
     def test_prov_nq_idempotent(self, tmp_path):
-        """Second write + regen must produce the same line count as the first."""
+        """A second prescan on the same DB must give the same regen output as the first."""
         pytest.importorskip("duckdb")
         records = [_rec("OBJ001", xslt="v1.0", provider_ddb_id="prov001")]
         prov_db = tmp_path / "prov.duckdb"
         prov_nq = tmp_path / "prov-shared.nq"
 
-        for _ in range(2):
-            emitted, prov_meta = _scan_prov(records)
-            _write_prov_db(prov_db, dict(emitted), prov_meta)
-
+        _prescan_prov(records, prov_db)
+        regenerate_prov_nq(prov_db, prov_nq)
+        first = prov_nq.read_text()
+        _prescan_prov(records, prov_db)
         regenerate_prov_nq(prov_db, prov_nq)
         nq_lines = [l for l in prov_nq.read_text().splitlines() if l.strip()]
-        # xslt(3) + ddb_agent(3) + prov001(2) = 8
-        assert len(nq_lines) == 8
+        # xslt(4) + ddb_agent(3) + prov001(2) + graph-level(2) = 11
+        assert len(nq_lines) == 11
+        assert prov_nq.read_text() == first
 
 
 # ── TestPrescanConceptLabels ────────────────────────────────────────────────────
@@ -282,12 +263,12 @@ class TestAgentsStruct:
         assert a["is_ext_uri"] is True
 
     def test_publisher_with_uri_and_literal_is_ext_uri_true(self):
-        """Publisher dict with both $ and GND resource → is_ext_uri=True."""
+        """Publisher dict with both $ and GND resource → is_ext_uri=True. The cortex key is dcPublisher (#21)."""
         data = {
             "properties":    {"item-id": "T003c"},
             "provider-info": {},
             "edm": {"RDF": {"ProvidedCHO": {
-                "publisher": [{"$": "Teubner Verlag",
+                "dcPublisher": [{"$": "Teubner Verlag",
                                "resource": "http://d-nb.info/gnd/222222222"}],
             }}},
         }
@@ -525,3 +506,96 @@ class TestDcTypeExtUri:
         }
         row, _, _ = extract_record(data, {})
         assert row["dc_subject"] == [{"name": "Landschaft", "is_ext_uri": False}]
+
+
+# ── Draft 39 amendment 1 (gemea #42): bulk inserts, spec 39-20261216 §G.4 ───────────────────────────────────
+
+def _rows(db: Path, table: str) -> list[tuple[Any, ...]]:
+    import duckdb
+    conn = duckdb.connect(str(db), read_only=True)
+    try:
+        return sorted(conn.execute(f"SELECT * FROM {table}").fetchall(), key=repr)
+    finally:
+        conn.close()
+
+
+class TestBulkInserts:
+    def test_g1_append_prov_facts_keeps_every_row_of_both_calls(self, tmp_path: Path) -> None:
+        from transform.prescan import append_prov_facts
+        db = tmp_path / "prov.duckdb"
+        init_prov_db(db)
+        first = [("urn:a", "src_type", "x"), ("urn:b", "src_type", "y")]
+        second = [("urn:b", "src_type", "y"), ("urn:c", "dataset", "z")]
+        append_prov_facts(db, first)
+        append_prov_facts(db, second)
+        assert _rows(db, "prov_facts") == sorted(first + second, key=repr)   # duplicates kept
+
+    def test_g2_write_prov_db_keeps_an_existing_entity_and_fills_every_column(self, tmp_path: Path) -> None:
+        from transform.prescan import PROV_ENTITY_COLUMNS, _write_prov_db
+        db = tmp_path / "prov.duckdb"
+        init_prov_db(db)
+        _write_prov_db(db, {"urn:p1": "prov_provider"}, {"urn:p1": {PROV_ENTITY_COLUMNS[2]: "first"}})
+        _write_prov_db(db, {"urn:p1": "prov_provider", "urn:p2": "prov_dataset"},
+                       {"urn:p1": {PROV_ENTITY_COLUMNS[2]: "second"}})
+        rows = {r[0]: r for r in _rows(db, "prov_entities")}
+        assert rows["urn:p1"][2] == "first"   # the existing row is unchanged
+        assert len(rows["urn:p2"]) == len(PROV_ENTITY_COLUMNS)
+        assert rows["urn:p2"][1] == "prov_dataset" and set(rows["urn:p2"][2:]) == {""}
+
+    def test_g3_labels_null_stays_null_and_the_first_label_wins(self, tmp_path: Path) -> None:
+        db = tmp_path / "labels.duckdb"
+        _write_labels_db(db, "agent_labels", {"urn:a": None, "urn:b": "B"})
+        _write_labels_db(db, "agent_labels", {"urn:a": "late", "urn:b": "other", "urn:c": "C"})
+        assert _rows(db, "agent_labels") == [("urn:a", None), ("urn:b", "B"), ("urn:c", "C")]
+
+    def test_g4_empty_rows_change_nothing(self, tmp_path: Path) -> None:
+        from transform.prescan import _insert_rows, append_prov_facts
+        db = tmp_path / "prov.duckdb"
+        init_prov_db(db)
+        append_prov_facts(db, [])
+        _write_labels_db(tmp_path / "labels.duckdb", "agent_labels", {})
+        assert _rows(db, "prov_facts") == [] and not (tmp_path / "labels.duckdb").exists()
+        import duckdb
+        conn = duckdb.connect(str(db))
+        _insert_rows(conn, "prov_facts", ("subject_uri", "kind", "value"), [])
+        conn.close()
+        assert _rows(db, "prov_facts") == []
+
+    def test_g6_helper_gives_the_rows_executemany_gave(self, tmp_path: Path) -> None:
+        import duckdb
+
+        from transform.prescan import _insert_rows
+        facts = [(f"urn:s{i % 700}", "kind" if i % 3 else "dataset", None if i % 11 == 0 else f"v{i % 50}")
+                 for i in range(1000)]                       # duplicates and NULLs
+        labels = [(f"urn:l{i}", None if i % 7 == 0 else f"label {i}") for i in range(1000)]
+        preset = [("urn:l1", "kept"), ("urn:l500", None)]   # existing keys: INSERT OR IGNORE keeps them
+        results = []
+        for mode in ("executemany", "arrow"):
+            conn = duckdb.connect(str(tmp_path / f"{mode}.duckdb"))
+            conn.execute("CREATE TABLE prov_facts (subject_uri VARCHAR, kind VARCHAR, value VARCHAR)")
+            conn.execute("CREATE TABLE agent_labels (uri VARCHAR PRIMARY KEY, label VARCHAR)")
+            conn.executemany("INSERT INTO agent_labels VALUES (?, ?)", preset)
+            if mode == "executemany":
+                conn.executemany("INSERT INTO prov_facts (subject_uri, kind, value) VALUES (?, ?, ?)", facts)
+                conn.executemany("INSERT OR IGNORE INTO agent_labels VALUES (?, ?)", labels)
+            else:
+                _insert_rows(conn, "prov_facts", ("subject_uri", "kind", "value"), facts)
+                _insert_rows(conn, "agent_labels", ("uri", "label"), labels, or_ignore=True)
+            results.append([sorted(conn.execute(f"SELECT * FROM {t}").fetchall(), key=repr)
+                            for t in ("prov_facts", "agent_labels")])
+            conn.close()
+        assert results[0] == results[1]
+        assert ("urn:l1", "kept") in results[1][1] and len(results[1][0]) == 1000
+
+    def test_g_helper_unregisters_its_source_on_an_error(self, tmp_path: Path) -> None:
+        import duckdb
+
+        from transform.prescan import _insert_rows
+        conn = duckdb.connect(str(tmp_path / "x.duckdb"))
+        conn.execute("CREATE TABLE t (a VARCHAR PRIMARY KEY)")
+        conn.execute("INSERT INTO t VALUES ('k')")
+        with pytest.raises(duckdb.ConstraintException):
+            _insert_rows(conn, "t", ("a",), [("k",)])   # plain INSERT on an existing key raises
+        with pytest.raises(duckdb.CatalogException):
+            conn.execute("SELECT * FROM _insert_rows_src")
+        conn.close()

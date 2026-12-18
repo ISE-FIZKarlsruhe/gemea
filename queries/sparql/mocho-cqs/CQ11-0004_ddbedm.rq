@@ -1,0 +1,19 @@
+# E1 batch 4, graph/ddbedm. CQ11-0004 "Which textual objects are linked to the portrait photo of Clementine Schuch-Proska?"
+# Image X: the photograph 'Clementine Schuch-Proska (1850-1932; Sopranistin) als Margarete (Gretchen) in "Faust" von
+# Charles Gounod …' (Media Library record LKW7S263XHIIB3DKALX73G6S6VBIR4UH; e1_cq11_batch_authorities_20261212.csv). No template fits and no link
+# property besides dcterms:isPartOf exists (see CQ11-0003): records linked to X by isPartOf (part, parent, same parent),
+# with their edm:type and title, so text records can be read off.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?link ?etype ?rec ?t WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?rec dcterms:isPartOf <http://www.deutsche-digitale-bibliothek.de/item/LKW7S263XHIIB3DKALX73G6S6VBIR4UH> BIND("part of X" AS ?link) }
+    UNION
+    { <http://www.deutsche-digitale-bibliothek.de/item/LKW7S263XHIIB3DKALX73G6S6VBIR4UH> dcterms:isPartOf ?rec BIND("parent of X" AS ?link) }
+    UNION
+    { <http://www.deutsche-digitale-bibliothek.de/item/LKW7S263XHIIB3DKALX73G6S6VBIR4UH> dcterms:isPartOf ?parent . ?rec dcterms:isPartOf ?parent FILTER(?rec != <http://www.deutsche-digitale-bibliothek.de/item/LKW7S263XHIIB3DKALX73G6S6VBIR4UH>) BIND("same parent" AS ?link) }
+    OPTIONAL { ?rec edm:type ?etype }
+    OPTIONAL { ?rec dc:title ?t }
+  }
+} ORDER BY ?link ?etype LIMIT 100

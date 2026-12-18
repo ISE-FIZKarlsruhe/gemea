@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Purpose:   Full GeMeA corpus transform — 128 workers across 7 sectors in parallel
+# Purpose:   Full GeMeA corpus transform — workers across 7 sectors in parallel (Option C; defaults for the production server)
 # Usage:     bash scripts/transform/run/run_gemea_transform.sh --new             # wipe previous output and restart
 #            bash scripts/transform/run/run_gemea_transform.sh --resume          # skip sectors already done
 #            bash scripts/transform/run/run_gemea_transform.sh --new --skip-prescan  # transform only (prescan already done)
-#            Prepend PROV_DB_ARG=, CONCEPT_LABELS_DB_ARG=, AGENT_LABELS_DB_ARG=,
-#            PARQUET_DIR_ARG=, PARQUET_MERGE_ARG= to override default paths.
+#            bash scripts/transform/run/run_gemea_transform.sh --print-config    # show the resolved settings, run nothing
+#            Environment overrides (defaults are the production server's): SQLITE_DIR, EXPORT_DIR, OUT_BASE, and the worker
+#            count per sector WORKERS_S1 … WORKERS_S7. Prepend PROV_DB_ARG=, CONCEPT_LABELS_DB_ARG=,
+#            AGENT_LABELS_DB_ARG=, PARQUET_DIR_ARG=, PARQUET_MERGE_ARG= to override default paths.
 #            Run from the gemea project root, inside a tmux/screen session.
-# Inputs:    /data/ddb/data/s{1..7}.sqlite
+# Inputs:    $SQLITE_DIR/s{1..7}.sqlite (default /data/ddb/data)
 # Outputs:   $OUT_BASE/s{1..7}/   (per-sector .nq, .duckdb, -stats.json, -errors.jsonl, .log)
 #            $OUT_BASE/nq/ddbedm.nt, mocho.nt, prov.nt
 #            $OUT_BASE/werk-staging-merged.duckdb
@@ -22,34 +24,59 @@ set -euo pipefail
 # ── Args ───────────────────────────────────────────────────────────────────────
 MODE=""
 SKIP_PRESCAN=false
+PRINT_CONFIG=false
 for arg in "$@"; do
   case "$arg" in
     --new)           MODE=new ;;
     --resume)        MODE=resume ;;
     --skip-prescan)  SKIP_PRESCAN=true ;;
-    *) echo "Usage: $0 [--new|--resume] [--skip-prescan]" >&2; exit 1 ;;
+    --print-config)  PRINT_CONFIG=true ;;
+    *) echo "Usage: $0 [--new|--resume] [--skip-prescan] [--print-config]" >&2; exit 2 ;;
   esac
 done
-if [[ -z "$MODE" ]]; then
+if [[ -z "$MODE" && "$PRINT_CONFIG" == "false" ]]; then
   echo "Error: specify --new (wipe and restart) or --resume (skip completed sectors)" >&2
-  exit 1
+  exit 2
 fi
 # ──────────────────────────────────────────────────────────────────────────────
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"   # scripts/transform/run/ → gemea root
-SQLITE_DIR=/data/ddb/data
-EXPORT_DIR=/data/ddb/gemea/json-export
+# Defaults are the production server's; on another host set them in the environment.
+SQLITE_DIR=${SQLITE_DIR:-/data/ddb/data}
+EXPORT_DIR=${EXPORT_DIR:-/data/ddb/gemea/json-export}
 SCRIPTS=$ROOT/scripts
-OUT_BASE=/data/gemea/www/downloads/gemea/$(date '+%Y%m%d')
+OUT_BASE=${OUT_BASE:-/data/gemea/www/downloads/gemea/$(date '+%Y%m%d')}
 # ──────────────────────────────────────────────────────────────────────────────
 
 CFG=$ROOT/config/transform
 PYTHON=$( [[ -x "$ROOT/.venv/bin/python3" ]] && echo "$ROOT/.venv/bin/python3" || echo python3 )
 
-# Workers per sector — 128 total (50% of 256 cores on the transform host)
-# Distributed proportionally to record count so all sectors finish simultaneously.
-declare -A WORKERS=([1]=17 [2]=86 [3]=1 [4]=6 [5]=8 [6]=9 [7]=1)
+# Workers per sector. Defaults: 128 total (50% of 256 cores on the production server), distributed proportionally to
+# record count so all sectors finish together. Indexed array (index = sector) so --print-config runs on bash 3.2.
+WORKERS=(0 "${WORKERS_S1:-17}" "${WORKERS_S2:-86}" "${WORKERS_S3:-1}" "${WORKERS_S4:-6}"
+         "${WORKERS_S5:-8}" "${WORKERS_S6:-9}" "${WORKERS_S7:-1}")
+for n in 1 2 3 4 5 6 7; do
+  if ! [[ "${WORKERS[$n]}" =~ ^[1-9][0-9]*$ ]]; then
+    echo "Error: WORKERS_S$n must be a positive integer, got '${WORKERS[$n]}'" >&2
+    exit 2
+  fi
+done
+
+if [[ "$PRINT_CONFIG" == "true" ]]; then
+  echo "SQLITE_DIR=$SQLITE_DIR"
+  echo "EXPORT_DIR=$EXPORT_DIR"
+  echo "OUT_BASE=$OUT_BASE"
+  echo "WORKERS=s1:${WORKERS[1]} s2:${WORKERS[2]} s3:${WORKERS[3]} s4:${WORKERS[4]} s5:${WORKERS[5]} s6:${WORKERS[6]} s7:${WORKERS[7]}"
+  total=0; for n in 1 2 3 4 5 6 7; do total=$((total + WORKERS[n])); done
+  echo "WORKERS_TOTAL=$total"
+  exit 0
+fi
+
+# Pre-flight: every sector file must be there before anything is wiped or started
+for n in 1 2 3 4 5 6 7; do
+  [[ -f "$SQLITE_DIR/s${n}.sqlite" ]] || { echo "Error: $SQLITE_DIR/s${n}.sqlite not found (set SQLITE_DIR?)" >&2; exit 1; }
+done
 
 mkdir -p "$EXPORT_DIR" "$OUT_BASE"
 
@@ -75,6 +102,7 @@ if [[ "$SKIP_PRESCAN" == "true" ]]; then
   [[ -f "$PROV_DB" ]] || { echo "Error: --skip-prescan requires PROV_DB to exist: $PROV_DB" >&2; exit 1; }
 else
 echo "[$(date '+%F %T')] Starting prescan phase (7 sectors in parallel)"
+PRESCAN_PIDS=()
 for n in 1 2 3 4 5 6 7; do
   (
     echo "[$(date '+%F %T')] [s${n}] prescan starting"
@@ -88,8 +116,19 @@ for n in 1 2 3 4 5 6 7; do
       --parquet-out       "$PARQUET_DIR/s${n}_meta.parquet"
     echo "[$(date '+%F %T')] [s${n}] prescan done"
   ) &
+  PRESCAN_PIDS[$n]=$!
 done
-wait
+# Wait on each prescan: a bare `wait` returns 0 even when one failed (draft 39 rule 4)
+PRESCAN_FAILED=""
+for n in 1 2 3 4 5 6 7; do
+  if ! wait "${PRESCAN_PIDS[$n]}"; then
+    PRESCAN_FAILED="$PRESCAN_FAILED s${n}"
+  fi
+done
+if [[ -n "$PRESCAN_FAILED" ]]; then
+  echo "Error: prescan failed for${PRESCAN_FAILED}; see the messages above. Phase 0.5 and the workers were not started." >&2
+  exit 1
+fi
 echo "[$(date '+%F %T')] Prescan phase complete"
 
 # Remove lock files left by prescan (safe to do after all processes finish)

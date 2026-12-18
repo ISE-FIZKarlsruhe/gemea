@@ -1,0 +1,739 @@
+{
+  "properties": {
+    "item-id": "222RIUG3SOQP2H6NE623CU477HKE6CLT",
+    "dataset-id": "6025664877072998YVRh",
+    "dataset-label": "alle Denkmale mit Update",
+    "revision-id": null,
+    "ingest-date": "2021-09-27T16:59:40+0200",
+    "cortex-type": "Kultur",
+    "mapping-version": null,
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte003",
+      "",
+      ""
+    ],
+    "provider-name": "Brandenburgisches Landesamt für Denkmalpflege und Archäologisches Landesmuseum",
+    "provider-europeana-name": "",
+    "provider-parent-id": "",
+    "provider-facebook": "",
+    "provider-twitter": "",
+    "provider-uri": "http://www.bldam-brandenburg.de",
+    "provider-email": "",
+    "provider-collection": "",
+    "provider-item-id": "09100215",
+    "provider-item-id-type": "",
+    "provider-id": "00005958",
+    "provider-ddb-id": "EC34V554WXH7IDJNRFIABVPXDPTNMZ3Z",
+    "provider-isil": "",
+    "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/00005958.png",
+    "provider-longitude": "13.4712935",
+    "provider-latitude": "52.173234",
+    "provider-state": "Brandenburg",
+    "provider-parents": {
+      "parents": null
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "http://www.bldam-brandenburg.de/record/DE-B685/09100215",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/222RIUG3SOQP2H6NE623CU477HKE6CLT",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "https://ns.gis-bldam-brandenburg.de/hida4web/view?docId=obj09100215.xml;",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": null,
+        "edmRights": {
+          "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Brandenburgisches Landesamt für Denkmalpflege und Archäologisches Landesmuseum"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/EC34V554WXH7IDJNRFIABVPXDPTNMZ3Z",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": null,
+        "aggregator": null,
+        "hasView": [
+          {
+            "resource": "https://ns.gis-bldam-brandenburg.de/ImageService/getImage?fileName=CB-BerlinerStr15_16_2001.jpg",
+            "$": ""
+          }
+        ]
+      },
+      "WebResource": [
+        {
+          "about": "https://ns.gis-bldam-brandenburg.de/hida4web/view?docId=obj09100215.xml;",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": null,
+          "dcTermsRights": {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        },
+        {
+          "about": "https://ns.gis-bldam-brandenburg.de/ImageService/getImage?fileName=CB-BerlinerStr15_16_2001.jpg",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": null,
+          "dcTermsRights": null,
+          "creator": null
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte003",
+          "notation": "sec_03",
+          "prefLabel": null
+        },
+        {
+          "about": "ILS3KJMAVB5YCKAQLFNV3UEZMGWERA5J",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": null,
+            "$": "Baudenkmal"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/EC34V554WXH7IDJNRFIABVPXDPTNMZ3Z",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Brandenburgisches Landesamt für Denkmalpflege und Archäologisches Landesmuseum"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte003",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/222RIUG3SOQP2H6NE623CU477HKE6CLT",
+        "currentLocation": {
+          "resource": "RMDS3LXVNXIMKIRR3EVBF7R2ZTYV5ZBK",
+          "lang": null,
+          "$": ""
+        },
+        "hasType": [
+          {
+            "resource": "ILS3KJMAVB5YCKAQLFNV3UEZMGWERA5J",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "edmType": "IMAGE",
+        "identifier": [
+          "09100215"
+        ],
+        "language": "ger",
+        "dcType": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Baudenkmal"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": null,
+          "$": "Teppichfabrik"
+        },
+        "spatial": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Brandenburg"
+          },
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Cottbus"
+          },
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Cottbus (Chóśebuz)"
+          }
+        ],
+        "dcTermsLanguage": [
+          {
+            "resource": "http://id.loc.gov/vocabulary/iso639-2/ger",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "Event": null,
+      "Place": [
+        {
+          "about": "#/currentLocation/country",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Deutschland"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        },
+        {
+          "about": "2CPFZR75YNRSMGU7II74C4CZOYWADJDV",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Brandenburg"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        },
+        {
+          "about": "AZSUAJJJW5JKGUGMMP3GE3FG66ATUZAM",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Cottbus"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        },
+        {
+          "about": "RMDS3LXVNXIMKIRR3EVBF7R2ZTYV5ZBK",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Cottbus (Chóśebuz)"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": null
+    }
+  },
+  "indexing-profile": {
+    "item-id": "222RIUG3SOQP2H6NE623CU477HKE6CLT",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Brandenburg",
+          "Cottbus",
+          "Cottbus (Chóśebuz)"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Baudenkmal"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Baudenkmal"
+        ]
+      },
+      {
+        "name": "language_fct",
+        "value": [
+          "ger"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_002"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "Brandenburgisches Landesamt für Denkmalpflege und Archäologisches Landesmuseum"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/EC34V554WXH7IDJNRFIABVPXDPTNMZ3Z"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_03"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2021-09-27T16:59:40+0200"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "image",
+    "type": "Kultur",
+    "title": "Cottbus (Chóśebuz), Berliner Straße 15 & 16",
+    "subtitle": "Teppichfabrik",
+    "thumbnail": {
+      "href": "5c972955-48a2-40b0-850f-dc064f3c4bd3"
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "09100215",
+      "label": "Cottbus (Chóśebuz), Berliner Straße 15 & 16",
+      "title": "Cottbus (Chóśebuz), Berliner Straße 15 & 16",
+      "subtitle": "Teppichfabrik",
+      "rights": "Brandenburgisches Landesamt für Denkmalpflege und Archäologisches Landesmuseum",
+      "metdata-rights": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+      "origin": "https://ns.gis-bldam-brandenburg.de/hida4web/view?docId=obj09100215.xml;",
+      "category": "Kultur",
+      "media": "image",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/"
+      },
+      "institution": {
+        "id": "EC34V554WXH7IDJNRFIABVPXDPTNMZ3Z",
+        "url": "http://www.bldam-brandenburg.de",
+        "name": "Brandenburgisches Landesamt für Denkmalpflege und Archäologisches Landesmuseum",
+        "logo-institution-ddbid": "EC34V554WXH7IDJNRFIABVPXDPTNMZ3Z"
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_denk_001",
+              "name": "Denkmalart",
+              "value": [
+                {
+                  "content": "Baudenkmal",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_denk_002",
+              "name": "Land",
+              "value": [
+                {
+                  "content": "Brandenburg",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_denk_003",
+              "name": "Kreis",
+              "value": [
+                {
+                  "content": "Cottbus",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_denk_004",
+              "name": "Ort",
+              "value": [
+                {
+                  "content": "Cottbus (Chóśebuz)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_denk_006",
+              "name": "Straße und Hausnummer",
+              "value": [
+                {
+                  "content": "Berliner Straße 15 & 16",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_denk_009",
+              "name": "Denkmaltyp",
+              "value": [
+                {
+                  "content": "Teppichfabrik",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_denk_011",
+              "name": "Beschreibung",
+              "value": [
+                {
+                  "content": "Anlage, bestehend aus dem Gebäude der \"Alten Teppichfabrik\" von Oscar Liersch sowie dem Verwaltungsgebäude der \"Vereinigten Smyrnaer Teppichfabrik AG\"",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Cottbus (Chóśebuz), Berliner Straße 15 & 16",
+                  "resource": "http://purl.org/dc/elements/1.1/title",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "description",
+              "name": "Beschreibung",
+              "value": [
+                {
+                  "content": "Anlage, bestehend aus dem Gebäude der \"Alten Teppichfabrik\" von Oscar Liersch sowie dem Verwaltungsgebäude der \"Vereinigten Smyrnaer Teppichfabrik AG\"",
+                  "resource": "http://purl.org/dc/elements/1.1/description",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Cottbus",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Cottbus (Chóśebuz)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_003",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "6025664877072998YVRh",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "alle Denkmale mit Update",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "00005958",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "2.13",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "denkxweb",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://www.rjm.de/denkxweb/denkxml/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "222RIUG3SOQP2H6NE623CU477HKE6CLT",
+      "record": {
+        "ref": "222RIUG3SOQP2H6NE623CU477HKE6CLT",
+        "href": "/items/222RIUG3SOQP2H6NE623CU477HKE6CLT/source/record",
+        "type": "http://www.rjm.de/denkxweb/denkxml/",
+        "id": null
+      }
+    }
+  },
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "5c972955-48a2-40b0-850f-dc064f3c4bd3",
+        "name": "Urheber/Fotograf: Wieczorek, Roland (2001)",
+        "name2": "Brandenburgisches     Landesamt für Denkmalpflege und Archäologisches Landesmuseum ",
+        "name3": null,
+        "kind": "http://www.deutsche-digitale-bibliothek.de/lizenzen/rv-fz/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "CB-BerlinerStr15_16_2001.jpg",
+        "license_group": null
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

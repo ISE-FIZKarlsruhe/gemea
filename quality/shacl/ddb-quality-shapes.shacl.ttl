@@ -1,0 +1,872 @@
+# GEMEA DDB quality shapes: one shape per quality inventory row.
+#
+# Release 2.0 (GeMeA graphs v2.0, 2026-12-17).
+# First drafted 2026-12-07 for seven rows; the other 18 inventory rows added
+# 2026-12-11 (25 rows in all).
+# Run on every record with validate_records.py (one record per data graph).
+#
+# Data graph: the triples of the "ddbedm passthrough" emitter
+# (gemea scripts/transform/emitters.py emit_ddbedm_triples), one graph per
+# record (stage V1). Node IRIs as the emitter writes them:
+#   - ProvidedCHO bare ID   -> http://www.deutsche-digitale-bibliothek.de/item/<ID>
+#   - other bare IDs/tokens -> urn:ddbedm:<ID>  (utils.mint_bare_id)
+#   - every entity with an about gets rdf:type <EDM class> (_EDM_ENTITY_TYPES)
+#   - resource values are split on whitespace (utils.value_to_nt_obj)
+#   - link values that name no about in the record stay relative IRIs, e.g.
+#     <event/creation>; rdflib cannot parse these in N-Quads (see README §4)
+# The emitter must run with emitted=None for V1: with the cross-record
+# `emitted` dict it skips Agent, Place, Concept and TimeSpan nodes already
+# written for an earlier record, so a record graph would lack them.
+# One record per data graph (hard rule for V1): the SPARQL shapes CORTEX-08,
+# CORTEX-12 and CORTEX-22 scan the whole data graph, not only the nodes
+# reachable from $this, so a graph with two records reports both records
+# (verifier, 2026-12-11).
+#
+# Annotations on every shape:
+#   dcterms:identifier  the inventory row ID (CORTEX-NN / DDBEDM-NN). Chosen
+#                       over sh:name (meant for display of property shapes)
+#                       and a new gemea property (no definition to publish):
+#                       a plain literal the report writer copies into
+#                       shacl_results.defect_id and joins on.
+#   rdfs:label          "<ID> <label>" with the label from the inventory CSV.
+#   rdfs:comment        stage (V1, V2, B) and pipeline step (inventory column).
+# Severity rule (proposal for "which rows are warnings?"): issue_type
+# Bug -> sh:Violation, Improvement or heuristic check -> sh:Warning, candidate
+# marker that is not itself a defect -> sh:Info.
+#
+# A validation result on a property shape names that property shape (a blank
+# node) as sh:sourceShape; the report writer finds the row ID on the node
+# shape that holds it via sh:property.
+
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix gndo:    <https://d-nb.info/standards/elementset/gnd#> .
+# ddbedm: the emitter's fallback namespace for JSON keys in no map (constants.DDBEDM_NS).
+@prefix ddbedm:  <http://www.deutsche-digitale-bibliothek.de/edm/> .
+# gqsh: provisional shapes namespace under the GEMEA host (constants.GEMEA_BASE
+# host); not yet minted or resolvable. To decide before release.
+@prefix gqsh:    <https://gemea.ise.fiz-karlsruhe.de/shapes/quality#> .
+
+gqsh:
+    a owl:Ontology ;
+    rdfs:label "GEMEA DDB quality shapes"@en ;
+    owl:versionInfo "2.0" ;
+    sh:declare
+        [ sh:prefix "rdf" ;  sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "edm" ;  sh:namespace "http://www.europeana.eu/schemas/edm/"^^xsd:anyURI ] ,
+        [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+        [ sh:prefix "xsd" ;  sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] ,
+        [ sh:prefix "dc" ;   sh:namespace "http://purl.org/dc/elements/1.1/"^^xsd:anyURI ] ,
+        [ sh:prefix "dcterms" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+        [ sh:prefix "crm" ;  sh:namespace "http://www.cidoc-crm.org/cidoc-crm/"^^xsd:anyURI ] .
+
+
+# ─── CORTEX-05 concatenated URIs ─────────────────────────────────────────────
+# Construct: SHACL Core (sh:not + sh:pattern).
+# The emitter splits whitespace-separated URIs into separate objects, so only
+# the concatenations without a separator reach the V1 graph as one IRI
+# (http://sws.geonames.org/2918752https://sws.geonames.org/2918752). The
+# space-separated isShownAt case becomes two edm:isShownAt values; the second
+# property shape below catches it as edm:isShownAt maxCount 1 (EDM gives
+# isShownAt 0..1 per ore:Aggregation; cardinality to verify in the EDM
+# documentation), as a warning because two values may also come
+# from two source values.
+# Predicates: the keys the inventory description names.
+
+gqsh:ConcatenatedIRI
+    a sh:NodeShape ;
+    rdfs:comment "Helper: an IRI with a second http(s):// scheme not preceded by / = ? & (so archive and resolver URLs that embed a URL pass)."@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https?://.*[^/=?&]https?://" .
+
+gqsh:CORTEX-05
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-05" ;
+    rdfs:label "CORTEX-05 concatenated URIs"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step 1 (cortex -> DDB-EDM). Also valid on V2 for the values the transform passes through unchanged."@en ;
+    sh:severity sh:Violation ;
+    sh:message "CORTEX-05 concatenated URIs: one resource value holds two or more URIs"@en ;
+    sh:targetSubjectsOf edm:happenedAt, edm:currentLocation, edm:hasType, edm:isShownBy,
+        edm:isShownAt, edm:object, dc:contributor, dc:creator, dc:format, dc:type,
+        dc:subject, dcterms:subject, crm:P11_had_participant ;
+    sh:property
+        [ sh:path edm:happenedAt ;          sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path edm:currentLocation ;     sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path edm:hasType ;             sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path edm:isShownBy ;           sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path edm:isShownAt ;           sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path edm:object ;              sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path dc:contributor ;          sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path dc:creator ;              sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path dc:format ;               sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path dc:type ;                 sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path dc:subject ;              sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path dcterms:subject ;         sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path crm:P11_had_participant ; sh:not gqsh:ConcatenatedIRI ] ,
+        [ sh:path edm:isShownAt ;
+          sh:maxCount 1 ;
+          sh:severity sh:Warning ;
+          sh:message "CORTEX-05 concatenated URIs: more than one edm:isShownAt (space-separated URIs split by the emitter?)"@en ] .
+
+
+# ─── CORTEX-18 LIDO alias type URIs ──────────────────────────────────────────
+# Construct: SHACL Core (sh:not + sh:in). sh:in does in Core what sh:sparql
+# with a VALUES list would do.
+# The list holds every alias URI LIDO Terminology declares (xe.vocnet.org
+# aliasFor), from gemea data/reference/lido-event-types.csv (33 aliases);
+# only eventType/publication and eventType/creation are seen in DDB-EDM
+# (lido_alias_event_types_20261127.csv). Keep in step with that CSV.
+# Per record, the alias form is the defect's trace; the defect itself is the
+# aggregate (two identifiers for one concept across DDB), hence a warning.
+
+gqsh:CORTEX-18
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-18" ;
+    rdfs:label "CORTEX-18 LIDO alias type URIs"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step 1 (cortex -> DDB-EDM). The transform maps both forms to the same mocho predicates, so V2 needs no shape."@en ;
+    sh:targetClass edm:Event ;
+    sh:property [
+        sh:path edm:hasType ;
+        sh:severity sh:Warning ;
+        sh:message "CORTEX-18 LIDO alias type URIs: event type given as a LIDO alias URI instead of the concept URI (lido000NN)"@en ;
+        sh:not [ sh:in (
+            <http://terminology.lido-schema.org/eventType/acquisition>            # lido00001 Change of legal title
+            <http://terminology.lido-schema.org/eventType/finding>                # lido00002 Finding (Activity)
+            <http://terminology.lido-schema.org/eventType/unspecified_event>      # lido00003 Unknown event
+            <http://terminology.lido-schema.org/eventType/transfer_of_custody>    # lido00005 Change of physical control
+            <http://terminology.lido-schema.org/eventType/modification>           # lido00006 Modification (Activity)
+            <http://terminology.lido-schema.org/eventType/production>             # lido00007 Production
+            <http://terminology.lido-schema.org/eventType/part_addition>          # lido00008 Part addition
+            <http://terminology.lido-schema.org/eventType/loss>                   # lido00009 Loss
+            <http://terminology.lido-schema.org/eventType/collecting>             # lido00010 Collecting
+            <http://terminology.lido-schema.org/eventType/use>                    # lido00011 Use
+            <http://terminology.lido-schema.org/eventType/creation>               # lido00012 Creation
+            <http://terminology.lido-schema.org/eventType/type_creation>          # lido00013 Type creation
+            <http://terminology.lido-schema.org/eventType/part_removal>           # lido00021 Part removal
+            <http://terminology.lido-schema.org/eventType/type_assignment>        # lido00023 Type assignment
+            <http://terminology.lido-schema.org/eventType/attribute_assignment>   # lido00024 Attribute assignment
+            <http://terminology.lido-schema.org/eventType/completion>             # lido00025 Completion
+            <http://terminology.lido-schema.org/eventType/destruction>            # lido00026 Destruction (Activity or process)
+            <http://terminology.lido-schema.org/eventType/end_of_existence>       # lido00027 End of existence
+            <http://terminology.lido-schema.org/eventType/beginning_of_existence> # lido00028 Beginning of existence
+            <http://terminology.lido-schema.org/eventType/transformation>         # lido00029 Transformation
+            <http://terminology.lido-schema.org/eventType/performance>            # lido00030 Performance
+            <http://terminology.lido-schema.org/eventType/execution_of_design>    # lido00031 Execution of design
+            <http://terminology.lido-schema.org/eventType/planning>               # lido00032 Planning
+            <http://terminology.lido-schema.org/eventType/excavation>             # lido00033 Excavation
+            <http://terminology.lido-schema.org/eventType/restoration>            # lido00034 Restoration (Activity)
+            <http://terminology.lido-schema.org/eventType/move_of_object>         # lido00223 Move of object (Activity)
+            <http://terminology.lido-schema.org/eventType/designing>              # lido00224 Designing
+            <http://terminology.lido-schema.org/eventType/exhibition>             # lido00225 Exhibition (Activity)
+            <http://terminology.lido-schema.org/eventType/commissioning>          # lido00226 Commissioning
+            <http://terminology.lido-schema.org/eventType/publication>            # lido00228 Publishing
+            <http://terminology.lido-schema.org/eventType/expression_creation>    # lido00484 Expression creation
+            <http://terminology.lido-schema.org/eventType/work_conception>        # lido00486 Work conception
+            <http://terminology.lido-schema.org/eventType/carrier_production>     # lido00487 Carrier production
+        ) ]
+    ] .
+
+
+# ─── CORTEX-21 event type lost ───────────────────────────────────────────────
+# Construct: none that detects the defect (not visible in
+# DDB-EDM). The defect is a mismatch between the DDB-EDM type lido00003
+# Unknown event and the type the provider gave (portal field "Ereignis",
+# source LIDO); neither is in the V1 graph, and lido00003 is also a
+# legitimate value. The shape below only marks candidates and is therefore
+# deactivated; switching it on counts lido00003 events, not lost types.
+# A real check needs a join with the portal view or the source LIDO (s6
+# table srcs; s3.sqlite srcs is empty), outside SHACL.
+
+gqsh:CORTEX-21
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-21" ;
+    rdfs:label "CORTEX-21 event type lost"@en ;
+    rdfs:comment "Stub. Stage: none in-pipeline (needs portal view or source LIDO). Pipeline step 1 (cortex -> DDB-EDM, or provider LIDO). Deactivated candidate marker on V1."@en ;
+    sh:deactivated true ;
+    sh:targetClass edm:Event ;
+    sh:property [
+        sh:path edm:hasType ;
+        sh:severity sh:Info ;
+        sh:message "CORTEX-21 event type lost (candidate only): event typed lido00003 Unknown event; compare with the portal view or source LIDO"@en ;
+        sh:not [ sh:in ( lido:lido00003 <http://terminology.lido-schema.org/eventType/unspecified_event> ) ]
+    ] .
+
+
+# ─── CORTEX-25 internal IDs instead of URIs ──────────────────────────────────
+# Construct: SHACL Core, sh:not + sh:pattern on the focus node. sh:nodeKind
+# cannot tell urn:ddbedm:<hash> from an HTTP URI
+# (both are IRIs on the V1 graph), so the check keys on the emitter's mint
+# prefix urn:ddbedm: (utils.mint_bare_id), the V1 trace of a bare ID or
+# token (e.g. /timeBeginEnd -> urn:ddbedm:/timeBeginEnd).
+# One result per internal-ID node; the oracle counts records (obj_id).
+# Links to these nodes carry the same IRI and are not checked separately.
+# ProvidedCHO is excluded: its bare ID becomes the DDB item URI.
+
+gqsh:CORTEX-25
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-25" ;
+    rdfs:label "CORTEX-25 internal IDs instead of URIs"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step 1 (cortex -> DDB-EDM). On V2 the mocho graph mints its own URIs; a V2 'fixed' shape is to decide."@en ;
+    sh:targetClass edm:Event, edm:TimeSpan, edm:PhysicalThing, edm:Agent, edm:Place,
+        edm:WebResource, skos:Concept, ore:Aggregation ;
+    sh:severity sh:Warning ;
+    sh:message "CORTEX-25 internal IDs instead of URIs: node identified by a bare DDB-internal ID (urn:ddbedm:...), not a dereferenceable URI"@en ;
+    sh:not [ sh:pattern "^urn:ddbedm:" ] .
+
+
+# ─── DDBEDM-06 hasMet event tokens ───────────────────────────────────────────
+# Construct: SHACL Core, sh:class.
+# A token such as event/creation names no about in the record, so the
+# emitter leaves it as a relative IRI with no rdf:type and sh:class fails.
+# Every Event with an about gets rdf:type edm:Event, so linked events pass.
+# Oracle caveat: sh:class edm:Event also fails a hasMet to an existing
+# non-Event node (Agent, Place); GeMeA issue #8 counts 1,330,122 hasMet links
+# to non-events against 1,320,212 records of this row, so the shape count
+# can exceed the row count by up to that difference.
+
+gqsh:DDBEDM-06
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-06" ;
+    rdfs:label "DDBEDM-06 hasMet event tokens"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record, input of step 2). Pipeline step 2 (DDB-EDM -> mocho). The mocho graph skips edm:hasMet (_MOCHO_SKIP), so V2 has nothing to check."@en ;
+    sh:targetSubjectsOf edm:hasMet ;
+    sh:property [
+        sh:path edm:hasMet ;
+        sh:class edm:Event ;
+        sh:severity sh:Violation ;
+        sh:message "DDBEDM-06 hasMet event tokens: edm:hasMet points to no edm:Event node in the record"@en
+    ] .
+
+
+# ─── DDBEDM-10 unlinked Events ───────────────────────────────────────────────
+# Construct: SHACL Core, sh:inversePath + sh:qualifiedMinCount,
+# inside sh:or so that Event nodes with no property besides about
+# (only rdf:type on V1) pass, as the inventory row does not count them.
+
+gqsh:DDBEDM-10
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-10" ;
+    rdfs:label "DDBEDM-10 unlinked Events"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record, input of step 2). Pipeline step 2 (DDB-EDM -> mocho)."@en ;
+    sh:targetClass edm:Event ;
+    sh:severity sh:Violation ;
+    sh:message "DDBEDM-10 unlinked Events: no edm:ProvidedCHO links this Event with edm:hasMet"@en ;
+    sh:or (
+        [ sh:property [
+              sh:path [ sh:inversePath edm:hasMet ] ;
+              sh:qualifiedValueShape [ sh:class edm:ProvidedCHO ] ;
+              sh:qualifiedMinCount 1 ] ]
+        [ sh:closed true ;
+          sh:ignoredProperties ( rdf:type ) ]
+    ) .
+
+
+# ─── DDBEDM-15 one agent several nodes ───────────────────────────────────────
+# Construct: SHACL-SPARQL. The row
+# describes several Agent nodes for one agent within one record (example
+# J5CXT42Z375TBZRA4PKVJZTL3ZNS275J), so it runs per record on V1. Across
+# records the label-derived Agent IDs already merge equal labels (CORTEX-25
+# row: same name, same ID), so duplicates show up as differing label forms.
+# Heuristic: two Agent nodes whose skos:prefLabel values match after turning
+# "Surname, Forename" into "Forename Surname", collapsing whitespace and
+# lower-casing. Misses other variants (initials, dates, titles); may join
+# homonyms. Row status "to confirm (not counted)": no oracle yet.
+# Places (Berlin twice) are named in the row's description but are not this
+# row; they would need their own row.
+
+gqsh:DDBEDM-15
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-15" ;
+    rdfs:label "DDBEDM-15 one agent several nodes"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record), not B. Pipeline step 3 (-> GND reconciliation)."@en ;
+    sh:targetClass edm:Agent ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes gqsh: ;
+        sh:message "DDBEDM-15 one agent several nodes: another Agent node in the record has the same normalised label ({?value})"@en ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this skos:prefLabel ?l1 .
+                ?value a edm:Agent ;
+                       skos:prefLabel ?l2 .
+                FILTER ( STR($this) < STR(?value) )
+                BIND ( LCASE(REPLACE(REPLACE(STR(?l1), "^\\\\s*([^,]+?)\\\\s*,\\\\s*(.+?)\\\\s*$", "$2 $1"), "\\\\s+", " ")) AS ?n1 )
+                BIND ( LCASE(REPLACE(REPLACE(STR(?l2), "^\\\\s*([^,]+?)\\\\s*,\\\\s*(.+?)\\\\s*$", "$2 $1"), "\\\\s+", " ")) AS ?n2 )
+                FILTER ( ?n1 = ?n2 )
+            }
+        """ ;
+    ] .
+# Stage B variant (not a shape; for the corpus-wide question, run over the
+# merged graph/ddbedm after the stream): Agent IRIs with the same normalised
+# label, e.g.
+#   SELECT ?n (COUNT(DISTINCT ?a) AS ?nodes) WHERE {
+#     GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> { ?a a edm:Agent ; skos:prefLabel ?l }
+#     BIND ( <same normalisation as above> AS ?n )
+#   } GROUP BY ?n HAVING (COUNT(DISTINCT ?a) > 1)
+
+
+# ═══ Rows added 2026-12-11 (the other 18 rows) ═══════
+# Unresolved link values: the V1 loader must make relative IRIs absolute
+# before parsing (README §4 point 1). Proposal used below: the prefix
+# urn:ddbedm-unresolved:, put in front of the token as a string, so
+# event/creation becomes urn:ddbedm-unresolved:event/creation. It cannot be
+# an rdflib parse base ("Base ... has no slash after colon"). CORTEX-08
+# depends on the prefix; DDBEDM-16 and DDBEDM-17 depend on it not starting
+# with http(s)://, or their external-IRI branch would let every token pass.
+
+
+# ─── CORTEX-01 occuredAt typo ────────────────────────────────────────────────
+# Construct: SHACL Core zero check (sh:maxCount 0).
+# The emitter maps occuredAt to edm:occurredAt (constants.py _DDBEDM_PROP
+# "occuredAt"), so on V1 and V2 the typo predicate must be absent; the V0
+# emitter report counts the fixes (oracle: cortex_typo_key_predicates CSV,
+# 21,341,037 records). Both spellings the typo could reach the graph under
+# are checked: the EDM namespace and the emitter's fallback namespace.
+
+gqsh:CORTEX-01
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-01" ;
+    rdfs:label "CORTEX-01 occuredAt typo"@en ;
+    rdfs:comment "Stage V1 and V2 (zero check after the emitter fix; the fixes themselves are counted at V0). Pipeline step 1 (cortex -> DDB-EDM)."@en ;
+    sh:targetSubjectsOf edm:occuredAt, ddbedm:occuredAt ;
+    sh:property
+        [ sh:path edm:occuredAt ;
+          sh:maxCount 0 ;
+          sh:severity sh:Violation ;
+          sh:message "CORTEX-01 occuredAt typo: the misspelt edm:occuredAt reached the graph (fix to edm:occurredAt missing)"@en ] ,
+        [ sh:path ddbedm:occuredAt ;
+          sh:maxCount 0 ;
+          sh:severity sh:Violation ;
+          sh:message "CORTEX-01 occuredAt typo: the misspelt key occuredAt reached the graph under the fallback namespace"@en ] .
+
+
+# ─── CORTEX-03 dcTermSubject typo ────────────────────────────────────────────
+# Construct: SHACL Core zero check. The emitter drops
+# dcTermSubject (_DDBEDM_SKIP); if the skip
+# were lost, the key would fall back to ddbedm:dcTermSubject.
+# V0 oracle: 7,298,639 records.
+
+gqsh:CORTEX-03
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-03" ;
+    rdfs:label "CORTEX-03 dcTermSubject typo"@en ;
+    rdfs:comment "Stage V1 and V2 (zero check after the emitter fix; drops counted at V0). Pipeline step 1 (cortex -> DDB-EDM)."@en ;
+    sh:targetSubjectsOf ddbedm:dcTermSubject ;
+    sh:property [
+        sh:path ddbedm:dcTermSubject ;
+        sh:maxCount 0 ;
+        sh:severity sh:Violation ;
+        sh:message "CORTEX-03 dcTermSubject typo: the typo copy of dcTermsSubject reached the graph (drop missing)"@en ] .
+
+
+# ─── CORTEX-07 GND prefix without ID ─────────────────────────────────────────
+# Construct: SHACL Core, sh:not + sh:pattern on the value node.
+# Targets the objects of the agent, subject, type and place links (place
+# and type added after the verifier, 2026-12-11) and every Agent node
+# (an Agent whose about is the bare prefix). Literal values that hold only
+# the prefix fail as well.
+
+gqsh:CORTEX-07
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-07" ;
+    rdfs:label "CORTEX-07 GND prefix without ID"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step 3 (-> GND reconciliation). On V2 the agent IRIs pass through; the same shape applies."@en ;
+    sh:targetObjectsOf dc:creator, dc:contributor, dc:publisher, dc:subject, dcterms:subject,
+        crm:P11_had_participant, dc:type, edm:hasType, edm:currentLocation, dcterms:spatial,
+        edm:happenedAt ;
+    sh:targetClass edm:Agent ;
+    sh:severity sh:Violation ;
+    sh:message "CORTEX-07 GND prefix without ID: the value is the GND namespace http(s)://d-nb.info/gnd/ with no ID"@en ;
+    sh:not [ sh:pattern "^https?://d-nb\\.info/gnd/?$" ] .
+
+
+# ─── CORTEX-08 space in URI ──────────────────────────────────────────────────
+# Construct: SHACL-SPARQL zero check (changed 2026-12-12):
+# "http://d-nb.info/gnd/118621041 118621041" is one wrong URI, not two IDs.
+# The emitter fix drops the part after the space and
+# counts each drop (V0 report); this shape checks on V1
+# that no such part is left, so its count must be 0 after the fix.
+# The unfixed emitter leaves two traces (record F3VJO6QILRI2YQ3WMZQBM6HXIIXERDQE,
+# real output 2026-12-12):
+#   1. owl:sameAs <118621041>, a relative IRI, read as
+#      urn:ddbedm-unresolved:118621041 (README §4 point 1);
+#   2. links to <urn:ddbedm:118621041>, as build_bare_id_index maps the rest
+#      of the about to urn:ddbedm:.
+# Trace 1: an unresolved value whose rest has no / or # and is not a
+# 32-character DDB ID (event and location tokens and dangling IDs belong to
+# DDBEDM-06, -16 and -17). Trace 2: a urn:ddbedm: value whose rest is the
+# tail of an http(s) IRI of the same record. Two absolute URIs separated by
+# a space are CORTEX-05, not this row. One result per value, focus the
+# ProvidedCHO; needs one record per data graph. Known false positive of
+# trace 1: a bare ID without scheme, such as the GND ID 4018118-2 alone
+# (verifier, 2026-12-11), hence a warning. Trace 2 joins two DISTINCT
+# subqueries instead of every triple pair: same results on the fixtures and
+# 200 Goethe-Faust records, 45 times faster in rdflib (2026-12-15).
+
+gqsh:CORTEX-08
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-08" ;
+    rdfs:label "CORTEX-08 space in URI"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record; zero check after the emitter drops the rest of a URI broken by a space; drops counted at V0). Pipeline step 1 (cortex -> DDB-EDM). Depends on the unresolved-IRI prefix urn:ddbedm-unresolved:."@en ;
+    sh:targetClass edm:ProvidedCHO ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes gqsh: ;
+        sh:message "CORTEX-08 space in URI: the record still holds {?value}, the rest of a URI value cut at a space"@en ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+                { ?s ?p ?value .
+                  FILTER ( isIRI(?value) && STRSTARTS(STR(?value), "urn:ddbedm-unresolved:") )
+                  BIND ( STRAFTER(STR(?value), "urn:ddbedm-unresolved:") AS ?rest )
+                  FILTER ( !REGEX(?rest, "[/#]") && !REGEX(?rest, "^[A-Z0-9]{32}$") ) }
+                UNION
+                { { SELECT DISTINCT ?value ?rest WHERE {
+                      ?s ?p ?value .
+                      FILTER ( isIRI(?value) && STRSTARTS(STR(?value), "urn:ddbedm:") )
+                      BIND ( STRAFTER(STR(?value), "urn:ddbedm:") AS ?rest )
+                      FILTER ( !REGEX(?rest, "^[A-Z0-9]{32}$") ) } }
+                  { SELECT DISTINCT ?full WHERE {
+                      ?s2 ?p2 ?full .
+                      FILTER ( isIRI(?full) && REGEX(STR(?full), "^https?://") ) } }
+                  FILTER ( STRENDS(STR(?full), CONCAT("/", ?rest)) ) }
+            }
+        """ ;
+    ] .
+
+
+# ─── CORTEX-09 dcPublisher key ───────────────────────────────────────────────
+# Construct: SHACL Core zero check. The emitter maps
+# dcPublisher to dc:publisher (_DDBEDM_EXTRA_PROP); without that entry the
+# key would fall back to ddbedm:dcPublisher. V0 oracle: 92,733 records.
+
+gqsh:CORTEX-09
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-09" ;
+    rdfs:label "CORTEX-09 dcPublisher key"@en ;
+    rdfs:comment "Stage V1 and V2 (zero check after the emitter fix; mappings counted at V0). Pipeline step: none in the inventory (JSON key naming)."@en ;
+    sh:targetSubjectsOf ddbedm:dcPublisher ;
+    sh:property [
+        sh:path ddbedm:dcPublisher ;
+        sh:maxCount 0 ;
+        sh:severity sh:Warning ;
+        sh:message "CORTEX-09 dcPublisher key: the JSON key dcPublisher reached the graph unmapped (dc:publisher expected)"@en ] .
+
+
+# ─── CORTEX-11 identifier holds URL ──────────────────────────────────────────
+# Construct: SHACL Core, sh:not + sh:pattern. Partial: a Handle, DOI or URN resolver URL of the object itself is
+# arguably a correct identifier, while the inventory example's Handle URL is
+# a landing page (edm:isShownAt). No allow list yet, so every URL is flagged
+# as a warning; an allow list is to decide with the corpus counts.
+
+gqsh:CORTEX-11
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-11" ;
+    rdfs:label "CORTEX-11 identifier holds URL"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step: none in the inventory. Partial: no allow list for resolver URLs yet."@en ;
+    sh:targetClass edm:ProvidedCHO ;
+    sh:property [
+        sh:path dc:identifier ;
+        sh:not [ sh:pattern "^\\s*https?://" ] ;
+        sh:severity sh:Warning ;
+        sh:message "CORTEX-11 identifier holds URL: dc:identifier holds a URL (landing page or file: edm:isShownAt / edm:isShownBy?)"@en ] .
+
+
+# ─── CORTEX-12 GND http and https ────────────────────────────────────────────
+# Construct: SHACL-SPARQL per record; the corpus-wide side is batch B.
+# Per record: one GND ID under both http:// and https://.
+# Focus: the ProvidedCHO, one result per GND ID; needs one record per data
+# graph. The query first keeps only http GND IRIs, then looks up the https
+# form, so its cost grows with the graph, not with its square.
+# Stage B variant (not a shape; over graph/ddbedm after the stream): GND
+# IDs seen under both schemes, e.g.
+#   SELECT ?id (COUNT(DISTINCT ?iri) AS ?forms) WHERE {
+#     { ?iri ?p ?o } UNION { ?s ?p ?iri }
+#     FILTER ( isIRI(?iri) && REGEX(STR(?iri), "^https?://d-nb\\.info/gnd/") )
+#     BIND ( REPLACE(STR(?iri), "^https?://", "") AS ?id )
+#   } GROUP BY ?id HAVING (COUNT(DISTINCT ?iri) > 1)
+
+gqsh:CORTEX-12
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-12" ;
+    rdfs:label "CORTEX-12 GND http and https"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record) and B (corpus-wide, query in the file comment). Pipeline step 3 (-> GND reconciliation)."@en ;
+    sh:targetClass edm:ProvidedCHO ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes gqsh: ;
+        sh:message "CORTEX-12 GND http and https: the record names the GND entity {?value} under both http:// and https://"@en ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+                { ?value ?p1 ?o1 } UNION { ?s1 ?p1 ?value }
+                FILTER ( isIRI(?value) && STRSTARTS(STR(?value), "http://d-nb.info/gnd/") )
+                BIND ( IRI(CONCAT("https://", STRAFTER(STR(?value), "http://"))) AS ?b )
+                FILTER EXISTS { { ?b ?p2 ?o2 } UNION { ?s2 ?p2 ?b } }
+            }
+        """ ;
+    ] .
+
+
+# ─── CORTEX-13 fused agent label ─────────────────────────────────────────────
+# Construct: SHACL Core, sh:not + sh:pattern; heuristic (partial).
+# A lower-case letter directly followed by an upper-case one marks
+# fields run together (EntwurfTaut, BrunoArchitekt). False positives:
+# names such as McCartney or DuBois. Cannot tell the fields apart.
+
+gqsh:CORTEX-13
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-13" ;
+    rdfs:label "CORTEX-13 fused agent label"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step: none in the inventory. Heuristic: lower-case letter followed by an upper-case one."@en ;
+    sh:targetClass edm:Agent ;
+    sh:property [
+        sh:path skos:prefLabel ;
+        sh:not [ sh:pattern "[a-zäöüß][A-ZÄÖÜ]" ] ;
+        sh:severity sh:Warning ;
+        sh:message "CORTEX-13 fused agent label: the label runs words together without a separator (several fields fused?)"@en ] .
+
+
+# ─── CORTEX-20 repeated value in one literal ─────────────────────────────────
+# Construct: SHACL Core sh:pattern with a back-reference (\1):
+# XPath regex and Python re support it; check other engines
+# (Jena, rudof) before switching. The literal is one text of at least 8
+# characters repeated two or more times, separated by space or ; , / |.
+# The length floor keeps short genuine repetitions ("Europa Europa") out;
+# a longer genuine repetition is still flagged, hence a warning.
+# Keys: dcRights is in no emitter map and falls back to ddbedm:dcRights
+# (record P5QFMJZ33ZZ2NSSRBAH2LJOCHXRN6PCW, on ProvidedCHO and WebResource);
+# dc:rights, dc:title and dc:publisher are checked too.
+
+gqsh:CORTEX-20
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-20" ;
+    rdfs:label "CORTEX-20 repeated value in one literal"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step 1 (cortex -> DDB-EDM). Needs regex back-references in the engine."@en ;
+    sh:targetClass edm:ProvidedCHO, edm:WebResource ;
+    sh:property
+        [ sh:path ddbedm:dcRights ; sh:not gqsh:RepeatedText ;
+          sh:severity sh:Warning ; sh:message "CORTEX-20 repeated value in one literal: dcRights repeats one value"@en ] ,
+        [ sh:path dc:rights ;      sh:not gqsh:RepeatedText ;
+          sh:severity sh:Warning ; sh:message "CORTEX-20 repeated value in one literal: dc:rights repeats one value"@en ] ,
+        [ sh:path dc:title ;       sh:not gqsh:RepeatedText ;
+          sh:severity sh:Warning ; sh:message "CORTEX-20 repeated value in one literal: dc:title repeats one value"@en ] ,
+        [ sh:path dc:publisher ;   sh:not gqsh:RepeatedText ;
+          sh:severity sh:Warning ; sh:message "CORTEX-20 repeated value in one literal: dc:publisher repeats one value"@en ] .
+
+gqsh:RepeatedText
+    a sh:NodeShape ;
+    rdfs:comment "Helper: a text of 8 or more characters repeated at least twice in one literal."@en ;
+    sh:nodeKind sh:Literal ;
+    sh:pattern "^\\s*(.{8,})(\\s*[;,/|]?\\s+\\1)+\\s*$" .
+
+
+# ─── CORTEX-21 see above (deactivated stub) ──────────────────────────────────
+
+
+# ─── CORTEX-22 century offset in time-span ───────────────────────────────────
+# Construct: SHACL-SPARQL. Same rule as the oracle query
+# gemea queries/sql/analysis/century_timespan_offset.sql (century N = years
+# S+1..S+100 with S = (N-1)*100; the tendency words narrow the window), on
+# dcterms:created only: the portal field "(wann)" is not in DDB-EDM.
+# All tendencies of the SQL, in its order (range, quarters, second third,
+# halves, beginning, end, middle); range texts (17./18. Jh.) and v. Chr. are
+# skipped as in the SQL. A record holds at most one edm:TimeSpan (DDBEDM-17
+# row), so begin and end are read from it; ?ts is not tied to $this, so
+# the shape needs one record per data graph. Differences from the SQL: one
+# result per (date text, TimeSpan) pair, where the SQL takes the smallest
+# begin and largest end per record; group results by obj_id. As in the SQL,
+# the window [S+lo-1, S+hi] lets S-1 pass (1699 for the 18th century)
+# and the end year is checked only at the century boundary.
+# Flags wrong_part_of_century, next_century, previous_century and other.
+
+gqsh:CORTEX-22
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-22" ;
+    rdfs:label "CORTEX-22 century offset in time-span"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step 1 (cortex -> DDB-EDM; origin in the provider LIDO). Text source dcterms:created only."@en ;
+    sh:targetClass edm:ProvidedCHO ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes gqsh: ;
+        sh:message "CORTEX-22 century offset in time-span: {?value}"@en ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this dcterms:created ?txt .
+                BIND ( STR(?txt) AS ?t )
+                FILTER ( REGEX(?t, "[0-9]{1,2}\\\\.\\\\s*(Jahrhundert|Jh)") && !REGEX(?t, "v\\\\.\\\\s*Chr|vor Chr|BC") )
+                BIND ( xsd:integer(REPLACE(?t, "^.*?([0-9]{1,2})\\\\.\\\\s*(Jahrhundert|Jh).*$", "$1")) AS ?n )
+                BIND ( LCASE(REPLACE(?t, "^(.*?)[0-9]{1,2}\\\\.\\\\s*(Jahrhundert|Jh).*$", "$1")) AS ?pre )
+                FILTER ( !REGEX(?pre, "(/|-|–|bis)\\\\s*$") )
+                BIND ( IF(REGEX(?pre, "(1\\\\.|erstes) viertel( des)?\\\\s*$"), "q1",
+                       IF(REGEX(?pre, "(2\\\\.|zweites) viertel( des)?\\\\s*$"), "q2",
+                       IF(REGEX(?pre, "(3\\\\.|drittes) viertel( des)?\\\\s*$"), "q3",
+                       IF(REGEX(?pre, "(4\\\\.|viertes|letztes) viertel( des)?\\\\s*$"), "q4",
+                       IF(REGEX(?pre, "(2\\\\.|zweites) drittel( des)?\\\\s*$"), "third2",
+                       IF(REGEX(?pre, "(1\\\\.|erste) hälfte( des)?\\\\s*$"), "half1",
+                       IF(REGEX(?pre, "(2\\\\.|zweite) hälfte( des)?\\\\s*$"), "half2",
+                       IF(REGEX(?pre, "(anfang|beginn|frühe[sn]?|(1\\\\.|erstes) drittel)( des)?\\\\s*$"), "beginning",
+                       IF(REGEX(?pre, "(ende|späte[sn]?|(3\\\\.|letztes) drittel)( des)?\\\\s*$"), "end",
+                       IF(REGEX(?pre, "mitte( des)?\\\\s*$"), "middle",
+                       "none")))))))))) AS ?tend )
+                BIND ( IF(?tend = "q1", 0, IF(?tend = "q2", 25, IF(?tend = "q3", 50, IF(?tend = "q4", 75, IF(?tend = "third2", 33, IF(?tend = "half1", 0, IF(?tend = "half2", 50, IF(?tend = "beginning", 0, IF(?tend = "end", 66, IF(?tend = "middle", 25, 0)))))))))) AS ?lo )
+                BIND ( IF(?tend = "q1", 25, IF(?tend = "q2", 50, IF(?tend = "q3", 75, IF(?tend = "q4", 100, IF(?tend = "third2", 66, IF(?tend = "half1", 50, IF(?tend = "half2", 100, IF(?tend = "beginning", 33, IF(?tend = "end", 100, IF(?tend = "middle", 75, 100)))))))))) AS ?hi )
+                ?ts a edm:TimeSpan ;
+                    edm:begin ?bg .
+                OPTIONAL { ?ts edm:end ?en }
+                BIND ( xsd:integer(REPLACE(STR(?bg), "^(-?[0-9]{1,4}).*$", "$1")) AS ?b )
+                BIND ( COALESCE(xsd:integer(REPLACE(STR(?en), "^(-?[0-9]{1,4}).*$", "$1")), ?b) AS ?e )
+                BIND ( (?n - 1) * 100 AS ?s )
+                FILTER ( !( ?b >= ?s + ?lo - 1 && ?b <= ?s + ?hi
+                            && !( ?b = ?n * 100 && ?e > ?n * 100 ) ) )
+                BIND ( CONCAT("'", ?t, "' (", ?tend, ") has the time-span ", STR(?b), "-", STR(?e)) AS ?value )
+            }
+        """ ;
+    ] .
+
+
+# ─── CORTEX-24 day-count index dates ─────────────────────────────────────────
+# Construct: none. begin_time and end_time occur only
+# in the portal view block; 0 RDF statements carry them
+# (index_day_count_in_rdf_20261130.csv), so the V1 graph never holds them.
+# The oracle is the SQL count (index_day_count_dates_20261128.csv). The stub
+# below would only confirm that the day counts stay out of the RDF; it is
+# deactivated, as it does not detect the defect.
+
+gqsh:CORTEX-24
+    a sh:NodeShape ;
+    dcterms:identifier "CORTEX-24" ;
+    rdfs:label "CORTEX-24 day-count index dates"@en ;
+    rdfs:comment "Stub. Stage: none in-pipeline (portal view field, not RDF; SQL oracle). Pipeline step 1 (cortex -> DDB-EDM). Deactivated leak check."@en ;
+    sh:deactivated true ;
+    sh:targetSubjectsOf ddbedm:begin_time, ddbedm:end_time ;
+    sh:property
+        [ sh:path ddbedm:begin_time ; sh:maxCount 0 ; sh:severity sh:Info ;
+          sh:message "CORTEX-24 day-count index dates: portal index date begin_time reached the RDF"@en ] ,
+        [ sh:path ddbedm:end_time ;   sh:maxCount 0 ; sh:severity sh:Info ;
+          sh:message "CORTEX-24 day-count index dates: portal index date end_time reached the RDF"@en ] .
+
+
+# ─── DDBEDM-02 string-typed links ────────────────────────────────────────────
+# Construct: SHACL Core, sh:nodeKind sh:IRI (placed here).
+# The schema profile types Agent.wasPresentAt and
+# Event.occuredAt resources as strings; the emitter turns a resource into an
+# IRI, so on V1 only a value delivered as a plain string (no resource) stays
+# a literal. Whether the IRIs resolve is DDBEDM-17 and CORTEX-25. The row is
+# "to confirm; probably not a defect", so info until the count decides. The
+# row's concern (a resource typed as string) is invisible on V1, as the
+# emitter makes every resource an IRI (utils.value_to_nt_obj).
+
+gqsh:DDBEDM-02
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-02" ;
+    rdfs:label "DDBEDM-02 string-typed links"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record, input of step 2). Pipeline step: none in the inventory."@en ;
+    sh:targetSubjectsOf edm:wasPresentAt, edm:occurredAt ;
+    sh:property
+        [ sh:path edm:wasPresentAt ; sh:nodeKind sh:IRI ; sh:severity sh:Info ;
+          sh:message "DDBEDM-02 string-typed links: edm:wasPresentAt holds a literal, not a link to an Event"@en ] ,
+        [ sh:path edm:occurredAt ;   sh:nodeKind sh:IRI ; sh:severity sh:Info ;
+          sh:message "DDBEDM-02 string-typed links: edm:occurredAt holds a literal, not a link to a TimeSpan"@en ] .
+
+
+# ─── DDBEDM-04 literal-only agent context ────────────────────────────────────
+# Construct: SHACL Core, sh:nodeKind sh:IRI (placed here).
+# Partial: flags literal-only places and
+# occupations, but cannot see a GND URI lost before DDB-EDM.
+
+gqsh:DDBEDM-04
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-04" ;
+    rdfs:label "DDBEDM-04 literal-only agent context"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record, input of step 2). Pipeline step 2 (DDB-EDM -> mocho). Partial: a lost source GND URI is invisible."@en ;
+    sh:targetClass edm:Agent ;
+    sh:property
+        [ sh:path gndo:placeOfBirth ; sh:nodeKind sh:IRI ; sh:severity sh:Warning ;
+          sh:message "DDBEDM-04 literal-only agent context: place of birth only as text, no edm:Place link"@en ] ,
+        [ sh:path gndo:placeOfDeath ; sh:nodeKind sh:IRI ; sh:severity sh:Warning ;
+          sh:message "DDBEDM-04 literal-only agent context: place of death only as text, no edm:Place link"@en ] ,
+        [ sh:path gndo:professionOrOccupation ; sh:nodeKind sh:IRI ; sh:severity sh:Warning ;
+          sh:message "DDBEDM-04 literal-only agent context: profession only as text, no skos:Concept link"@en ] .
+
+
+# ─── DDBEDM-14 parallel paths ────────────────────────────────────────────────
+# Construct: SHACL-SPARQL, two node shapes for the one row, both with
+# dcterms:identifier "DDBEDM-14", because SHACL takes the severity from the
+# shape, not from an sh:SPARQLConstraint node (verifier, 2026-12-11: both
+# constraints of one shape reported Violation).
+# 1. gqsh:DDBEDM-14 agent case (Warning): the conflict case of the oracle
+#    query gemea queries/sql/analysis/ddbedm14_conflict.sql: both paths
+#    present (shortcut dc:creator / dc:contributor; canonical edm:hasMet ->
+#    Event -> crm:P11_had_participant) and no shared target and no shared
+#    name. Names are the prefLabel, else the literal; normalised like the
+#    SQL as far as SPARQL allows: lower case, common accents folded (ä -> a,
+#    ß -> ss, é -> e ...), parts in round or square brackets dropped, every
+#    run of other characters than a-z and 0-9 one space. "Surname,
+#    Forename" is also read turned around. Names match when one normalised
+#    form contains the other as whole words. The SQL compares token sets, so
+#    a name with extra words in the middle still differs here.
+#    Known false positive the shape cannot fix: when the creator has both a
+#    resource and a name, the emitter keeps only the IRI (utils.value_to_nt_obj),
+#    so the name is lost on V1 (records 4PWICIFS..., JKYGBMKY...).
+# 2. gqsh:DDBEDM-14-concept concept case (Info): dc:type and edm:hasType
+#    both hold IRIs and share none (Wikidata vs. GND for one idea, record
+#    RVCQRS73KQAJQAJ2AQY62LS6BFGYUYXJ). Not a defect by itself; marks the
+#    records a dc:type-only query misses.
+
+gqsh:DDBEDM-14
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-14" ;
+    rdfs:label "DDBEDM-14 parallel paths"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record, input of step 2). Pipeline step 2 (DDB-EDM -> mocho). Agent case: the two agent paths disagree (warning)."@en ;
+    sh:targetClass edm:ProvidedCHO ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes gqsh: ;
+        sh:message "DDBEDM-14 parallel paths: dc:creator/dc:contributor and hasMet -> P11_had_participant name different agents"@en ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER EXISTS { $this dc:creator|dc:contributor ?x }
+                FILTER EXISTS { $this edm:hasMet/crm:P11_had_participant ?y }
+                FILTER NOT EXISTS {
+                    $this dc:creator|dc:contributor ?s .
+                    $this edm:hasMet/crm:P11_had_participant ?c .
+                    OPTIONAL { ?s skos:prefLabel ?sl }
+                    OPTIONAL { ?c skos:prefLabel ?cl }
+                    BIND ( CONCAT(" ", REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LCASE(STR(COALESCE(?sl, ?s))), "ä", "a"), "ö", "o"), "ü", "u"), "ß", "ss"), "[éèêë]", "e"), "[áàâ]", "a"), "[óòô]", "o"), "[úùû]", "u"), "[íìî]", "i"), "ç", "c"), "ñ", "n"), "\\\\([^)]*\\\\)|\\\\[[^\\\\]]*\\\\]", " "), "[^a-z0-9]+", " "), "^ +| +$", ""), " ") AS ?sn )
+                    BIND ( CONCAT(" ", REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LCASE(STR(COALESCE(?sl, ?s))), "ä", "a"), "ö", "o"), "ü", "u"), "ß", "ss"), "[éèêë]", "e"), "[áàâ]", "a"), "[óòô]", "o"), "[úùû]", "u"), "[íìî]", "i"), "ç", "c"), "ñ", "n"), "\\\\([^)]*\\\\)|\\\\[[^\\\\]]*\\\\]", " "), "^\\\\s*([^,;]+?)\\\\s*,\\\\s*([^,;]+?)\\\\s*([,;].*)?$", "$2 $1 $3"), "[^a-z0-9]+", " "), "^ +| +$", ""), " ") AS ?snf )
+                    BIND ( CONCAT(" ", REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LCASE(STR(COALESCE(?cl, ?c))), "ä", "a"), "ö", "o"), "ü", "u"), "ß", "ss"), "[éèêë]", "e"), "[áàâ]", "a"), "[óòô]", "o"), "[úùû]", "u"), "[íìî]", "i"), "ç", "c"), "ñ", "n"), "\\\\([^)]*\\\\)|\\\\[[^\\\\]]*\\\\]", " "), "[^a-z0-9]+", " "), "^ +| +$", ""), " ") AS ?cn )
+                    BIND ( CONCAT(" ", REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LCASE(STR(COALESCE(?cl, ?c))), "ä", "a"), "ö", "o"), "ü", "u"), "ß", "ss"), "[éèêë]", "e"), "[áàâ]", "a"), "[óòô]", "o"), "[úùû]", "u"), "[íìî]", "i"), "ç", "c"), "ñ", "n"), "\\\\([^)]*\\\\)|\\\\[[^\\\\]]*\\\\]", " "), "^\\\\s*([^,;]+?)\\\\s*,\\\\s*([^,;]+?)\\\\s*([,;].*)?$", "$2 $1 $3"), "[^a-z0-9]+", " "), "^ +| +$", ""), " ") AS ?cnf )
+                    FILTER ( ?s = ?c
+                             || ( ?sn != "  " && ?cn != "  "
+                                  && ( CONTAINS(?sn, ?cn) || CONTAINS(?cn, ?sn)
+                                       || CONTAINS(?snf, ?cn) || CONTAINS(?cn, ?snf)
+                                       || CONTAINS(?sn, ?cnf) || CONTAINS(?cnf, ?sn) ) ) )
+                }
+            }
+        """ ;
+    ] .
+
+gqsh:DDBEDM-14-concept
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-14" ;
+    rdfs:label "DDBEDM-14 parallel paths (concept case)"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record, input of step 2). Pipeline step 2 (DDB-EDM -> mocho). Concept case: dc:type and edm:hasType on different IRIs (info)."@en ;
+    sh:targetClass edm:ProvidedCHO ;
+    sh:severity sh:Info ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes gqsh: ;
+        sh:message "DDBEDM-14 parallel paths: dc:type and edm:hasType link the type concept by different IRIs ({?value})"@en ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this dc:type ?value .
+                FILTER ( isIRI(?value) )
+                FILTER EXISTS { $this edm:hasType ?h . FILTER ( isIRI(?h) ) }
+                FILTER NOT EXISTS { $this dc:type ?t . $this edm:hasType ?t . FILTER ( isIRI(?t) ) }
+            }
+        """ ;
+    ] .
+
+
+# ─── DDBEDM-16 location ID without node ──────────────────────────────────────
+# Construct: SHACL-SPARQL (was Core sh:class edm:Place; changed after the
+# verifier, 2026-12-11). The check is "the linked node exists in the
+# record": a currentLocation IRI that is not http(s) and is the subject of
+# no triple. A token such as #/currentLocation/ names no about and fails.
+# An existing node passes even without rdf:type, e.g. an Organization (not
+# in _EDM_ENTITY_TYPES, so untyped on V1); an external http(s) IRI and a
+# literal pass. Depends on the unresolved prefix not being http(s).
+
+gqsh:DDBEDM-16
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-16" ;
+    rdfs:label "DDBEDM-16 location ID without node"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step: none in the inventory. On V2 edm:currentLocation is emitted by emit_current_location_triples; same check."@en ;
+    sh:targetClass edm:ProvidedCHO ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes gqsh: ;
+        sh:message "DDBEDM-16 location ID without node: edm:currentLocation {?value} names no node in the record"@en ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this edm:currentLocation ?value .
+                FILTER ( isIRI(?value) && !REGEX(STR(?value), "^https?://") )
+                FILTER NOT EXISTS { ?value ?p ?o }
+            }
+        """ ;
+    ] .
+
+
+# ─── DDBEDM-17 time-span link without node ───────────────────────────────────
+# Construct: SHACL Core, sh:class. The emitter writes
+# occuredAt as edm:occurredAt; a bare ID with no TimeSpan node in the record
+# stays unresolved and untyped. An external http(s) IRI passes. A literal
+# value is DDBEDM-02, not this row. V1 must run with emitted=None, or a
+# TimeSpan written for an earlier record is missing (file header).
+
+gqsh:DDBEDM-17
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-17" ;
+    rdfs:label "DDBEDM-17 time-span link without node"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record, input of step 2). Pipeline step: none in the inventory."@en ;
+    sh:targetSubjectsOf edm:occurredAt ;
+    sh:property [
+        sh:path edm:occurredAt ;
+        sh:or ( [ sh:class edm:TimeSpan ] [ sh:nodeKind sh:Literal ] [ sh:pattern "^https?://" ] ) ;
+        sh:severity sh:Violation ;
+        sh:message "DDBEDM-17 time-span link without node: edm:occurredAt points to no edm:TimeSpan node in the record"@en ] .
+
+
+# ─── DDBEDM-19 dc:relation as text ───────────────────────────────────────────
+# Construct: SHACL Core, sh:nodeKind sh:IRI. DCMI allows a
+# string of a formal identification system, so a warning. A relation with
+# both resource and text becomes an IRI on V1 (the text is dropped) and
+# passes.
+
+gqsh:DDBEDM-19
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-19" ;
+    rdfs:label "DDBEDM-19 dc:relation as text"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record, input of step 2). Pipeline step 2 (DDB-EDM -> mocho)."@en ;
+    sh:targetClass edm:ProvidedCHO ;
+    sh:property [
+        sh:path dc:relation ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Warning ;
+        sh:message "DDBEDM-19 dc:relation as text: dc:relation holds text, not a link to the related resource"@en ] .
+
+
+# ─── DDBEDM-23 building history missing in EDM ───────────────────────────────
+# Construct: SHACL Core, sh:minCount, partial. The row has two gaps: events
+# missing (a building history becomes at most one event) and every remaining
+# event without a type. Only the second is on the V1 graph; the first needs
+# the portal field Ereignis or the source DenkXweb.
+# Fires for every untyped Event in any sector, including the about-only
+# events DDBEDM-10 exempts; the oracle is the s3 count.
+
+gqsh:DDBEDM-23
+    a sh:NodeShape ;
+    dcterms:identifier "DDBEDM-23" ;
+    rdfs:label "DDBEDM-23 building history missing in EDM"@en ;
+    rdfs:comment "Stage V1 (DDB-EDM graph per record). Pipeline step 1 (cortex -> DDB-EDM). Partial: untyped events only; missing events need the portal view or source DenkXweb."@en ;
+    sh:targetClass edm:Event ;
+    sh:property [
+        sh:path edm:hasType ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "DDBEDM-23 building history missing in EDM: Event without edm:hasType (event type dropped)"@en ] .

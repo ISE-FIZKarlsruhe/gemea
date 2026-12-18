@@ -1,0 +1,95 @@
+label,resource
+Eigentumswechsel,http://terminology.lido-schema.org/lido00001
+Fund (Aktivität),http://terminology.lido-schema.org/lido00002
+Besitzwechsel,http://terminology.lido-schema.org/lido00005
+Bearbeitung,http://terminology.lido-schema.org/lido00006
+Herstellung,http://terminology.lido-schema.org/lido00007
+Teilhinzufügung,http://terminology.lido-schema.org/lido00008
+Verlust,http://terminology.lido-schema.org/lido00009
+Sammeltätigkeit,http://terminology.lido-schema.org/lido00010
+Gebrauch,http://terminology.lido-schema.org/lido00011
+Geistige Schöpfung,http://terminology.lido-schema.org/lido00012
+Typusdefinition,http://terminology.lido-schema.org/lido00013
+Teilentfernung,http://terminology.lido-schema.org/lido00021
+Teilzerstörung (Aktivität oder Prozess),http://terminology.lido-schema.org/lido00022
+Typuszuweisung,http://terminology.lido-schema.org/lido00023
+Merkmalszuweisung,http://terminology.lido-schema.org/lido00024
+Vollendung,http://terminology.lido-schema.org/lido00025
+Zerstörung (Aktivität oder Prozess),http://terminology.lido-schema.org/lido00026
+Daseinsende,http://terminology.lido-schema.org/lido00027
+Daseinsbeginn,http://terminology.lido-schema.org/lido00028
+Umwandlung,http://terminology.lido-schema.org/lido00029
+Aufführung,http://terminology.lido-schema.org/lido00030
+Ausführung,http://terminology.lido-schema.org/lido00031
+Planung,http://terminology.lido-schema.org/lido00032
+Ausgrabung,http://terminology.lido-schema.org/lido00033
+Restaurierung,http://terminology.lido-schema.org/lido00034
+Objektbewegung,http://terminology.lido-schema.org/lido00223
+Entwurf (Aktivität),http://terminology.lido-schema.org/lido00224
+Ausstellung (Aktivität),http://terminology.lido-schema.org/lido00225
+Beauftragung,http://terminology.lido-schema.org/lido00226
+Veröffentlichung (Ereignis),http://terminology.lido-schema.org/lido00228
+Vertrieb (Aktivität),http://terminology.lido-schema.org/lido00401
+Konservierung,http://terminology.lido-schema.org/lido00402
+Aufzeichnung des Ereignisses (Aktivität),http://terminology.lido-schema.org/lido00533
+Gründung,http://terminology.lido-schema.org/lido00719
+Rekonstruktion,http://terminology.lido-schema.org/lido00723
+Restitution (Vorgang der Kulturpolitik),http://terminology.lido-schema.org/lido00724
+Konsekration,http://terminology.lido-schema.org/lido00728
+Widmung (Aktivität),http://terminology.lido-schema.org/lido00878
+Auszeichnung (Preisverleihung),http://terminology.lido-schema.org/lido00879
+Zustandsbeurteilung (Aktivität),http://terminology.lido-schema.org/lido00931
+Datierung,http://terminology.lido-schema.org/lido00964
+Präparation,http://terminology.lido-schema.org/lido00968
+Bestimmung (Biologie),http://terminology.lido-schema.org/lido00969
+Schenkung,http://terminology.lido-schema.org/lido00996
+Diebstahl,http://terminology.lido-schema.org/lido01010
+Plünderung,http://terminology.lido-schema.org/lido01011
+Tausch,http://terminology.lido-schema.org/lido01015
+Kauf,http://terminology.lido-schema.org/lido01016
+Schöpfung der Manifestation,http://terminology.lido-schema.org/lido01022
+Reproduktion (Kopieraktivität),http://terminology.lido-schema.org/lido01023
+Herstellung der Druckform,http://terminology.lido-schema.org/lido01089
+Herstellung des Exemplars,http://terminology.lido-schema.org/lido01096
+Herstellung der Hohlform,http://terminology.lido-schema.org/lido01126
+Fotografische Aufnahme (Aktivität),http://terminology.lido-schema.org/lido01127
+Leihe,http://terminology.lido-schema.org/lido01128
+Herstellung der Form,http://terminology.lido-schema.org/lido01129
+Kulturelle Kontextzuschreibung,http://terminology.lido-schema.org/lido01145
+Zuordnung zu einem kuratierten Bestand,http://terminology.lido-schema.org/lido01146
+Bedeutungszuordnung in Herkunftskontexten,http://terminology.lido-schema.org/lido01147
+Zuordnung eines Namens,http://terminology.lido-schema.org/lido01149
+Entzifferung der Inschrift,http://terminology.lido-schema.org/lido01150
+Besitz- oder Eigentumswechsel,http://terminology.lido-schema.org/lido01151
+Restitution (Kulturpolitik),http://terminology.lido-schema.org/lido01152
+Repatriierung (Kulturpolitik),http://terminology.lido-schema.org/lido01153
+Zustandsänderung (Prozess),http://terminology.lido-schema.org/lido01155
+Zerstörung (Prozess),http://terminology.lido-schema.org/lido01156
+Teilzerstörung (Prozess),http://terminology.lido-schema.org/lido01157
+Profanierung (Zeremonie),http://terminology.lido-schema.org/lido01158
+Translozierung,http://terminology.lido-schema.org/lido01159
+Verfall (Objektbezogener Prozess),http://terminology.lido-schema.org/lido01160
+Nutzungswechsel,http://terminology.lido-schema.org/lido01161
+Erbauung (Objektbezogene Aktivität),http://terminology.lido-schema.org/lido01162
+Abriss (Aktivität),http://terminology.lido-schema.org/lido01164
+Beschädigung (Aktivität),http://terminology.lido-schema.org/lido01165
+Beschädigung (Prozess),http://terminology.lido-schema.org/lido01166
+Spatenstich (Zeremonie),http://terminology.lido-schema.org/lido01167
+Grundsteinlegung,http://terminology.lido-schema.org/lido01168
+Eröffnung (Objektbezogene Aktivität),http://terminology.lido-schema.org/lido01169
+Stilllegung,http://terminology.lido-schema.org/lido01170
+Renovierung,http://terminology.lido-schema.org/lido01171
+Sanierung (Objektbezogene Aktivität),http://terminology.lido-schema.org/lido01172
+Sicherung (Wartungsaktivität),http://terminology.lido-schema.org/lido01175
+Anastilosis,http://terminology.lido-schema.org/lido01176
+Modernisierung (Objektbezogene Aktivität),http://terminology.lido-schema.org/lido01177
+Umbau (Aktivität),http://terminology.lido-schema.org/lido01178
+Abbau (Objektbezogene Aktivität),http://terminology.lido-schema.org/lido01179
+Rückbau (Wiederherstellung),http://terminology.lido-schema.org/lido01180
+Unterschutzstellung,http://terminology.lido-schema.org/lido01181
+Zeremonie,http://terminology.lido-schema.org/lido01182
+Erneuerung (Aktivität),http://terminology.lido-schema.org/lido01183
+Besitz- und Eigentumswechsel,http://terminology.lido-schema.org/lido01184
+Zerstörung (Aktivität),http://terminology.lido-schema.org/lido01186
+Teilzerstörung (Aktivität),http://terminology.lido-schema.org/lido01187
+Digitalisierung (Aktivität),http://terminology.lido-schema.org/lido01194

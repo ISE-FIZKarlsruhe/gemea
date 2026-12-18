@@ -1,0 +1,20 @@
+# Which paintings were created by Gabriele Münter?
+# Counts the records in graph/mocho (the same records transformed to MOCHO v2.0) with Gabriele Münter as creator
+# (mocho:hasCreator, needs the creator patch) or contributor (dcterms:contributor), grouped by predicate, and whether any is typed as a painting;
+# the graph/ddbedm query matches dc:contributor too.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX mocho: <https://w3id.org/mocho#>
+PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?ap ?typed (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    VALUES ?ap { mocho:hasCreator dcterms:contributor }
+    ?cho ?ap <https://d-nb.info/gnd/118585525> .
+    { BIND("all" AS ?typed) }
+    UNION
+    { VALUES ?ty { <http://vocab.getty.edu/aat/300033618> <https://d-nb.info/gnd/4122164-3> }
+      ?cho edm:hasType ?ty BIND("painting" AS ?typed) }
+  }
+} GROUP BY ?ap ?typed

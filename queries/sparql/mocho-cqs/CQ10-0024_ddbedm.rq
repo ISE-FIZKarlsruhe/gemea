@@ -1,0 +1,16 @@
+# E1 batch 3, graph/ddbedm. CQ10-0024 "Which objects has the Brandenburger Tor as their subject?"
+# Subject Brandenburger Tor: GeoNames 6698677 (sws, http/https), the literals 'Brandenburger Tor (Berlin)' and
+# 'Brandenburger Tor', and concepts with those labels (e1_cq10_batch_authorities_20261212.csv).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?s { <https://sws.geonames.org/6698677> <http://sws.geonames.org/6698677> <https://sws.geonames.org/6698677/> <http://sws.geonames.org/6698677/> }
+      VALUES ?sp { dc:subject dcterms:subject } ?cho ?sp ?s BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?l { "Brandenburger Tor (Berlin)"@ger "Brandenburger Tor"@ger } ?cho dc:subject ?l BIND("literal" AS ?via) }
+    UNION
+    { VALUES ?l2 { "Brandenburger Tor (Berlin)" "Brandenburger Tor" } ?c skos:prefLabel ?l2 . ?cho dcterms:subject ?c BIND("concept" AS ?via) }
+  }
+} GROUP BY ?via

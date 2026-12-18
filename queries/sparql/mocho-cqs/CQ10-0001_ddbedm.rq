@@ -1,0 +1,14 @@
+# E1 batch 3, graph/ddbedm. CQ10-0001 "Which objects are related to the Hindenburg disaster?"
+# No template fits; DDB-EDM has no event for the disaster. Closest reading: records with the
+# subject 'Zeppelin LZ 129 "Hindenburg"' (the airship, not the disaster), as literal or labelled concept. Lookup: e1_cq10_batch_authorities_20261212.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?l { "Zeppelin LZ 129 \"Hindenburg\""@ger "Zeppelin LZ 129 \"Hindenburg\"" }
+    { ?cho dc:subject ?l BIND("literal" AS ?via) }
+    UNION
+    { ?c skos:prefLabel ?l . ?cho dcterms:subject ?c BIND("concept" AS ?via) }
+  }
+} GROUP BY ?via

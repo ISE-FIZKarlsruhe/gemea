@@ -1,0 +1,24 @@
+# Fixture (violating record, own file: the query scans the whole record graph) for `CORTEX-08 space in URI`. Violating: record F3VJO6QILRI2YQ3WMZQBM6HXIIXERDQE (s5): about and dcSubject "http://d-nb.info/gnd/118621041 118621041", as the emitter splits them.
+# Triples as the real emitter writes them (emit_ddbedm_triples, emitted=None,
+# 2026-12-12), shortened to the Taut agent; the relative <118621041> read with
+# the proposed prefix urn:ddbedm-unresolved:.
+# Unresolved values use the proposed base urn:ddbedm-unresolved: (shapes file).
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix gndo:    <https://d-nb.info/standards/elementset/gnd#> .
+@prefix ddbedm:  <http://www.deutsche-digitale-bibliothek.de/edm/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- violating ---------------------------------------------------------------
+item:F3VJO6QILRI2YQ3WMZQBM6HXIIXERDQE a edm:ProvidedCHO ;
+    dc:subject <http://d-nb.info/gnd/118621041>, <urn:ddbedm:118621041> ;
+    dcterms:subject <http://d-nb.info/gnd/118621041>, <urn:ddbedm:118621041> .
+<http://d-nb.info/gnd/118621041> a edm:Agent ;
+    owl:sameAs <urn:ddbedm-unresolved:118621041> .

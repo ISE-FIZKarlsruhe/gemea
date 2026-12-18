@@ -1,0 +1,17 @@
+# Are there pictures of Stuttgart?
+# Counts the image records (DDB media type "Image") in graph/mocho (the same records transformed to MOCHO v2.0) whose subject, place or current location is Stuttgart (GND,
+# GeoNames or Getty TGN), per property.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX mocho: <https://w3id.org/mocho#>
+SELECT ?p (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    VALUES ?place { <https://d-nb.info/gnd/4058282-6>
+                    <http://sws.geonames.org/2825297> <https://sws.geonames.org/2825297>
+                    <http://www.geonames.org/2825297> <https://www.geonames.org/2825297>
+                    <http://vocab.getty.edu/tgn/7004425> }
+    VALUES ?p { dcterms:subject dcterms:spatial edm:currentLocation }
+    ?cho ?p ?place ;
+         mocho:mediaType <http://ddb.vocnet.org/medientyp/mt002> .
+  }
+} GROUP BY ?p

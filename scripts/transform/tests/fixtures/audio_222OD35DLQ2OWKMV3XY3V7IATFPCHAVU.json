@@ -1,0 +1,1351 @@
+{
+  "properties": {
+    "item-id": "222OD35DLQ2OWKMV3XY3V7IATFPCHAVU",
+    "dataset-id": "8214877930552945wTgL",
+    "dataset-label": "Gesamtlieferung: SLUB-Mediathek (AdS) - LIDO",
+    "revision-id": "11",
+    "ingest-date": "2025-05-05T11:02:08+0200",
+    "cortex-type": "Kultur",
+    "mapping-version": "6.3",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte005",
+      "",
+      ""
+    ],
+    "provider-name": "SLUB Dresden. Musik und AV-Medien",
+    "provider-europeana-name": "",
+    "provider-parent-id": "00014072",
+    "provider-facebook": "",
+    "provider-twitter": "https://twitter.com/slubdresden",
+    "provider-uri": "https://www.slub-dresden.de/sammlungen/av-medien-mediathek/",
+    "provider-email": "Mediathek@slub-dresden.de",
+    "provider-collection": "",
+    "provider-item-id": "DE-14_70913134_fon_snp_b_006250_02.mp3",
+    "provider-item-id-type": "",
+    "provider-id": "oid1470131600302",
+    "provider-ddb-id": "JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+    "provider-isil": "http://ld.zdb-services.de/resource/organisations/DE-14",
+    "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/oid1470131600302.jpg",
+    "provider-longitude": "13.73593",
+    "provider-latitude": "51.02874",
+    "provider-state": "Sachsen",
+    "provider-parents": {
+      "parents": [
+        {
+          "provider-name": "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden",
+          "domains": [
+            "http://ddb.vocnet.org/sparte/sparte002",
+            "",
+            ""
+          ],
+          "provider-parent-id": "",
+          "provider-uri": "http://www.slub-dresden.de",
+          "provider-email": "",
+          "provider-collection": "",
+          "provider-item-id-type": "",
+          "provider-id": "00014072",
+          "provider-ddb-id": "265BI7NE7QBS4NQMZCCGIVLFR73OCOSL",
+          "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/00014072.jpg",
+          "provider-longitude": "13.73593",
+          "provider-latitude": "51.02874",
+          "aggregator": false
+        }
+      ]
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "AKZTQCU6SRJWL4QFKQRHNATMBZXW5EGK",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/222OD35DLQ2OWKMV3XY3V7IATFPCHAVU",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "http://mediathek.slub-dresden.de/ton70913134.html",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": null,
+        "edmRights": {
+          "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "SLUB Dresden. Musik und AV-Medien"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": null,
+        "aggregator": null,
+        "hasView": null
+      },
+      "WebResource": [
+        {
+          "about": "http://mediathek.slub-dresden.de/ton70913134.html",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt001",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt001",
+          "notation": "mediatype_001",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte005",
+          "notation": "sec_05",
+          "prefLabel": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/4135113-7",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Schellackplatte"
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/4043582-9",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Oper"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "SLUB Dresden. Musik und AV-Medien"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte005",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": [
+            {
+              "resource": "http://www.deutsche-digitale-bibliothek.de/organization/265BI7NE7QBS4NQMZCCGIVLFR73OCOSL",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/265BI7NE7QBS4NQMZCCGIVLFR73OCOSL",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/16129948-9",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Zonophone Company"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "6BGCKXXUPKS6PERGQHFFFRIJTQCVOUFF",
+            "$": ""
+          }
+        },
+        {
+          "about": "HJGRQBJONMML4STUB47F4H2DXQ4RD3DD",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Zonophone Record"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "6BGCKXXUPKS6PERGQHFFFRIJTQCVOUFF",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/118777149",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Wilhelm Kienzl"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "6BGCKXXUPKS6PERGQHFFFRIJTQCVOUFF",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/116174234",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Robert Philipp"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "6BGCKXXUPKS6PERGQHFFFRIJTQCVOUFF",
+            "$": ""
+          }
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/222OD35DLQ2OWKMV3XY3V7IATFPCHAVU",
+        "currentLocation": {
+          "resource": "http://vocab.getty.edu/tgn/7003721",
+          "lang": null,
+          "$": ""
+        },
+        "hasType": [
+          {
+            "resource": "http://d-nb.info/gnd/4135113-7",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hasMet": [
+          {
+            "resource": "6BGCKXXUPKS6PERGQHFFFRIJTQCVOUFF",
+            "$": ""
+          }
+        ],
+        "edmType": "SOUND",
+        "description": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Interpretation: gesungen von Robert Philipp, Kgl. Hofopernsänger, mit Chor der Königl. Hofoper, Berlin. [Aufnahme: Berlin, Februar 1907]"
+          }
+        ],
+        "creator": [
+          {
+            "resource": "http://d-nb.info/gnd/16129948-9",
+            "lang": "zxx",
+            "$": "Zonophone Company"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Zonophone Record"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/118777149",
+            "lang": "zxx",
+            "$": "Kienzl, Wilhelm"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/116174234",
+            "lang": "zxx",
+            "$": "Philipp, Robert"
+          }
+        ],
+        "format": {
+          "resource": null,
+          "lang": "ger",
+          "$": "1 Schellackplatte : 78 UpM (Material/Technik)"
+        },
+        "identifier": [
+          "12088 h (Matrizennummer)",
+          "X-22685 (Katalognummer)",
+          "Fon-SNP-B 6250 (Inventarnummer)"
+        ],
+        "dcType": {
+          "resource": "http://d-nb.info/gnd/4135113-7",
+          "lang": "ger",
+          "$": "Schellackplatte"
+        },
+        "dcSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/4043582-9",
+            "lang": "ger",
+            "$": "Oper"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": "ger",
+          "$": "Spottlied des Hans aus \"Evangelimann\": O Zitterbart, o Zitterbart / (Kienzl)"
+        },
+        "dcTermsSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/4043582-9",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "alternative": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Der Evangelimann / Auswahl (Einheitssachtitel)"
+          }
+        ],
+        "extent": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Durchmesser: 25 cm"
+          }
+        ],
+        "dcTermSubject": [
+          {
+            "resource": "http://d-nb.info/gnd/4043582-9",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "6BGCKXXUPKS6PERGQHFFFRIJTQCVOUFF",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00007",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": null,
+          "occuredAt": [
+            {
+              "resource": "Z5IHRTNA4AN5D3ULCHGNWCKGKPWX7CB4",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "P11_had_participant": [
+            {
+              "resource": "http://d-nb.info/gnd/16129948-9",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "HJGRQBJONMML4STUB47F4H2DXQ4RD3DD",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/118777149",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/116174234",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        }
+      ],
+      "Place": [
+        {
+          "about": "http://vocab.getty.edu/tgn/7003721",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "ger",
+              "$": "Dresden"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": {
+        "about": "Z5IHRTNA4AN5D3ULCHGNWCKGKPWX7CB4",
+        "begin": {
+          "lang": null,
+          "$": "1907"
+        },
+        "end": {
+          "lang": null,
+          "$": "1907"
+        }
+      }
+    }
+  },
+  "indexing-profile": {
+    "item-id": "222OD35DLQ2OWKMV3XY3V7IATFPCHAVU",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Dresden"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Dresden"
+        ]
+      },
+      {
+        "name": "place_fct_normdata",
+        "value": [
+          "http://vocab.getty.edu/tgn/7003721"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Robert Philipp",
+          "Wilhelm Kienzl",
+          "Zonophone Company",
+          "Zonophone Record"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Robert Philipp",
+          "Wilhelm Kienzl",
+          "Zonophone Company",
+          "Zonophone Record"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Robert Philipp",
+          "Wilhelm Kienzl",
+          "Zonophone Company",
+          "Zonophone Record",
+          "Robert Philipp_1_affiliate_fct_involved",
+          "Wilhelm Kienzl_1_affiliate_fct_involved",
+          "Zonophone Company_1_affiliate_fct_involved",
+          "Zonophone Record_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Robert Philipp",
+          "Wilhelm Kienzl",
+          "Zonophone Company",
+          "Zonophone Record",
+          "Robert Philipp_1_affiliate_fct_involved",
+          "Wilhelm Kienzl_1_affiliate_fct_involved",
+          "Zonophone Company_1_affiliate_fct_involved",
+          "Zonophone Record_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/116174234",
+          "http://d-nb.info/gnd/118777149",
+          "http://d-nb.info/gnd/16129948-9"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_normdata",
+        "value": [
+          "http://d-nb.info/gnd/116174234",
+          "http://d-nb.info/gnd/118777149",
+          "http://d-nb.info/gnd/16129948-9",
+          "http://d-nb.info/gnd/116174234_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/118777149_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/16129948-9_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Schellackplatte",
+          "Oper"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Schellackplatte",
+          "Oper"
+        ]
+      },
+      {
+        "name": "keywords_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/4135113-7",
+          "http://d-nb.info/gnd/4043582-9"
+        ]
+      },
+      {
+        "name": "topic_fct",
+        "value": [
+          "Oper"
+        ]
+      },
+      {
+        "name": "topic_fct_autocomplete",
+        "value": [
+          "Oper"
+        ]
+      },
+      {
+        "name": "topic_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/4043582-9"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Schellackplatte"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Schellackplatte"
+        ]
+      },
+      {
+        "name": "objecttype_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/4135113-7"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_001"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "SLUB Dresden. Musik und AV-Medien",
+          "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "SLUB Dresden. Musik und AV-Medien",
+          "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+          "http://www.deutsche-digitale-bibliothek.de/organization/265BI7NE7QBS4NQMZCCGIVLFR73OCOSL"
+        ]
+      },
+      {
+        "name": "dataprovider_fct",
+        "value": [
+          "SLUB Dresden. Musik und AV-Medien"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_autocomplete",
+        "value": [
+          "SLUB Dresden. Musik und AV-Medien"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK"
+        ]
+      },
+      {
+        "name": "apd_keywords_fct",
+        "value": [
+          "Oper"
+        ]
+      },
+      {
+        "name": "apd_keywords_fct_autocomplete",
+        "value": [
+          "Oper"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_05"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2025-05-05T11:02:08+0200"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "audio",
+    "type": "Kultur",
+    "title": "Spottlied des Hans aus \"Evangelimann\": O Zitterbart, o Zitterbart / (Kienzl)",
+    "subtitle": "Schellackplatte",
+    "thumbnail": {
+      "href": "fc533835-9cd9-49fc-ab60-140a5ef48419"
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "DE-14_70913134_fon_snp_b_006250_02.mp3",
+      "label": "Spottlied des Hans aus \"Evangelimann\": O Zitterbart, o Zitterbart / (Kienzl)",
+      "title": "Spottlied des Hans aus \"Evangelimann\": O Zitterbart, o Zitterbart / (Kienzl)",
+      "subtitle": "Schellackplatte",
+      "rights": "Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+      "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "http://mediathek.slub-dresden.de/ton70913134.html",
+      "category": "Kultur",
+      "media": "audio",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://rightsstatements.org/vocab/InC/1.0/"
+      },
+      "institution": {
+        "id": "JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+        "url": "https://www.slub-dresden.de/sammlungen/av-medien-mediathek/",
+        "name": "SLUB Dresden. Musik und AV-Medien",
+        "logo-institution-ddbid": "JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK"
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_mus_neu_015",
+              "name": "AlternativTitel",
+              "value": [
+                {
+                  "content": "Der Evangelimann / Auswahl (Einheitssachtitel)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_020",
+              "name": "Objekt Bezeichnung",
+              "value": [
+                {
+                  "content": "Schellackplatte",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_050",
+              "name": "Objektbeschreibung",
+              "value": [
+                {
+                  "content": "Interpretation: gesungen von Robert Philipp, Kgl. Hofopernsänger, mit Chor der Königl. Hofoper, Berlin. [Aufnahme: Berlin, Februar 1907]",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_060",
+              "name": "Material/Technik",
+              "value": [
+                {
+                  "content": "1 Schellackplatte : 78 UpM",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_070",
+              "name": "Maße",
+              "value": [
+                {
+                  "content": "Durchmesser: 25 cm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Herstellung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Zonophone Company Name nach Vorlage: International Zonophone Company",
+                  "resource": "http://d-nb.info/gnd/16129948-9",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Zonophone Record",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Kienzl, Wilhelm",
+                  "resource": "http://d-nb.info/gnd/118777149",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Philipp, Robert",
+                  "resource": "http://d-nb.info/gnd/116174234",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "Vorlageform (Art der Zeitangabe): [1907]",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_210",
+              "name": "Bezug (was)",
+              "value": [
+                {
+                  "content": "Oper",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_340",
+              "name": "Klassifikation",
+              "value": [
+                {
+                  "content": "Tonträger (Gattung)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_400",
+              "name": "Standort",
+              "value": [
+                {
+                  "content": "Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_410",
+              "name": "Inventarnummer",
+              "value": [
+                {
+                  "content": "Fon-SNP-B 6250",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_420",
+              "name": "Weitere Nummer(n)",
+              "value": [
+                {
+                  "content": "12088 h (Matrizennummer)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "X-22685 (Katalognummer)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Spottlied des Hans aus \"Evangelimann\": O Zitterbart, o Zitterbart / (Kienzl)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_050",
+              "name": "description",
+              "value": [
+                {
+                  "content": "Interpretation: gesungen von Robert Philipp, Kgl. Hofopernsänger, mit Chor der Königl. Hofoper, Berlin. [Aufnahme: Berlin, Februar 1907]",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Tonträger (Gattung)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Interpretation: gesungen von Robert Philipp, Kgl. Hofopernsänger, mit Chor der Königl. Hofoper, Berlin. [Aufnahme: Berlin, Februar 1907]",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Zonophone Company",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Name nach Vorlage: International Zonophone Company",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Zonophone Record",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Kienzl, Wilhelm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Philipp, Robert",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Zonophone Company",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "International Zonophone Company",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Zonophone Record",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Kienzl, Wilhelm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Philipp, Robert",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "begin_time",
+              "name": "Anfang",
+              "value": [
+                {
+                  "content": "696153",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "end_time",
+              "name": "Ende",
+              "value": [
+                {
+                  "content": "696517",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://rightsstatements.org/vocab/InC/1.0/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_003",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "8214877930552945wTgL",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "Gesamtlieferung: SLUB-Mediathek (AdS) - LIDO",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "67843950356308590RMhn",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "oid1470131600302",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "6.3",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "lido",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://www.lido-schema.org/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "222OD35DLQ2OWKMV3XY3V7IATFPCHAVU",
+      "record": {
+        "ref": "222OD35DLQ2OWKMV3XY3V7IATFPCHAVU",
+        "href": "/items/222OD35DLQ2OWKMV3XY3V7IATFPCHAVU/source/record",
+        "type": "http://www.lido-schema.org/",
+        "id": null
+      }
+    }
+  },
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "0cac41d6-6ce4-4d7b-b2f1-5eed2a14f65a",
+        "name": "Spottlied des Hans aus \"Evangelimann\": O Zitterbart, o Zitterbart / (Kienzl)",
+        "name2": "Urheber*in: Zonophone Company; Zonophone Record; Kienzl, Wilhelm; Philipp, Robert / Rechtewahrnehmung: Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+        "name3": "Digitalisierung: Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+        "kind": "http://rightsstatements.org/vocab/InC/1.0/",
+        "mimetype": "audio/mpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "http://media.slub-dresden.de/fon/snp/b/006250/fon_snp_b_006250_02.mp3",
+        "license_group": "rights_003"
+      },
+      {
+        "ref": "fc533835-9cd9-49fc-ab60-140a5ef48419",
+        "name": "",
+        "name2": null,
+        "name3": null,
+        "kind": "http://rightsstatements.org/vocab/InC/1.0/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "http://media.slub-dresden.de/fon/snp/b/006250/fon_snp_b_006250_02.jpg",
+        "license_group": "rights_003"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

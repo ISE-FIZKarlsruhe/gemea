@@ -1,0 +1,24 @@
+# E1 batch 3, graph/ddbedm. CQ10-0035 "How many churches are located in Bavaria?"
+# Church: AAT 300007466, GND 4030702-5 / 4073436-5 (edm:hasType or dc:type), or the literal 'Kirche'. Bavaria: GeoNames
+# 2951839, GND 4005044-0, TGN 1449682, or a place labelled Bayern, via dcterms:spatial, edm:currentLocation or subject.
+# Event places are left out. Records naming a town in Bavaria without Bayern are not counted.
+# Lookup: e1_cq10_batch_authorities_20261212.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ty { <http://vocab.getty.edu/aat/300007466> <http://d-nb.info/gnd/4030702-5> <https://d-nb.info/gnd/4030702-5> <http://d-nb.info/gnd/4073436-5> <https://d-nb.info/gnd/4073436-5> } ?cho edm:hasType|dc:type ?ty }
+    UNION
+    { ?cho dc:type "Kirche"@ger }
+    { VALUES ?pl { <http://sws.geonames.org/2951839> <https://sws.geonames.org/2951839> <http://www.geonames.org/2951839>
+                   <http://d-nb.info/gnd/4005044-0> <https://d-nb.info/gnd/4005044-0> <http://vocab.getty.edu/tgn/1449682> }
+      VALUES ?pp { dcterms:spatial edm:currentLocation dcterms:subject dc:subject }
+      ?cho ?pp ?pl }
+    UNION
+    { ?pl skos:prefLabel "Bayern" .
+      VALUES ?pp { dcterms:spatial edm:currentLocation dcterms:subject }
+      ?cho ?pp ?pl }
+  }
+}

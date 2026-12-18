@@ -45,3 +45,9 @@ def test_quad_file_error_leaves_no_file(tmp_path: Path) -> None:
         raise RuntimeError("stop")
 
     assert list(tmp_path.iterdir()) == []
+
+
+def test_edm_namespace_and_time_span_iri() -> None:
+    assert nquads.EDM == "http://www.europeana.eu/schemas/edm/"
+    span = nquads.GEMEA + "mocho/7MCO4ZMHAU5WEJOJ3B2IKVLUNAFGDY3L/performance/time-span"
+    assert nquads.iri(span) == f"<{span}>"

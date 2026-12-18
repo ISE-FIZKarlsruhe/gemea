@@ -227,6 +227,61 @@ def test_matched_span_source_is_empty_without_span_sources(index):
     assert row["matched_span_source"] == ""
 
 
+# --- Link kind (playbills by edm:hasType, werklink-D45 follow-up) ---
+
+
+def test_playbill_by_has_type_is_a_performance_link(index):
+    row = link({**FAUST_RECORD, "sector": 1, "has_type": ["Text", "Theaterzettel"]}, index)
+
+    assert row["status"] == "linked"
+    assert row["link_kind"] == "performance"
+
+
+def test_programmzettel_is_a_performance_link_too(index):
+    # cls-D70 second and third amendments
+    assert link({**FAUST_RECORD, "sector": 6, "has_type": ["Programmzettel"]}, index)["link_kind"] == "performance"
+
+
+@pytest.mark.parametrize("label", ["Zettel", "Programmheft", "Handzettel", "Zettelkatalog", "zettel"])
+def test_labels_are_matched_exactly_not_as_substrings(index, label):
+    assert link({**FAUST_RECORD, "sector": 1, "has_type": [label]}, index)["link_kind"] == "manifestation"
+
+
+def test_record_without_a_playbill_has_type_is_a_manifestation_link(index):
+    assert link({**FAUST_RECORD, "sector": 1, "has_type": ["Text", "Monografie"]}, index)["link_kind"] == "manifestation"
+    assert link(FAUST_RECORD, index)["link_kind"] == "manifestation"
+
+
+@pytest.mark.parametrize("sector", [1, 2, None])
+def test_playbill_has_type_is_a_performance_link_in_any_sector(index, sector):
+    # cls-D70 amendment; the sector 2 case is 7MBUHRQRMWAXBPOODIAEO5NFILMKVZ5H (Stella, 1776, htype_021)
+    record = {**FAUST_RECORD, "obj_id": "7MBUHRQRMWAXBPOODIAEO5NFILMKVZ5H", "sector": sector,
+              "has_type": ["Einblattdruck", "Monografie", "Theaterzettel"]}  # fmt: skip
+
+    assert link(record, index)["link_kind"] == "performance"
+
+
+def test_link_kind_is_set_on_rows_that_are_not_linked(index):
+    row = link({"obj_id": "x", "title_spans": [], "sector": 1, "has_type": ["Theaterzettel"]}, index)
+
+    assert row["status"] == "no_title"
+    assert row["link_kind"] == "performance"
+
+
+def test_dates_are_passed_on_as_json_arrays_in_delivery_order(index):
+    record = {**FAUST_RECORD, "dc_issued": ["1832", "um 1830 | 1831"], "dc_date": ['"1808"']}
+    row = link(record, index)
+
+    assert json.loads(row["dc_issued"]) == ["1832", "um 1830 | 1831"]
+    assert json.loads(row["dc_date"]) == ['"1808"']
+
+
+def test_record_without_dates_gets_empty_json_arrays(index):
+    row = link({"obj_id": "x", "title_spans": []}, index)
+
+    assert (row["dc_issued"], row["dc_date"]) == ("[]", "[]")
+
+
 def test_no_top_work_leaves_matched_span_empty(index):
     row = link({"obj_id": "x", "title_spans": ["Unbekannt"], "span_sources": ["isbd_title"]}, index)
 
@@ -266,6 +321,47 @@ def test_shared_columns_equal_the_bikidata_linker(tmp_path, record, decision):
     actual = link(record, index, decision)
 
     assert {c: actual[c] for c in bikidata.OUTPUT_COLUMNS} == expected
+
+
+# --- Creator check ---
+
+
+def test_creator_check_flags_staged_agent_ids_that_are_works(index):
+    record = {
+        "obj_id": "MY4D",
+        "ddb_creators": [
+            {"label": "Neumann, Johann Georg", "uri": f"https://d-nb.info/gnd/{FAUST_1}"},
+            {"label": "Kirchner", "uri": f"http://d-nb.info/gnd/{GOETHE}"},
+            {"label": "Neumann", "uri": f"http://d-nb.info/gnd/{FAUST_1}"},
+        ],
+        "ddb_contributors": [{"label": "x", "uri": f"http://d-nb.info/gnd/{KONZERT}"}, "not a dict", {"label": "y"}],
+    }
+
+    assert local.creator_work_ids(record, index.work_ids) == [("dc_contributor", KONZERT), ("dc_creator", FAUST_1)]
+
+
+def test_creator_check_ignores_persons_corporate_bodies_and_other_uris(index):
+    record = {"obj_id": "r", "ddb_creators": [
+        {"uri": f"http://d-nb.info/gnd/{GOETHE}"},
+        {"uri": f"http://d-nb.info/gnd/{PHILHARMONIKER}"},
+        {"uri": "http://www.deutsche-digitale-bibliothek.de/organization/ABC"},
+        {"uri": ""},
+    ]}  # fmt: skip
+
+    assert local.creator_work_ids(record, index.work_ids) == []
+
+
+def test_creator_check_knows_works_without_a_name(tmp_path):
+    index = local.load_index(write_tables(tmp_path / "gnd", names={**NAMES, "9999999-9": [""]}))
+
+    assert "9999999-9" in index.work_ids
+    assert "9999999-9" not in index.name_work
+
+
+def test_creator_check_does_not_change_the_link(index):
+    record = {**FAUST_RECORD, "ddb_creators": [*FAUST_RECORD["ddb_creators"], {"uri": f"http://d-nb.info/gnd/{FAUST_1}"}]}
+
+    assert link(record, index) == link(FAUST_RECORD, index)
 
 
 # --- Through main() ---
@@ -547,3 +643,52 @@ def test_main_records_the_given_run_id_and_stops_on_another(tmp_path, cli, capsy
     assert cli("--restart", "--run-id", "20261111T000000Z") == 0
     assert json.loads((tmp_path / "links.csv.parts" / "run-id.json").read_text(encoding="utf-8"))["run_id"] == "20261111T000000Z"
 
+
+
+def test_main_writes_the_creator_check_and_its_counts(tmp_path, cli):
+    flagged = {"obj_id": "w1", "title_spans": [], "ddb_creators": [
+        {"uri": f"http://d-nb.info/gnd/{FAUST_1}"}, {"uri": f"http://d-nb.info/gnd/{FAUST_2}"},
+    ]}  # fmt: skip
+    contributor = {"obj_id": "w2", "title_spans": [], "ddb_contributors": [{"uri": f"http://d-nb.info/gnd/{GLOCKE}"}]}
+    write_jsonl(tmp_path / "spans.jsonl", [FAUST_RECORD, flagged, contributor])
+
+    assert cli() == 0
+
+    assert read_csv(tmp_path / "links_creator_is_work.csv") == [
+        {"obj_id": "w1", "field": "dc_creator", "gnd_id": FAUST_1},
+        {"obj_id": "w1", "field": "dc_creator", "gnd_id": FAUST_2},
+        {"obj_id": "w2", "field": "dc_contributor", "gnd_id": GLOCKE},
+    ]
+    state = json.loads((tmp_path / "links.csv.parts" / "run.json").read_text(encoding="utf-8"))
+    assert state["output"]["creator_is_work"] == {"records": 2, "values": 3}
+
+
+def test_main_without_flagged_creators_writes_only_the_header(tmp_path, cli):
+    write_jsonl(tmp_path / "spans.jsonl", [FAUST_RECORD])
+
+    cli()
+
+    assert (tmp_path / "links_creator_is_work.csv").read_text(encoding="utf-8") == "obj_id,field,gnd_id\n"
+    state = json.loads((tmp_path / "links.csv.parts" / "run.json").read_text(encoding="utf-8"))
+    assert state["output"]["creator_is_work"] == {"records": 0, "values": 0}
+
+
+def test_main_creator_check_follows_limit(tmp_path, cli):
+    records = [{"obj_id": f"w{i}", "ddb_creators": [{"uri": f"http://d-nb.info/gnd/{FAUST_1}"}]} for i in range(3)]
+    write_jsonl(tmp_path / "spans.jsonl", records)
+
+    cli("--limit", "2")
+
+    assert [r["obj_id"] for r in read_csv(tmp_path / "links_creator_is_work.csv")] == ["w0", "w1"]
+
+
+def test_main_restart_rewrites_the_creator_check(tmp_path, cli):
+    write_jsonl(tmp_path / "spans.jsonl", [{"obj_id": "w1", "ddb_creators": [{"uri": f"http://d-nb.info/gnd/{FAUST_1}"}]}])
+    cli()
+    first = (tmp_path / "links_creator_is_work.csv").read_text(encoding="utf-8")
+    write_jsonl(tmp_path / "spans.jsonl", [{"obj_id": "w1"}])
+
+    assert cli("--restart") == 0
+
+    assert first.count("\n") == 2
+    assert read_csv(tmp_path / "links_creator_is_work.csv") == []

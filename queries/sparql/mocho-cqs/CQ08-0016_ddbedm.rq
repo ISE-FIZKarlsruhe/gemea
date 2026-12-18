@@ -1,0 +1,11 @@
+# E1 batch 2, graph/ddbedm. CQ08-0016 "How many objects were provided by museums and who are these providers?"
+# ddbkg CQ16 filtered providers by dcterms:type sparte006 (and never used its ?type). graph/ddbedm holds no
+# organization nodes and no sector, so museums
+# cannot be selected. The query answers the second half for all providers: records per edm:dataProvider.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?provider (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    ?agg edm:dataProvider ?provider ; edm:aggregatedCHO ?cho .
+  }
+} GROUP BY ?provider ORDER BY DESC(?records) LIMIT 50

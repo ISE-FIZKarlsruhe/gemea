@@ -1,0 +1,13 @@
+# E1 batch 3, graph/ddbedm. CQ10-0016 "Which controlled term gives the object type of object X?"
+# Object X picked from the data: the first Museum record typed AAT 300041620 Musikinstrument
+# (e1_cq10_batch_authorities_20261212.csv, example record 6/22IHPHQJF3RXWKOP3KJ4Z2FMX5UDVMVD). Its type values, IRI or literal, with labels.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?p ?type ?label WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?p { edm:hasType dc:type }
+    <http://www.deutsche-digitale-bibliothek.de/item/22IHPHQJF3RXWKOP3KJ4Z2FMX5UDVMVD> ?p ?type .
+    OPTIONAL { ?type skos:prefLabel ?label }
+  }
+}

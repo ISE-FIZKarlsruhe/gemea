@@ -17,8 +17,8 @@ Usage:
     python scripts/gen_htype_doco_mapping.py \\
         --htypes   data/htype.csv \\
         --doco     data/schemas/doco.owl \\
-        --out-csv  ~/Documents/claude/mocho/output/mapping_htype_doco.csv \\
-        --out-json ~/Documents/claude/mocho/output/mapping_htype_doco.json \\
+        --out-csv  output/mapping_htype_doco.csv \\
+        --out-json output/mapping_htype_doco.json \\
         --hf-cache data/hf-cache
 
 Inputs:
@@ -53,8 +53,8 @@ os.environ["HF_DATASETS_OFFLINE"]  = "1"
 # Argument parsing
 # ---------------------------------------------------------------------------
 
-WORKING_DIR  = Path.home() / "Documents/claude/goethe-faust"
-DEFAULT_OUT  = Path.home() / "Documents/claude/mocho/output"
+WORKING_DIR  = Path(__file__).resolve().parent.parent   # the goethe-faust folder
+DEFAULT_OUT  = WORKING_DIR / "output"
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__)

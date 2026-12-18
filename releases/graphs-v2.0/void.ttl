@@ -1,0 +1,2081 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#release> a void:Dataset, dcat:Dataset ;
+    dcterms:title "GEMEA graphs v2.0 (DDB full corpus, MOCHO v2.0)"@en ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <https://www.deutsche-digitale-bibliothek.de/> ;
+    dcterms:conformsTo <https://w3id.org/mocho/releases/2.0/mocho.owl> ;
+    void:vocabulary <https://w3id.org/mocho#> ;
+    void:triples 2032122833 ;
+    dcterms:hasVersion "859b083" ;
+    dcterms:publisher <https://www.fiz-karlsruhe.de/> ;
+    dcat:landingPage <https://w3id.org/gemea/> ;
+    void:sparqlEndpoint <https://gemea.ise.fiz-karlsruhe.de/sparql> ;
+    dcterms:description "Triple counts are distinct triples served by the SPARQL endpoint on 2026-12-17, after the patches, distinct across all graphs (the run graphs repeat graph/work); the nq/ files hold the lines written by the transform, which include duplicates."@en ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/ontology/ontology-ddbedm-1.0.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/ontology/ontology-mocho-2.0.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/prov-shared.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1039440.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1169370.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-129930.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1299300.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1429230.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1559160.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1689090.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1819020.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1948950.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2078880.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2208810.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2338740.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2468670.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-259860.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2598600.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2728530.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2858460.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2988390.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-3118320.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-3248250.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-3378180.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-3508110.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-389790.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-519720.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-649650.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-779580.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-909510.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-10611584.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-11274808.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-11938032.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-12601256.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-1326448.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-13264480.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-13927704.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-14590928.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-15254152.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-15917376.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-16580600.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-17243824.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-17907048.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-1989672.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-2652896.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-3316120.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-3979344.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-4642568.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-5305792.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-5969016.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-663224.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-6632240.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-7295464.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-7958688.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-8621912.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-9285136.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-9948360.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-11940.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-14925.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-17910.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-20895.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-23880.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-26865.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-2985.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-29850.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-32835.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-35820.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-38805.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-41790.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-44775.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-47760.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-50745.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-53730.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-56715.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-5970.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-59700.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-62685.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-65670.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-68655.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-71640.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-74625.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-77610.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-80595.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-8955.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1008159.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1051992.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1095825.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1139658.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1183491.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-131499.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-175332.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-219165.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-262998.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-306831.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-350664.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-394497.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-43833.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-438330.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-482163.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-525996.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-569829.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-613662.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-657495.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-701328.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-745161.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-788994.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-832827.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-87666.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-876660.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-920493.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-964326.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1028480.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1092760.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1157040.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1221320.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-128560.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1285600.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1349880.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1414160.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1478440.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1542720.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1607000.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1671280.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1735560.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-192840.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-257120.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-321400.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-385680.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-449960.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-514240.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-578520.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-64280.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-642800.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-707080.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-771360.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-835640.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-899920.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-964200.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1058876.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1134510.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1210144.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1285778.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1361412.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1437046.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-151268.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1512680.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1588314.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1663948.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1739582.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1815216.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1890850.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1966484.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-2042118.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-226902.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-302536.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-378170.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-453804.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-529438.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-605072.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-680706.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-75634.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-756340.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-831974.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-907608.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-983242.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-12844.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-16055.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-19266.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-22477.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-25688.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-28899.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-3211.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-32110.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-35321.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-38532.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-41743.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-44954.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-48165.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-51376.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-54587.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-57798.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-61009.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-6422.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-64220.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-67431.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-70642.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-73853.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-77064.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-80275.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-83486.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-86697.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-9633.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/patches/gnd-work-links-20261217.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/patches/gnd-work-links-prov-20261217.nq> ;
+    void:dataDump <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/patches/mocho-hascreator-20261217.nq> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/lang-title> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/ontology/ddbedm> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/ontology/mocho> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/prov> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/work> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/work/20261217T110820Z/model-span> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/work/20261217T110820Z/rule-span> ;
+    dcat:distribution <#nq/ontology/ontology-ddbedm-1.0.nq> ;
+    dcat:distribution <#nq/ontology/ontology-mocho-2.0.nq> ;
+    dcat:distribution <#nq/prov-shared.nq> ;
+    dcat:distribution <#nq/s1-1039440.nq> ;
+    dcat:distribution <#nq/s1-1169370.nq> ;
+    dcat:distribution <#nq/s1-129930.nq> ;
+    dcat:distribution <#nq/s1-1299300.nq> ;
+    dcat:distribution <#nq/s1-1429230.nq> ;
+    dcat:distribution <#nq/s1-1559160.nq> ;
+    dcat:distribution <#nq/s1-1689090.nq> ;
+    dcat:distribution <#nq/s1-1819020.nq> ;
+    dcat:distribution <#nq/s1-1948950.nq> ;
+    dcat:distribution <#nq/s1-2078880.nq> ;
+    dcat:distribution <#nq/s1-2208810.nq> ;
+    dcat:distribution <#nq/s1-2338740.nq> ;
+    dcat:distribution <#nq/s1-2468670.nq> ;
+    dcat:distribution <#nq/s1-259860.nq> ;
+    dcat:distribution <#nq/s1-2598600.nq> ;
+    dcat:distribution <#nq/s1-2728530.nq> ;
+    dcat:distribution <#nq/s1-2858460.nq> ;
+    dcat:distribution <#nq/s1-2988390.nq> ;
+    dcat:distribution <#nq/s1-3118320.nq> ;
+    dcat:distribution <#nq/s1-3248250.nq> ;
+    dcat:distribution <#nq/s1-3378180.nq> ;
+    dcat:distribution <#nq/s1-3508110.nq> ;
+    dcat:distribution <#nq/s1-389790.nq> ;
+    dcat:distribution <#nq/s1-519720.nq> ;
+    dcat:distribution <#nq/s1-649650.nq> ;
+    dcat:distribution <#nq/s1-779580.nq> ;
+    dcat:distribution <#nq/s1-909510.nq> ;
+    dcat:distribution <#nq/s1.nq> ;
+    dcat:distribution <#nq/s2-10611584.nq> ;
+    dcat:distribution <#nq/s2-11274808.nq> ;
+    dcat:distribution <#nq/s2-11938032.nq> ;
+    dcat:distribution <#nq/s2-12601256.nq> ;
+    dcat:distribution <#nq/s2-1326448.nq> ;
+    dcat:distribution <#nq/s2-13264480.nq> ;
+    dcat:distribution <#nq/s2-13927704.nq> ;
+    dcat:distribution <#nq/s2-14590928.nq> ;
+    dcat:distribution <#nq/s2-15254152.nq> ;
+    dcat:distribution <#nq/s2-15917376.nq> ;
+    dcat:distribution <#nq/s2-16580600.nq> ;
+    dcat:distribution <#nq/s2-17243824.nq> ;
+    dcat:distribution <#nq/s2-17907048.nq> ;
+    dcat:distribution <#nq/s2-1989672.nq> ;
+    dcat:distribution <#nq/s2-2652896.nq> ;
+    dcat:distribution <#nq/s2-3316120.nq> ;
+    dcat:distribution <#nq/s2-3979344.nq> ;
+    dcat:distribution <#nq/s2-4642568.nq> ;
+    dcat:distribution <#nq/s2-5305792.nq> ;
+    dcat:distribution <#nq/s2-5969016.nq> ;
+    dcat:distribution <#nq/s2-663224.nq> ;
+    dcat:distribution <#nq/s2-6632240.nq> ;
+    dcat:distribution <#nq/s2-7295464.nq> ;
+    dcat:distribution <#nq/s2-7958688.nq> ;
+    dcat:distribution <#nq/s2-8621912.nq> ;
+    dcat:distribution <#nq/s2-9285136.nq> ;
+    dcat:distribution <#nq/s2-9948360.nq> ;
+    dcat:distribution <#nq/s2.nq> ;
+    dcat:distribution <#nq/s3-11940.nq> ;
+    dcat:distribution <#nq/s3-14925.nq> ;
+    dcat:distribution <#nq/s3-17910.nq> ;
+    dcat:distribution <#nq/s3-20895.nq> ;
+    dcat:distribution <#nq/s3-23880.nq> ;
+    dcat:distribution <#nq/s3-26865.nq> ;
+    dcat:distribution <#nq/s3-2985.nq> ;
+    dcat:distribution <#nq/s3-29850.nq> ;
+    dcat:distribution <#nq/s3-32835.nq> ;
+    dcat:distribution <#nq/s3-35820.nq> ;
+    dcat:distribution <#nq/s3-38805.nq> ;
+    dcat:distribution <#nq/s3-41790.nq> ;
+    dcat:distribution <#nq/s3-44775.nq> ;
+    dcat:distribution <#nq/s3-47760.nq> ;
+    dcat:distribution <#nq/s3-50745.nq> ;
+    dcat:distribution <#nq/s3-53730.nq> ;
+    dcat:distribution <#nq/s3-56715.nq> ;
+    dcat:distribution <#nq/s3-5970.nq> ;
+    dcat:distribution <#nq/s3-59700.nq> ;
+    dcat:distribution <#nq/s3-62685.nq> ;
+    dcat:distribution <#nq/s3-65670.nq> ;
+    dcat:distribution <#nq/s3-68655.nq> ;
+    dcat:distribution <#nq/s3-71640.nq> ;
+    dcat:distribution <#nq/s3-74625.nq> ;
+    dcat:distribution <#nq/s3-77610.nq> ;
+    dcat:distribution <#nq/s3-80595.nq> ;
+    dcat:distribution <#nq/s3-8955.nq> ;
+    dcat:distribution <#nq/s3.nq> ;
+    dcat:distribution <#nq/s4-1008159.nq> ;
+    dcat:distribution <#nq/s4-1051992.nq> ;
+    dcat:distribution <#nq/s4-1095825.nq> ;
+    dcat:distribution <#nq/s4-1139658.nq> ;
+    dcat:distribution <#nq/s4-1183491.nq> ;
+    dcat:distribution <#nq/s4-131499.nq> ;
+    dcat:distribution <#nq/s4-175332.nq> ;
+    dcat:distribution <#nq/s4-219165.nq> ;
+    dcat:distribution <#nq/s4-262998.nq> ;
+    dcat:distribution <#nq/s4-306831.nq> ;
+    dcat:distribution <#nq/s4-350664.nq> ;
+    dcat:distribution <#nq/s4-394497.nq> ;
+    dcat:distribution <#nq/s4-43833.nq> ;
+    dcat:distribution <#nq/s4-438330.nq> ;
+    dcat:distribution <#nq/s4-482163.nq> ;
+    dcat:distribution <#nq/s4-525996.nq> ;
+    dcat:distribution <#nq/s4-569829.nq> ;
+    dcat:distribution <#nq/s4-613662.nq> ;
+    dcat:distribution <#nq/s4-657495.nq> ;
+    dcat:distribution <#nq/s4-701328.nq> ;
+    dcat:distribution <#nq/s4-745161.nq> ;
+    dcat:distribution <#nq/s4-788994.nq> ;
+    dcat:distribution <#nq/s4-832827.nq> ;
+    dcat:distribution <#nq/s4-87666.nq> ;
+    dcat:distribution <#nq/s4-876660.nq> ;
+    dcat:distribution <#nq/s4-920493.nq> ;
+    dcat:distribution <#nq/s4-964326.nq> ;
+    dcat:distribution <#nq/s4.nq> ;
+    dcat:distribution <#nq/s5-1028480.nq> ;
+    dcat:distribution <#nq/s5-1092760.nq> ;
+    dcat:distribution <#nq/s5-1157040.nq> ;
+    dcat:distribution <#nq/s5-1221320.nq> ;
+    dcat:distribution <#nq/s5-128560.nq> ;
+    dcat:distribution <#nq/s5-1285600.nq> ;
+    dcat:distribution <#nq/s5-1349880.nq> ;
+    dcat:distribution <#nq/s5-1414160.nq> ;
+    dcat:distribution <#nq/s5-1478440.nq> ;
+    dcat:distribution <#nq/s5-1542720.nq> ;
+    dcat:distribution <#nq/s5-1607000.nq> ;
+    dcat:distribution <#nq/s5-1671280.nq> ;
+    dcat:distribution <#nq/s5-1735560.nq> ;
+    dcat:distribution <#nq/s5-192840.nq> ;
+    dcat:distribution <#nq/s5-257120.nq> ;
+    dcat:distribution <#nq/s5-321400.nq> ;
+    dcat:distribution <#nq/s5-385680.nq> ;
+    dcat:distribution <#nq/s5-449960.nq> ;
+    dcat:distribution <#nq/s5-514240.nq> ;
+    dcat:distribution <#nq/s5-578520.nq> ;
+    dcat:distribution <#nq/s5-64280.nq> ;
+    dcat:distribution <#nq/s5-642800.nq> ;
+    dcat:distribution <#nq/s5-707080.nq> ;
+    dcat:distribution <#nq/s5-771360.nq> ;
+    dcat:distribution <#nq/s5-835640.nq> ;
+    dcat:distribution <#nq/s5-899920.nq> ;
+    dcat:distribution <#nq/s5-964200.nq> ;
+    dcat:distribution <#nq/s5.nq> ;
+    dcat:distribution <#nq/s6-1058876.nq> ;
+    dcat:distribution <#nq/s6-1134510.nq> ;
+    dcat:distribution <#nq/s6-1210144.nq> ;
+    dcat:distribution <#nq/s6-1285778.nq> ;
+    dcat:distribution <#nq/s6-1361412.nq> ;
+    dcat:distribution <#nq/s6-1437046.nq> ;
+    dcat:distribution <#nq/s6-151268.nq> ;
+    dcat:distribution <#nq/s6-1512680.nq> ;
+    dcat:distribution <#nq/s6-1588314.nq> ;
+    dcat:distribution <#nq/s6-1663948.nq> ;
+    dcat:distribution <#nq/s6-1739582.nq> ;
+    dcat:distribution <#nq/s6-1815216.nq> ;
+    dcat:distribution <#nq/s6-1890850.nq> ;
+    dcat:distribution <#nq/s6-1966484.nq> ;
+    dcat:distribution <#nq/s6-2042118.nq> ;
+    dcat:distribution <#nq/s6-226902.nq> ;
+    dcat:distribution <#nq/s6-302536.nq> ;
+    dcat:distribution <#nq/s6-378170.nq> ;
+    dcat:distribution <#nq/s6-453804.nq> ;
+    dcat:distribution <#nq/s6-529438.nq> ;
+    dcat:distribution <#nq/s6-605072.nq> ;
+    dcat:distribution <#nq/s6-680706.nq> ;
+    dcat:distribution <#nq/s6-75634.nq> ;
+    dcat:distribution <#nq/s6-756340.nq> ;
+    dcat:distribution <#nq/s6-831974.nq> ;
+    dcat:distribution <#nq/s6-907608.nq> ;
+    dcat:distribution <#nq/s6-983242.nq> ;
+    dcat:distribution <#nq/s6.nq> ;
+    dcat:distribution <#nq/s7-12844.nq> ;
+    dcat:distribution <#nq/s7-16055.nq> ;
+    dcat:distribution <#nq/s7-19266.nq> ;
+    dcat:distribution <#nq/s7-22477.nq> ;
+    dcat:distribution <#nq/s7-25688.nq> ;
+    dcat:distribution <#nq/s7-28899.nq> ;
+    dcat:distribution <#nq/s7-3211.nq> ;
+    dcat:distribution <#nq/s7-32110.nq> ;
+    dcat:distribution <#nq/s7-35321.nq> ;
+    dcat:distribution <#nq/s7-38532.nq> ;
+    dcat:distribution <#nq/s7-41743.nq> ;
+    dcat:distribution <#nq/s7-44954.nq> ;
+    dcat:distribution <#nq/s7-48165.nq> ;
+    dcat:distribution <#nq/s7-51376.nq> ;
+    dcat:distribution <#nq/s7-54587.nq> ;
+    dcat:distribution <#nq/s7-57798.nq> ;
+    dcat:distribution <#nq/s7-61009.nq> ;
+    dcat:distribution <#nq/s7-6422.nq> ;
+    dcat:distribution <#nq/s7-64220.nq> ;
+    dcat:distribution <#nq/s7-67431.nq> ;
+    dcat:distribution <#nq/s7-70642.nq> ;
+    dcat:distribution <#nq/s7-73853.nq> ;
+    dcat:distribution <#nq/s7-77064.nq> ;
+    dcat:distribution <#nq/s7-80275.nq> ;
+    dcat:distribution <#nq/s7-83486.nq> ;
+    dcat:distribution <#nq/s7-86697.nq> ;
+    dcat:distribution <#nq/s7-9633.nq> ;
+    dcat:distribution <#nq/s7.nq> ;
+    dcat:distribution <#patches/gnd-work-links-20261217.nq> ;
+    dcat:distribution <#patches/gnd-work-links-prov-20261217.nq> ;
+    dcat:distribution <#patches/mocho-hascreator-20261217.nq> .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> a void:Dataset ;
+    void:triples 1120028312 .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/lang-title> a void:Dataset ;
+    void:triples 131 ;
+    dcterms:description "Written by the transform: one dcterms:language link per record to the ISO 639-2 code of a well-formed language tag on its literals."@en .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/mocho> a void:Dataset ;
+    void:triples 644103454 ;
+    dcterms:description "Includes the mocho:hasCreator patch (patches/mocho-hascreator-20261217.nq)."@en .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/ontology/ddbedm> a void:Dataset ;
+    void:triples 755 .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/ontology/mocho> a void:Dataset ;
+    void:triples 39606 .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/prov> a void:Dataset ;
+    void:triples 267750082 ;
+    dcterms:description "Includes the shared provenance (nq/prov-shared.nq) and the Werk-link provenance patch (patches/gnd-work-links-prov-20261217.nq)."@en .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/work> a void:Dataset ;
+    void:triples 200732 ;
+    dcterms:description "Loaded into the endpoint as a patch (patches/gnd-work-links-20261217.nq); not part of the nq/ dump."@en .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/work/20261217T110820Z/model-span> a void:Dataset ;
+    void:triples 19404 ;
+    dcterms:description "Loaded into the endpoint as a patch (patches/gnd-work-links-20261217.nq); not part of the nq/ dump."@en .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/work/20261217T110820Z/rule-span> a void:Dataset ;
+    void:triples 186659 ;
+    dcterms:description "Loaded into the endpoint as a patch (patches/gnd-work-links-20261217.nq); not part of the nq/ dump."@en .
+
+<#nq/ontology/ontology-ddbedm-1.0.nq> a dcat:Distribution ;
+    dcterms:title "nq/ontology/ontology-ddbedm-1.0.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/ontology/ontology-ddbedm-1.0.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "42e8fcdceeba87a52741ccddcbc9ead96ef6a8bed1477ab2a128cb4004fd3ef4"^^xsd:hexBinary ] .
+
+<#nq/ontology/ontology-mocho-2.0.nq> a dcat:Distribution ;
+    dcterms:title "nq/ontology/ontology-mocho-2.0.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/ontology/ontology-mocho-2.0.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "113028a1d981a6f8b27087749406186a4b0dcebfc9e591c46acf2fb0cc793ae0"^^xsd:hexBinary ] .
+
+<#nq/prov-shared.nq> a dcat:Distribution ;
+    dcterms:title "nq/prov-shared.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/prov-shared.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "1385088a281a13ed3f33ddfde3af257dbe303feddf1d395d9349adc8de54f282"^^xsd:hexBinary ] .
+
+<#nq/s1-1039440.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-1039440.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1039440.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "dae3141c54232e79751e634809ee1f9110d6c27a9d8002234e1372cff170f879"^^xsd:hexBinary ] .
+
+<#nq/s1-1169370.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-1169370.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1169370.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "7fa9b149e19fe373fbbad832888f9b6f64847347d9c05929d364ce4e5397eca5"^^xsd:hexBinary ] .
+
+<#nq/s1-129930.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-129930.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-129930.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "3c4c25a1ed66e80f043e19f71fe99301b6de9bd9bee33a7df7348faac1bda9fa"^^xsd:hexBinary ] .
+
+<#nq/s1-1299300.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-1299300.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1299300.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0fdc465fb7c9fff4c9ff8037ad22d4bba0339572b7c6b2464efe8f18f6f54d03"^^xsd:hexBinary ] .
+
+<#nq/s1-1429230.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-1429230.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1429230.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "95acb2cde59dfa3c627a22c6addf4da243982ff934da690356875dcafed73224"^^xsd:hexBinary ] .
+
+<#nq/s1-1559160.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-1559160.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1559160.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "03dd65bc0d2b6d181397c55acfd05168c8a484bb33a7d421d3c6d8bd039a7e2e"^^xsd:hexBinary ] .
+
+<#nq/s1-1689090.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-1689090.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1689090.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "d23d5713e2c82759b189c2815a975948cb92473679a2de4583b4d11f8ef96dd0"^^xsd:hexBinary ] .
+
+<#nq/s1-1819020.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-1819020.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1819020.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0350d77feed341c118036e648fbc8fc42c112ad12c4fff85a63def5685945644"^^xsd:hexBinary ] .
+
+<#nq/s1-1948950.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-1948950.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-1948950.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "6bcb36cbb75dfb49da71f47e56d6ce8d220ecb4f463544c45869ba612400cf07"^^xsd:hexBinary ] .
+
+<#nq/s1-2078880.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-2078880.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2078880.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "07eb09615c350bb7085b14f573d149e5a4f626d22c5a8f224b37dfa32a082861"^^xsd:hexBinary ] .
+
+<#nq/s1-2208810.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-2208810.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2208810.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "6cf165fc61c3f1e54c618aec61e061977b908c87065f238100d48fc1cdc965c2"^^xsd:hexBinary ] .
+
+<#nq/s1-2338740.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-2338740.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2338740.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "823ae02429d8e0c0c50b1038073997c3ffcd4a85e023ed5db5f565a3544c9dee"^^xsd:hexBinary ] .
+
+<#nq/s1-2468670.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-2468670.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2468670.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "96465fd734e859a63c8625cb4c679c71ae4955748d324ed75b150bc5bab29294"^^xsd:hexBinary ] .
+
+<#nq/s1-259860.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-259860.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-259860.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "7d2f6f578abb1d72b25053d1ba5f36e4cc8b6add52a007f28cf36e530d25d2fe"^^xsd:hexBinary ] .
+
+<#nq/s1-2598600.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-2598600.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2598600.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "83f882f2a7e4662288fd0c3b48c3c485d3251da2fbe9771ef9783b4bac50eaaa"^^xsd:hexBinary ] .
+
+<#nq/s1-2728530.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-2728530.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2728530.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "62c69299c260a224fb72a6f5e4a27b950d1d189f553bf40b7c1811405ab42185"^^xsd:hexBinary ] .
+
+<#nq/s1-2858460.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-2858460.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2858460.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "b2064b964713bacb252e8d9d6e64028850710b8a15f878aeb8f9f8030344d685"^^xsd:hexBinary ] .
+
+<#nq/s1-2988390.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-2988390.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-2988390.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "45b0b516ea521f74290b01e536add8d6da523a43a70bcf5786ee4abcd3be78c3"^^xsd:hexBinary ] .
+
+<#nq/s1-3118320.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-3118320.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-3118320.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ce2ddc4c569f243fe137178606f5582d269b678783f180a55aadb7bad3eec304"^^xsd:hexBinary ] .
+
+<#nq/s1-3248250.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-3248250.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-3248250.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "553d6bccc4a12fdf600dc3436f69ff2b3b3d6df04f257fc48b195e242b130707"^^xsd:hexBinary ] .
+
+<#nq/s1-3378180.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-3378180.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-3378180.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ffdb31cc50b78a233dcb2f8ce3ce1cf8cf845bdc5736ce461fddb51673c66663"^^xsd:hexBinary ] .
+
+<#nq/s1-3508110.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-3508110.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-3508110.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "1d9b48da9bca4b89ee43271961d25a5762101a08add86c1c7a9044438b27aa1a"^^xsd:hexBinary ] .
+
+<#nq/s1-389790.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-389790.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-389790.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "2017cbd21fd759520ceef16348fd67fd9d2fa6a253f78c9a173582f5680e0e63"^^xsd:hexBinary ] .
+
+<#nq/s1-519720.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-519720.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-519720.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "7a2e5619e6932b49bf84ca95b7af09fff845f44a554c42822d35dd1ce363c2f0"^^xsd:hexBinary ] .
+
+<#nq/s1-649650.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-649650.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-649650.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "57641ef3d0c280d3b86ab817df2389f4ef98a11bea2eec91d2c2db867b595786"^^xsd:hexBinary ] .
+
+<#nq/s1-779580.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-779580.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-779580.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ea51646986e84bab5b1d6b06e84b3c50d3c9b41b561bb3ba28224058fdfce648"^^xsd:hexBinary ] .
+
+<#nq/s1-909510.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1-909510.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1-909510.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "a246c61211dc92ad9fba57b245ad30f583ca9a670f92c208defaa298fe0ae216"^^xsd:hexBinary ] .
+
+<#nq/s1.nq> a dcat:Distribution ;
+    dcterms:title "nq/s1.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s1.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "a39ec2466c01001d8398135b5786bb78428c2b7dc39aed8c2c91d7e82ce671a7"^^xsd:hexBinary ] .
+
+<#nq/s2-10611584.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-10611584.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-10611584.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "21798c4e83a68f24b93190b2d738945a98c72c328b1427269afa16f80bb43ff5"^^xsd:hexBinary ] .
+
+<#nq/s2-11274808.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-11274808.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-11274808.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "d859dd0001315782e3fc8cf15b92ea42be3b2f867b3e970404b537d56988cafa"^^xsd:hexBinary ] .
+
+<#nq/s2-11938032.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-11938032.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-11938032.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e56c6db6de2096a8669f55f3080a46fb28f24e783543c401c39717576cd48102"^^xsd:hexBinary ] .
+
+<#nq/s2-12601256.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-12601256.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-12601256.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "cd6a52ba4791b30b322f708f601161b4d49d7eeb58256ffff2e44894d80ccbe4"^^xsd:hexBinary ] .
+
+<#nq/s2-1326448.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-1326448.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-1326448.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "7182fdf5dd0df490cfcb25949c155a15d1d0f18296489655df632b5748c251f2"^^xsd:hexBinary ] .
+
+<#nq/s2-13264480.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-13264480.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-13264480.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "4046a618977f798e97adfe4d928ceeb9314f3050df1f41493bd6e9cb49be8b60"^^xsd:hexBinary ] .
+
+<#nq/s2-13927704.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-13927704.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-13927704.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "a590fde7bdc9f9cc47e05da74323961b4cbd1d577737d9da17865e079f5a63f8"^^xsd:hexBinary ] .
+
+<#nq/s2-14590928.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-14590928.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-14590928.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "551a6d3cb89076d3ceb96e6b8bb444f5402bad61373eb0183daf43e5b318b2ad"^^xsd:hexBinary ] .
+
+<#nq/s2-15254152.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-15254152.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-15254152.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "8084aa0906b7494f2409b183021255dc4dabadb65417462f4d9b3eb23ed929f0"^^xsd:hexBinary ] .
+
+<#nq/s2-15917376.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-15917376.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-15917376.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "35d031bd66f22824cff41bb9a5bc7373170cd96433c720377924c548a4011198"^^xsd:hexBinary ] .
+
+<#nq/s2-16580600.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-16580600.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-16580600.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "d0de4e654f293767a88aeaf96084fa6e26ef7033a2f28e372344204fef9b2130"^^xsd:hexBinary ] .
+
+<#nq/s2-17243824.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-17243824.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-17243824.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "275a453d00c456b60b1479541ef13fe40cdec6d1353ab3f2c1c2f9baa3808a57"^^xsd:hexBinary ] .
+
+<#nq/s2-17907048.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-17907048.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-17907048.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "9723f27278e28a3052fa81c133b74e173b126bdf6a4fa6dd23dd9158b15e5629"^^xsd:hexBinary ] .
+
+<#nq/s2-1989672.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-1989672.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-1989672.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "fd156d91c6bf322ba4d838f40524a8345e38b94aa0b05745b267b19a3a4430e1"^^xsd:hexBinary ] .
+
+<#nq/s2-2652896.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-2652896.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-2652896.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "c3aa79f9ed8f2fdeef9ee6da37813262344f180590037b232f5b8491bc7801d0"^^xsd:hexBinary ] .
+
+<#nq/s2-3316120.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-3316120.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-3316120.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "f723a4405d2451e67c88e4fef4a5bfa18b0495ce0bb6971e7e2b8bf7bd88b2c4"^^xsd:hexBinary ] .
+
+<#nq/s2-3979344.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-3979344.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-3979344.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "739d5693a71f0109c593636ba151ca2b67ce212cecb67d5797d5b16653afcb44"^^xsd:hexBinary ] .
+
+<#nq/s2-4642568.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-4642568.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-4642568.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0b6e91ab16f0e994e9cbf94f6b441acea98f39ba8334c2fd608951661442a542"^^xsd:hexBinary ] .
+
+<#nq/s2-5305792.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-5305792.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-5305792.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "eae0f027041f2b2fb6bc6c71a89e322608b2e52598ce4f5992d41abe17e05932"^^xsd:hexBinary ] .
+
+<#nq/s2-5969016.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-5969016.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-5969016.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "7295d77c84d00999752b3a727bcb086fabd7ed7b8ab7a75c69f96243efc12fd8"^^xsd:hexBinary ] .
+
+<#nq/s2-663224.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-663224.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-663224.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "a2bc08943d7cefbc33aa433405264e91369c16a9baa46379f7ac2c296c022a1b"^^xsd:hexBinary ] .
+
+<#nq/s2-6632240.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-6632240.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-6632240.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "4357b0425fae358cdcaaab64e43c327b8bffee303177a077158fa91b2c690793"^^xsd:hexBinary ] .
+
+<#nq/s2-7295464.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-7295464.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-7295464.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "59a03bda7c4a3bea8886f144012abaaa0bc7c56109f2719aca80d8743934d71a"^^xsd:hexBinary ] .
+
+<#nq/s2-7958688.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-7958688.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-7958688.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "9874532973c00f8e7dd1f3dec0629494d92dd3b137e251f273e7049f9b27529e"^^xsd:hexBinary ] .
+
+<#nq/s2-8621912.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-8621912.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-8621912.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "2eac8819456d3ee4b69c8346e63f454e821074d1f23c220778b3c7a019445f7b"^^xsd:hexBinary ] .
+
+<#nq/s2-9285136.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-9285136.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-9285136.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "52f397c03aa27368e2bd8ccb27bca0ac9ae6dc937baa205c89a64ca8f5dd170b"^^xsd:hexBinary ] .
+
+<#nq/s2-9948360.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2-9948360.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2-9948360.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ba4c7b44611e3648ffede9435fb7f7167b3b63e4d658d0f9c0c781994bdcc2b2"^^xsd:hexBinary ] .
+
+<#nq/s2.nq> a dcat:Distribution ;
+    dcterms:title "nq/s2.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s2.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "46ba4d2ceea1161938b34a3f367bb2516b860ec444d81e97d574734fc61ea20e"^^xsd:hexBinary ] .
+
+<#nq/s3-11940.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-11940.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-11940.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "429019bec03530c34684a7b8c1c561e7d56383ff6d8c6d4def472a14657faea3"^^xsd:hexBinary ] .
+
+<#nq/s3-14925.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-14925.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-14925.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0c073979a8f5da34944e0619f68fc00a9abc4d603e6bd890ab2937e76543bc5b"^^xsd:hexBinary ] .
+
+<#nq/s3-17910.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-17910.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-17910.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "c2e18721eb119ad6b761a6839a6b158b3362793e8ea7b62ef9dea5e4a1360521"^^xsd:hexBinary ] .
+
+<#nq/s3-20895.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-20895.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-20895.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "62cfb9682df034c1a59dcdc905708768ab3d2160ebaff8c88fc8e61350e9f9cc"^^xsd:hexBinary ] .
+
+<#nq/s3-23880.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-23880.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-23880.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0111e6ec3e2a734d9a44e85e5e283db08c94d1905da0741edc8b1e0658888c1f"^^xsd:hexBinary ] .
+
+<#nq/s3-26865.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-26865.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-26865.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "a7e0a6fcef8fb4e27de5728b15fdb76ee18bbfb28f93ff020a2ebe0a886bcc59"^^xsd:hexBinary ] .
+
+<#nq/s3-2985.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-2985.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-2985.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "8998aae78362b983533c57dbcd8db13d73689b36947b0ae49db6725269d98b93"^^xsd:hexBinary ] .
+
+<#nq/s3-29850.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-29850.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-29850.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "c01c790d487ae457fb8aab79478ef4af959f4580bbc7a50d218ead613e12e1b6"^^xsd:hexBinary ] .
+
+<#nq/s3-32835.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-32835.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-32835.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "72dfa77fd28b6843fcbea6b9f6132cf71b737f94e4cefadddaa6356426c2e8e6"^^xsd:hexBinary ] .
+
+<#nq/s3-35820.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-35820.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-35820.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ec34df5143f46aa4b5e039cc2083a3960aa8ca6e619b899af04d386512cac164"^^xsd:hexBinary ] .
+
+<#nq/s3-38805.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-38805.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-38805.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "21374035be0e310e427934862287de15637a1fb378de48f6ae9788e79e3fe7cf"^^xsd:hexBinary ] .
+
+<#nq/s3-41790.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-41790.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-41790.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e9c7c732b05ca0e43a7a64ce6393f1bfd534aa28708e204c7735b32a326507d7"^^xsd:hexBinary ] .
+
+<#nq/s3-44775.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-44775.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-44775.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "3a0a255e7aedbd8d1596edd7efec5d2b40e37746621462a40d269dd458651491"^^xsd:hexBinary ] .
+
+<#nq/s3-47760.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-47760.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-47760.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "768186084a2c0766f229e437b5753ddc74ecfce6eb20990ce7cc2c5aa1047032"^^xsd:hexBinary ] .
+
+<#nq/s3-50745.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-50745.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-50745.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "309b1f3c7e6fa765bcfc7bf0fea8be120074dcb45704c51568e9613d8cb753d8"^^xsd:hexBinary ] .
+
+<#nq/s3-53730.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-53730.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-53730.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "26ad92890b586b3e8dce2ea2c031584224c5ca26cc20ab3ed6013eb3323b2a7c"^^xsd:hexBinary ] .
+
+<#nq/s3-56715.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-56715.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-56715.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "07a3c292219a91d2f426951cf327e3bc19ad9377d95617238c2dcaa04e9486b4"^^xsd:hexBinary ] .
+
+<#nq/s3-5970.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-5970.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-5970.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "252d86e1db380fd3341b6aad10c15fbea6c7e82af348c3077dc4d76968836bad"^^xsd:hexBinary ] .
+
+<#nq/s3-59700.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-59700.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-59700.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "b6115c9a2550e026bf8b4efbca34ed215ff4a1d1805f210d61214d4527d3654a"^^xsd:hexBinary ] .
+
+<#nq/s3-62685.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-62685.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-62685.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "9e5c58d81ba18d5ba39fc13b215d3c72848cdf9cd901505889e2377a2d71acd6"^^xsd:hexBinary ] .
+
+<#nq/s3-65670.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-65670.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-65670.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "828fbdcc1a72b0087d279a38d8d5c14b91fad5a570785d226a4c8e3e2130bc9b"^^xsd:hexBinary ] .
+
+<#nq/s3-68655.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-68655.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-68655.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "b33ab66584ee8b0f11a8c2ffceda79f5c73d6279b35b69805c65a7183d949674"^^xsd:hexBinary ] .
+
+<#nq/s3-71640.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-71640.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-71640.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "030a5e35d5acd73b5c56f521b799206e658b19d546c23440c82612db913a5cbd"^^xsd:hexBinary ] .
+
+<#nq/s3-74625.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-74625.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-74625.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "3f62d3e8243cb75d3981880c4fcb1b72d54fcbd4175649f8d614792d2c4ddd65"^^xsd:hexBinary ] .
+
+<#nq/s3-77610.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-77610.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-77610.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "faa501d4abc7a311b1b5d8025eafabe3d42705f91733519a1c7021f4d353a330"^^xsd:hexBinary ] .
+
+<#nq/s3-80595.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-80595.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-80595.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "3a7b421cf6689daede0eb5efbe68c61472551e4a2bec2bc92ceb82f90445b9b3"^^xsd:hexBinary ] .
+
+<#nq/s3-8955.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3-8955.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3-8955.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "01a5611f7bd61d89b94e118c57c1e7b789b31f04b01c095480384cfb4fa03468"^^xsd:hexBinary ] .
+
+<#nq/s3.nq> a dcat:Distribution ;
+    dcterms:title "nq/s3.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s3.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e87c9d344ca9f214a5e03e68e469c6f1e7474151ce544c328c215e6f9520677b"^^xsd:hexBinary ] .
+
+<#nq/s4-1008159.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-1008159.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1008159.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "67a858e1ebc11dc460c35318d2bf7a002697f08fa9b8fb2cbd41189f282eae62"^^xsd:hexBinary ] .
+
+<#nq/s4-1051992.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-1051992.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1051992.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "6efebccc11cc036469ddec2d5c1859aab5665bc4474d0f184c42e556660e8c3e"^^xsd:hexBinary ] .
+
+<#nq/s4-1095825.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-1095825.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1095825.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "76e8b971e5cfebf190307005a02e3feced268ebeafa5dd5a9cb82b691736d9d1"^^xsd:hexBinary ] .
+
+<#nq/s4-1139658.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-1139658.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1139658.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "63ccd01dcbb94fb6f11b492aa857cb4fdb519aae68f648b6beb1eee392f1c081"^^xsd:hexBinary ] .
+
+<#nq/s4-1183491.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-1183491.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-1183491.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "669fc4e39d1baa9e36d51b05fb68fdc4eb4b3f51d16603176c9fc3b68be61a24"^^xsd:hexBinary ] .
+
+<#nq/s4-131499.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-131499.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-131499.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "574b18e6d05a762354e3e05abde2fe76a52ea7ff84a45f74acf0b52867812aca"^^xsd:hexBinary ] .
+
+<#nq/s4-175332.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-175332.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-175332.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "270698cb2946d28e3c40a9da53d139689fb08ac7181d92f20d4d5ae0ae4a5442"^^xsd:hexBinary ] .
+
+<#nq/s4-219165.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-219165.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-219165.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "327c53dca23c6b4d7f83796106dfee5a06b8a25d8fee253a174cd327fc7eb267"^^xsd:hexBinary ] .
+
+<#nq/s4-262998.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-262998.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-262998.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "c27d50f7df1f490168e10152e51d7721f8015521152a7686db02df7d32f235fc"^^xsd:hexBinary ] .
+
+<#nq/s4-306831.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-306831.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-306831.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "974faf67161af4ac41b4b62a8ddffe7ba3aab9b62210d2c7f7685e677694357e"^^xsd:hexBinary ] .
+
+<#nq/s4-350664.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-350664.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-350664.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "a3e3fbfa144a8a0e5e14e8f260f9d18cf8501ee5a25bb7cd1d95fa08ddb43cf4"^^xsd:hexBinary ] .
+
+<#nq/s4-394497.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-394497.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-394497.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ab45c9a129a73abaf4ac26567edda7a4b66f6a96746fe523fecf53ec1730389a"^^xsd:hexBinary ] .
+
+<#nq/s4-43833.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-43833.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-43833.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "a701177c1bbb1ce78ed6408a2f45d6cb193bb2eac8080e1f28500577470889fe"^^xsd:hexBinary ] .
+
+<#nq/s4-438330.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-438330.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-438330.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "80b88e37f1d739213753174ecdfb2da4fa3df7cbc0a3b8a8902b96f96e1b8046"^^xsd:hexBinary ] .
+
+<#nq/s4-482163.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-482163.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-482163.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "14b248076b7f0d24d44484b4017b384d0b4ee8c327421c3779804ff067a67875"^^xsd:hexBinary ] .
+
+<#nq/s4-525996.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-525996.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-525996.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "da23648bf01ecbf6dfc0c0637921c91cc0b82f91df4222f4c84a81a62c896f34"^^xsd:hexBinary ] .
+
+<#nq/s4-569829.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-569829.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-569829.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e7b926844acc783f5460337d23bfbabc7dce495f7ecc2c920bfc6c9d3d01f01f"^^xsd:hexBinary ] .
+
+<#nq/s4-613662.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-613662.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-613662.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "606c729aba288c2260452ea3b4e7aecf60ec9844f55de4fe8f3ee35dc0309669"^^xsd:hexBinary ] .
+
+<#nq/s4-657495.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-657495.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-657495.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "495c5aeb6e4e9f5596c03c62e814c8f2a2b6fcc910f2cc14daea720395b77c3c"^^xsd:hexBinary ] .
+
+<#nq/s4-701328.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-701328.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-701328.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "53c173740d3cfe5839cfb1905a0c3cfb61c27ae6cf2e4464f3ceb1922c32c5cd"^^xsd:hexBinary ] .
+
+<#nq/s4-745161.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-745161.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-745161.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "bbc2239e92dbadfdaf434a1561a7e6788de7c6dffb75ebfcf34bae7a02eb39cf"^^xsd:hexBinary ] .
+
+<#nq/s4-788994.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-788994.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-788994.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0920d651f73771d327c46ab946eca1a4b1fec80f5b7674754ea3205db6c6c0bf"^^xsd:hexBinary ] .
+
+<#nq/s4-832827.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-832827.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-832827.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "84d99322c814fe008a71473e5f1c1fd88a4617bb23587756a45f551170e13358"^^xsd:hexBinary ] .
+
+<#nq/s4-87666.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-87666.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-87666.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ceadb79a17cc1dea42671c4c21e0dee98dd6aed41e19770b6e93b9aa115560ed"^^xsd:hexBinary ] .
+
+<#nq/s4-876660.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-876660.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-876660.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "36918ccb45a090a5272c403114df2cffa64a8b763f635fbf2f67c979e5161869"^^xsd:hexBinary ] .
+
+<#nq/s4-920493.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-920493.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-920493.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "5565d67f16e68f44a4a127564cc073a4ac0e778eee94d51378815e20cecf6538"^^xsd:hexBinary ] .
+
+<#nq/s4-964326.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4-964326.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4-964326.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "a457178855a0b00ad2f8984ac6cca6527d2b98920d7560ebb974c8534de1d116"^^xsd:hexBinary ] .
+
+<#nq/s4.nq> a dcat:Distribution ;
+    dcterms:title "nq/s4.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s4.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "04c0eea08322408f06fdc70b3e8c3c1b9004ab55c68f16a1c900f81da3f0069d"^^xsd:hexBinary ] .
+
+<#nq/s5-1028480.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1028480.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1028480.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "07b2a3ab5ff7bc179e3d8f034bb3ea2c1212e677d7d0f8677b038ef8f3634885"^^xsd:hexBinary ] .
+
+<#nq/s5-1092760.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1092760.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1092760.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "4e153085321d6ea1b0c55a346abe55c110942a17844ff22c4aecd3b6fccbd2f2"^^xsd:hexBinary ] .
+
+<#nq/s5-1157040.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1157040.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1157040.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e63327b87465c63536700e65ba550b8a72741a1b8e4ca04f6aa2c798f2ea1252"^^xsd:hexBinary ] .
+
+<#nq/s5-1221320.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1221320.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1221320.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "efea48b37d828d5535290cc91fc15dc610f6c69073353f5f4cbefab0c1378134"^^xsd:hexBinary ] .
+
+<#nq/s5-128560.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-128560.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-128560.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "f98043f03b34fb986022d88495149ac779ccfc625d287596b6a8e107cc6b8f5e"^^xsd:hexBinary ] .
+
+<#nq/s5-1285600.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1285600.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1285600.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "44f9c435d96871f158aa065afb388e0de7d60d8058ae706b6c4fc2e460940d10"^^xsd:hexBinary ] .
+
+<#nq/s5-1349880.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1349880.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1349880.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "8d95aa8e8c2db5786f0eec9adf9bc7e8520220faad5b16e0175b85f2c7d08270"^^xsd:hexBinary ] .
+
+<#nq/s5-1414160.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1414160.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1414160.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "02b107f74c7fd5ba50a3d5feb6fa46168769c4bd22534b2377865a243f989497"^^xsd:hexBinary ] .
+
+<#nq/s5-1478440.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1478440.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1478440.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "513c89e679d16c53b675df28ffa874b362209a3a02bd96ec7f0310859562a573"^^xsd:hexBinary ] .
+
+<#nq/s5-1542720.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1542720.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1542720.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "5620c686bca665fa48983e6ae70e1421cf46ce2d465597ef15ebdc025013f1f0"^^xsd:hexBinary ] .
+
+<#nq/s5-1607000.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1607000.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1607000.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "80863dd810f784573f74d1d30923a1a67cf2c7b9ddc4b894a38b4452e388ef83"^^xsd:hexBinary ] .
+
+<#nq/s5-1671280.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1671280.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1671280.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "d7f4e32d19c22b285e4be0a924a3fa379608c872df6a3358607be2aa5f3ea687"^^xsd:hexBinary ] .
+
+<#nq/s5-1735560.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-1735560.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-1735560.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "6f65b46942ba97ed7e9331440392ec9b169342594a624e03b5b8fb9b0696117d"^^xsd:hexBinary ] .
+
+<#nq/s5-192840.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-192840.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-192840.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "22562e01a30c056f1cbd5c37efa611c6f91ef9d07e9a0dd85c485698b8c65506"^^xsd:hexBinary ] .
+
+<#nq/s5-257120.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-257120.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-257120.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "22c1208da9aec80a4b9fc1892c55c07d954a4f9bff52dfc6855cd0a141afdb06"^^xsd:hexBinary ] .
+
+<#nq/s5-321400.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-321400.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-321400.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "f218f587270a2f9166feed62411b667f30b98687cd748e8146f749f1d42b8f93"^^xsd:hexBinary ] .
+
+<#nq/s5-385680.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-385680.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-385680.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "59d80307304d757647091712a9c799a3bd56b78a8cbd1816f41e5b956d3ac88e"^^xsd:hexBinary ] .
+
+<#nq/s5-449960.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-449960.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-449960.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "bb4fc0829bc9df832a35a107bcabf50ca13b64a0324a28ebb3d78ebc32fb1982"^^xsd:hexBinary ] .
+
+<#nq/s5-514240.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-514240.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-514240.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0bfcfc6cef42af079dd7a2b26adb581cd012cb890715b99289231f0ae6d96d3c"^^xsd:hexBinary ] .
+
+<#nq/s5-578520.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-578520.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-578520.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "5c8798adf32713faaba4d65cc4d5a82d4298902328894b74a1a11d0730d29abe"^^xsd:hexBinary ] .
+
+<#nq/s5-64280.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-64280.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-64280.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "6a31a13019d55d6f24f416153ad59ca6658ad2739d4c5df6771b9a36e4931f2f"^^xsd:hexBinary ] .
+
+<#nq/s5-642800.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-642800.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-642800.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "328c36e47fdbd2d7baea9a921655c62d21c24e856b85d91e288bd529d636c9c4"^^xsd:hexBinary ] .
+
+<#nq/s5-707080.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-707080.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-707080.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "d10ae0d5ded912a95f1935bde45ea800618ebbab412e940333aad9e4db8c61ef"^^xsd:hexBinary ] .
+
+<#nq/s5-771360.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-771360.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-771360.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "f670b3c59619d77f238f795761b10d574487acd06df5a3984c7d0d793b4ae9f0"^^xsd:hexBinary ] .
+
+<#nq/s5-835640.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-835640.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-835640.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "21b36ffa9654d7003c9010c0c1f8fe78e7cb0502551762a3b658039a549c0a6e"^^xsd:hexBinary ] .
+
+<#nq/s5-899920.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-899920.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-899920.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "c1ad97f8d30e5617a5e0072150164242de967ddecb743873da67bd1e05b63e51"^^xsd:hexBinary ] .
+
+<#nq/s5-964200.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5-964200.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5-964200.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "2efbcbd815685789bc7a6e7b09dcf2f2a30c180d2b91fd6fb29da93c11f72820"^^xsd:hexBinary ] .
+
+<#nq/s5.nq> a dcat:Distribution ;
+    dcterms:title "nq/s5.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s5.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "2d7283e1399675cd5e721989369fe36affe81aad71cbfb22b6e53b2607939541"^^xsd:hexBinary ] .
+
+<#nq/s6-1058876.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1058876.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1058876.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "375ac1ac56c97201ef3aaddcd10adacb102dfcce8d6827375059cc0e5548c09c"^^xsd:hexBinary ] .
+
+<#nq/s6-1134510.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1134510.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1134510.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "9142c9a9e1de4c6b2f420c4c076dd39f80c0a41083cd807e59574a17b800c7a0"^^xsd:hexBinary ] .
+
+<#nq/s6-1210144.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1210144.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1210144.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "64e199c180373db89b4b9db46f9ebf26e7d2dd77ca3901b145b4777741a2a395"^^xsd:hexBinary ] .
+
+<#nq/s6-1285778.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1285778.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1285778.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "136abe440b1f30b76b263fb7bf839ba37444ae17b45a6ff0bcfb6329896eb82a"^^xsd:hexBinary ] .
+
+<#nq/s6-1361412.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1361412.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1361412.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "b5adc5343b0d0ba4e51dec1b569a24f0b6abd7757e2ea9a28ad95d150b8981dd"^^xsd:hexBinary ] .
+
+<#nq/s6-1437046.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1437046.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1437046.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "fbf87f5c813a1dd3dc17d6570d49eb6fc23dbb2e8d60156fe5b8f145d962d962"^^xsd:hexBinary ] .
+
+<#nq/s6-151268.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-151268.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-151268.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e6ce208336297320dd93c49f67348847756fe6d761fed17ce7f7feab7a7a7010"^^xsd:hexBinary ] .
+
+<#nq/s6-1512680.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1512680.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1512680.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "7a45220f885a184c65c861597e5401052e647bccf0fd86fd3032b2d467e5f049"^^xsd:hexBinary ] .
+
+<#nq/s6-1588314.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1588314.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1588314.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "30fd927e423d2481f918bc2dd89a1be2b6077126a7846c1180b2f75c1b433cbc"^^xsd:hexBinary ] .
+
+<#nq/s6-1663948.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1663948.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1663948.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "cce09e74bcb4d168ae92bb917b3eecbb4755bd0b41cb7495abc7d8e15a2fbaee"^^xsd:hexBinary ] .
+
+<#nq/s6-1739582.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1739582.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1739582.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "9f4611ff0a783abb70f2005ffb77eaebd1740ceccb26a810493eff7beb36ec1f"^^xsd:hexBinary ] .
+
+<#nq/s6-1815216.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1815216.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1815216.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "fa73ae3429e50039a657e080b8f507c47075038e187d16e64292b664c3416eb4"^^xsd:hexBinary ] .
+
+<#nq/s6-1890850.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1890850.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1890850.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "7c83e45e7ed0c7fc03e5a24a880abd6bdd0577a762453dab68e81e6bec680409"^^xsd:hexBinary ] .
+
+<#nq/s6-1966484.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-1966484.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-1966484.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0ef4cc3aafc139bd726eadbe35446d210e8ba6cec42026fa9f7cf8209a714f51"^^xsd:hexBinary ] .
+
+<#nq/s6-2042118.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-2042118.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-2042118.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ba636e5ccce0bbcd234b1cf92872fae751f23d1bf36ff0267650cd124dcb04ff"^^xsd:hexBinary ] .
+
+<#nq/s6-226902.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-226902.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-226902.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "77274f5ba062cc51b764610abe6add056b430befa4533746083d8cac6ed4fb7a"^^xsd:hexBinary ] .
+
+<#nq/s6-302536.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-302536.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-302536.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "81fd3e403bee3f829f46773406f62dc5cef1e2e606796f269134c6f13507f2bd"^^xsd:hexBinary ] .
+
+<#nq/s6-378170.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-378170.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-378170.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "145c0f19025c35dec97d128fae47f1179a6a739e56e50ae18070a036c193b9dc"^^xsd:hexBinary ] .
+
+<#nq/s6-453804.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-453804.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-453804.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "eb3032a1024fc8c3713bce5fe3aa9457569e5cb2c0b8f4b300beeced18a737bc"^^xsd:hexBinary ] .
+
+<#nq/s6-529438.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-529438.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-529438.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "4c7fc82160bfacae7110d413151d774e57b41b350bab46d1dce29cc1d5981339"^^xsd:hexBinary ] .
+
+<#nq/s6-605072.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-605072.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-605072.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "8f1753ce20ea1cc5000ea46c58169bdb700d3fb9035325586bff44642cf7ef2e"^^xsd:hexBinary ] .
+
+<#nq/s6-680706.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-680706.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-680706.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "138e6ce21d9bf235adc12d02548348195be51849fb22c044af45f23779cb4cc5"^^xsd:hexBinary ] .
+
+<#nq/s6-75634.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-75634.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-75634.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "4e4aeba1300fed67b38850bf7f7937662685ef835450ed9fb3e064dfb145cee0"^^xsd:hexBinary ] .
+
+<#nq/s6-756340.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-756340.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-756340.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "070b95beb2eaa9663f472c3078971e3db0cf7f224c5bef4210777a4f542e3b3a"^^xsd:hexBinary ] .
+
+<#nq/s6-831974.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-831974.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-831974.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "cbf7f9b5635b790c6ad2612cdf38ff5570e82fe7e66fcac3ff3c32e79a14f623"^^xsd:hexBinary ] .
+
+<#nq/s6-907608.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-907608.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-907608.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "67ab7deb0b0f237d6ef93657c9ae519881021a8fedb9d8edc60c021b9e2c83e7"^^xsd:hexBinary ] .
+
+<#nq/s6-983242.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6-983242.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6-983242.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "984c543c52aa7fd58fd62a918141fa05daf331825a364369c4727d24312eb7d8"^^xsd:hexBinary ] .
+
+<#nq/s6.nq> a dcat:Distribution ;
+    dcterms:title "nq/s6.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s6.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0aabb492d3e5b4986cf08cdca615e1f46f6730fbaf3ce6827f8af60b4ff9543f"^^xsd:hexBinary ] .
+
+<#nq/s7-12844.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-12844.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-12844.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ef30faa9798dff1d8f10eeef93a287a382b2b0ac95495d63390e1af7068213cc"^^xsd:hexBinary ] .
+
+<#nq/s7-16055.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-16055.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-16055.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "d3eeb76ece6b4c89b2e7e9c2466f03a6d06281b656da4cf21ae0bad2403704b3"^^xsd:hexBinary ] .
+
+<#nq/s7-19266.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-19266.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-19266.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0a6ce30d3c9ed4c8496695964d7514b4ef2038d0272d85fa6e183948c359e90f"^^xsd:hexBinary ] .
+
+<#nq/s7-22477.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-22477.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-22477.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "3a4dd31ca12c0058e208eee405a818dd43c252966f589ba6f2231e8f686ee35d"^^xsd:hexBinary ] .
+
+<#nq/s7-25688.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-25688.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-25688.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "aa485a25e9086916156452ef1c476197a3a1c828277dcebd2e5edfd64d8284eb"^^xsd:hexBinary ] .
+
+<#nq/s7-28899.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-28899.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-28899.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "26e251f5c0bce06f88bb3e51d7fac7e49de57213334aceae2771a18eee1f40c6"^^xsd:hexBinary ] .
+
+<#nq/s7-3211.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-3211.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-3211.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e6db99f5bbae350860bf22f9fc33286f7f31bfd601a0060190ad18cb20e63a58"^^xsd:hexBinary ] .
+
+<#nq/s7-32110.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-32110.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-32110.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "1de4670e9608b959d135c26029565cc86f812891d234c6a1b13bd4a2c8fd199a"^^xsd:hexBinary ] .
+
+<#nq/s7-35321.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-35321.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-35321.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e2bd9366db2f837c5bb099fa0df5b023a95df4f8f1fcd9027ab98533579f5f4c"^^xsd:hexBinary ] .
+
+<#nq/s7-38532.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-38532.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-38532.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "54cc94b65bffea0440e8aad2917c6768c473a9e6af193e0c2c3dc86d93a1ccf7"^^xsd:hexBinary ] .
+
+<#nq/s7-41743.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-41743.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-41743.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "3618b0099e893d65ab8438e4065393e9db87ad2b8242a9ba0b21dc1aceb70053"^^xsd:hexBinary ] .
+
+<#nq/s7-44954.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-44954.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-44954.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "6d0212c72e2a05b9a2e691b059582fc3a0b5df638727c063bda802fd1ac73266"^^xsd:hexBinary ] .
+
+<#nq/s7-48165.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-48165.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-48165.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "9f7d49fef0eb824740254004ffcc03e7933d86f8c7015c5e62ddd541a1483ac1"^^xsd:hexBinary ] .
+
+<#nq/s7-51376.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-51376.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-51376.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "872b1df6148ee4021a51125b62a0947741410e666777c656211cf2b85a28a0db"^^xsd:hexBinary ] .
+
+<#nq/s7-54587.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-54587.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-54587.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "515bb82973612445772daeb2cc1052dc6022c4eac1a4156ce75ee104a333f977"^^xsd:hexBinary ] .
+
+<#nq/s7-57798.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-57798.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-57798.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "e130e0d0acf9fa4e10afed0d6f9228c7299426d6a3d6d43b9a7469d73be78505"^^xsd:hexBinary ] .
+
+<#nq/s7-61009.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-61009.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-61009.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "49794ae61fdaccc3973af9766fb2c92f9a4846b2bc42e2393aa74b3246351ab6"^^xsd:hexBinary ] .
+
+<#nq/s7-6422.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-6422.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-6422.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "9513e4795b3f4696ee9b63e40705a58f4f62c0daa37ca438c3a14e4037c8e772"^^xsd:hexBinary ] .
+
+<#nq/s7-64220.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-64220.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-64220.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0657daff320bb3308d1241a5a143367c63f91ea55fdfb2f9c7bb123c98e858ab"^^xsd:hexBinary ] .
+
+<#nq/s7-67431.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-67431.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-67431.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "aac9923e21dbe7194b42be552146f25ba82aee5bde7f4db225da3b9e32336115"^^xsd:hexBinary ] .
+
+<#nq/s7-70642.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-70642.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-70642.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "3ec8d362a5562940fbd6180801536e8f03f79de3d55b4a116227905b0f0610d4"^^xsd:hexBinary ] .
+
+<#nq/s7-73853.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-73853.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-73853.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "07ceaac8fc257e8e346f2838e648686efae6297140e74fdd705bdc765579f5e5"^^xsd:hexBinary ] .
+
+<#nq/s7-77064.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-77064.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-77064.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "8a0e2d48f95cc3d9d0249cbc0be3b8c8426555bdc2c99c858d1f90dcd98dc2f0"^^xsd:hexBinary ] .
+
+<#nq/s7-80275.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-80275.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-80275.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "90036f9873e368d441576fe8fb197412b3f2fe96289c50f983c1e1f289629890"^^xsd:hexBinary ] .
+
+<#nq/s7-83486.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-83486.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-83486.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "f18549093845dfc4fc8cc0785bbf82c1df32fd1a832514ba45e221ef9538a5f0"^^xsd:hexBinary ] .
+
+<#nq/s7-86697.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-86697.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-86697.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "62567f234e9cb04a07b867a28125331b4dc1d383a4582390e143b8aae2d25ced"^^xsd:hexBinary ] .
+
+<#nq/s7-9633.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7-9633.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7-9633.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "24446f69479b30fff11ce281e447aded872e2ae10660a89451fd13634ef17e44"^^xsd:hexBinary ] .
+
+<#nq/s7.nq> a dcat:Distribution ;
+    dcterms:title "nq/s7.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/nq/s7.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "09e0eabf7ca91316d3658c87c8f76d02376fbf8da2e73be46637caa78cdf4ebd"^^xsd:hexBinary ] .
+
+<#patches/gnd-work-links-20261217.nq> a dcat:Distribution ;
+    dcterms:title "patches/gnd-work-links-20261217.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/patches/gnd-work-links-20261217.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "34148dd7c78362a2135659005360d08b34fbbbb8cde5b17ee2c626728bd689d9"^^xsd:hexBinary ] .
+
+<#patches/gnd-work-links-prov-20261217.nq> a dcat:Distribution ;
+    dcterms:title "patches/gnd-work-links-prov-20261217.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/patches/gnd-work-links-prov-20261217.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "0ee65b8c8582b0d674d7d7b776002c904c2920d7f13ecd344789879171f5a3b2"^^xsd:hexBinary ] .
+
+<#patches/mocho-hascreator-20261217.nq> a dcat:Distribution ;
+    dcterms:title "patches/mocho-hascreator-20261217.nq" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/gemea/patches/mocho-hascreator-20261217.nq> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "f72e32267991350806101f111f645d62c46bfe298a229a30ffa7d28997864e1d"^^xsd:hexBinary ] .

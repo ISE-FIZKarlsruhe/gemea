@@ -1,0 +1,12 @@
+# Which objects are about Ludwig II of Bavaria?
+# Counts the records in graph/ddbedm (the DDB-EDM records as DDB publishes them) whose subject is his GND IRI (118574892), in both the http and the https form, since both
+# occur in the data.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?p (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?s { <http://d-nb.info/gnd/118574892> <https://d-nb.info/gnd/118574892> }
+    VALUES ?p { dc:subject dcterms:subject }
+    ?cho ?p ?s
+  }
+} GROUP BY ?p

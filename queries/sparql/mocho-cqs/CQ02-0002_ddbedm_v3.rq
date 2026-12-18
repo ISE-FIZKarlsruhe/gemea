@@ -1,0 +1,60 @@
+# E1, graph/ddbedm, revision 3 of CQ02-0002 "which objects have the title "Carmina Burana"?" (title)
+# v1 (substring filter over all titles): HTTP 504 cold and warm. v2 (each title in four tag forms): HTTP 502, the
+# 28 KB GET URL was dropped. v3: the exact title literals that contain
+# "Carmina Burana" in the Parquet, each with its own language tag (e1_cq02_0002_carmina_titles_20261211.csv).
+# ?exact: the title is "Carmina Burana" (any case), not one that only contains it.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?p ?exact (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?t {
+    "CARL ORFF, Carmina Burana: Dresdner Philharmonie, SO 6. OKT 2019 | KULTURPALAST"@zxx
+    "Carl Orff: Carmina Burana"@zxx
+    "Carmina Burana (Carl Orff)"
+    "Carmina Burana (Germinal Casado)"
+    "Carmina Burana - BSB Clm 4660"@zxx
+    "Carmina Burana : Lateinische Lieder und Gedichte"@zxx
+    "Carmina Burana : Orff"@ger
+    "Carmina Burana : lateinische und deutsche Lieder und Gedichte einer Handschrift des 13. Jahrhunderts aus Benedictbeuern"@zxx
+    "Carmina Burana — Darstellung der den Wein preisenden und genießenden Trinker, Folio 89recto"@ger
+    "Carmina Burana — Darstellung von zwei Tischen mit Würfelspielern, Folio 92recto"@ger
+    "Carmina Burana — Flora?, Folio 39recto"@ger
+    "Carmina Burana — Glücksrad mit Fortuna, Folio 1recto"@ger
+    "Carmina Burana — Initiale A"@ger
+    "Carmina Burana — Initiale O, darin ein bärtiger Kopf"@ger
+    "Carmina Burana — Initialen U und H"@ger
+    "Carmina Burana — Liebespaar, Folio 72verso"@ger
+    "Carmina Burana — Puffspiel, Folio 90verso"@ger
+    "Carmina Burana — Schachspieler, Folio 92recto"@ger
+    "Carmina Burana — Walddarstellungen, Folio 64verso"@ger
+    "Carmina Burana — Zwei Darstellungen von Aeneas und Dido, Folio 77verso"@ger
+    "Carmina Burana"@ger
+    "Carmina Burana"@zxx
+    "Carmina Burana. Carmen 210. Alia metra de eodem."@zxx
+    "Carmina burana - In turtina mentis dubia fluctuant"@ger
+    "Carmina burana Dulcissime totam tibri subdo"@ger
+    "Carmina burana selecta : ausgewählte lateinische Studenten-Trink- & Liebeslieder des 12. & 13. Jahrhunderts aus dem Codex buranus mit neudeutschen Übertragungen, geschichtlicher Einleitung, Anmerkungen und Beigaben ; eine literatur- & culturgeschichtliche Studie, zugleich ein Liederbuch"@zxx
+    "Carmina burana"@ger
+    "Der Mond / Carmina Burana"@ger
+    "Der text der Carmina Burana."@zxx
+    "Deutsche Vagantenlieder in den Carmina Burana"@zxx
+    "Dresden, Zwinger. Aufführung \"Carmina Burana\" von Carl Orff unter Leitung von Franz Konwitschny, 1953"@ger
+    "E pluribus unum? : : Zur Ästhetik der lateinisch-deutschen Gedichte in den Carmina Burana"@zxx
+    "Ekphrasis-Aspekte im Minnesang : zur Poetik der Visualisierung bei Heinrich von Morungen mit Blick auf die Carmina Burana und Walther von der Vogelweide"@zxx
+    "Faksimile-Edition der Carmina Burana"@ger
+    "Florilegium (Verse aus den Carmina Burana [CB 56]) - BSB Clm 29930(3"@zxx
+    "Illustration zu Carl Orff: Carmina burana"@ger
+    "In taberna, Illustration zu Carmina burana"@ger
+    "Inhaltliche und stilistische Übereinstimmungen der Lieder Neidharts von Reuental mit den Vagantenliedern der \"Carmina Burana\""@zxx
+    "Kostüm Chor in \"Carmina Burana\""@ger
+    "Kostümbilder zu \"Carmina Burana\", Singspiel von Carl Orff (gezeichnet von J.P. Ponelle)"
+    "Monatsrogramm der Städtischen Oper Berlin (West) aus der Spielzeit 1958/59 zur Oper \"Der Mond / Carmina Burana\" von Carl Orff"@ger
+    "München, Bayerische Staatsbibliothek: Cod. Lat. 4660 (Carmina Burana), ideale Waldlandschaft"@ger
+    "Schallplattenhülle zu Carl Orff \"Carmina burana\" : Ehbets, Christoph: Schallplattenhülle zu Carl Orff \"Carmina burana\" 1967"@ger
+    "Stellprobe zu „Carmina Burana“ im Garten des Wigman-Studios in Berlin-Dahlem"@zxx
+    "Stellprobe zu „Carmina Burana“ im Wigman-Studio in Berlin-Dahlem"@zxx }
+    VALUES ?p { dc:title dcterms:alternative }
+    ?cho ?p ?t .
+    BIND(LCASE(STR(?t)) = "carmina burana" AS ?exact)
+  }
+} GROUP BY ?p ?exact

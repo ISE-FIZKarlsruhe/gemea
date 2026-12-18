@@ -1,0 +1,13 @@
+# E1 batch 4, graph/ddbedm. CQ11-0002 "What are the titles of the records of Gounod's Faust opera?"
+# Subject Gounod's Faust: the subject 'Gounod, Charles / Faust' (literal or concept), or the subject Gounod (GND
+# 118718312, 300061099) with Faust in the title (e1_cq11_batch_authorities_20261212.csv). Titles listed, first 60.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?via ?t WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?l { "Gounod, Charles / Faust"@zxx } ?cho dc:subject ?l ; dc:title ?t BIND("subject Gounod / Faust" AS ?via) }
+    UNION
+    { VALUES ?s { <http://d-nb.info/gnd/118718312> <https://d-nb.info/gnd/118718312> <http://d-nb.info/gnd/300061099> <https://d-nb.info/gnd/300061099> } VALUES ?sp { dc:subject dcterms:subject }
+      ?cho ?sp ?s ; dc:title ?t FILTER(CONTAINS(STR(?t), "Faust")) BIND("subject Gounod, title Faust" AS ?via) }
+  }
+} ORDER BY ?via ?t LIMIT 60

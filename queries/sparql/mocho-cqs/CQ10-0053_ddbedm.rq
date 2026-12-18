@@ -1,0 +1,16 @@
+# E1 batch 3, graph/ddbedm. CQ10-0053 "Which objects were found through oral sources?"
+# No template fits. Closest reading: records with the subject Oral history
+# (GND 4115456-3) or Mündliche Überlieferung (GND 4040600-3), as IRI, literal or concept (e1_cq10_batch_authorities_20261212.csv). That is
+# records about or made from oral sources, not objects found through them.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?s { <http://d-nb.info/gnd/4115456-3> <https://d-nb.info/gnd/4115456-3> <http://d-nb.info/gnd/4040600-3> <https://d-nb.info/gnd/4040600-3> } VALUES ?sp { dc:subject dcterms:subject } ?cho ?sp ?s BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?l { "Oral history"@ger "Oral History"@ger "oral history"@eng } ?cho dc:subject ?l BIND("literal" AS ?via) }
+    UNION
+    { VALUES ?l2 { "Oral history" "Oral History" } ?c skos:prefLabel ?l2 . ?cho dcterms:subject ?c BIND("concept" AS ?via) }
+  }
+} GROUP BY ?via

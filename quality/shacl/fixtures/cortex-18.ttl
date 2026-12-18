@@ -1,0 +1,27 @@
+# Fixture for `CORTEX-18 LIDO alias type URIs`.
+# Conforming: Goethe-Faust record 5ODCM46WL6NHP2ZVX2ELIOJW6R52P554, triples copied
+# from the passthrough output gemea output/transform/trace-faust-examples/faust-examples.nq.
+# Node IDs containing FIXTURE are made up; the obj_ids are real (quality/data CSVs).
+# Violating obj_id 22222RRIPC3D6UNQ3SNJYCV3TQABY6QH = example_obj of CORTEX-18
+# (cortex_issue_records_20261130.csv); alias URI from the inventory row.
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- conforming -------------------------------------------------------------
+item:5ODCM46WL6NHP2ZVX2ELIOJW6R52P554 a edm:ProvidedCHO ;
+    edm:hasMet <urn:ddbedm:PXLJT3WAZRW255EPQF3U5GISLLDUEWU3> .
+<urn:ddbedm:PXLJT3WAZRW255EPQF3U5GISLLDUEWU3> a edm:Event ;
+    edm:hasType lido:lido00228 .
+
+# --- violating --------------------------------------------------------------
+item:22222RRIPC3D6UNQ3SNJYCV3TQABY6QH a edm:ProvidedCHO ;
+    edm:hasMet <urn:ddbedm:FIXTURE18EVENT> .
+<urn:ddbedm:FIXTURE18EVENT> a edm:Event ;
+    edm:hasType <http://terminology.lido-schema.org/eventType/publication> .

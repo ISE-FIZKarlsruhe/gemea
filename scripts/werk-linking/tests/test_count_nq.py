@@ -9,11 +9,11 @@ import count_nq
 import pytest
 
 TYPE = count_nq.RDF_TYPE
-MO = count_nq.IS_MANIFESTATION_OF
+MO = count_nq.MANIFESTS
 WORK = count_nq.GRAPH_WORK
 RULE = "<https://gemea.ise.fiz-karlsruhe.de/graph/work/R/rule-span>"
 MODEL = "<https://gemea.ise.fiz-karlsruhe.de/graph/work/R/model-span>"
-MANIFESTATION = "<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation>"
+MANIFESTATION = "<https://w3id.org/mocho#Manifestation>"
 
 
 def quads() -> list[str]:
@@ -77,3 +77,15 @@ def test_dry_run_writes_nothing_and_existing_output_stops(tmp_path: Path) -> Non
     count_nq.main(["--input", str(source), "--output", str(output)])
     with pytest.raises(SystemExit):
         count_nq.main(["--input", str(source), "--output", str(output)])
+
+
+def test_counts_manifests_links_from_the_writer(tmp_path: Path) -> None:
+    """Sprint-01 draft 20: count_nq counts mocho:manifests, the predicate write_werk_rdf.py writes."""
+    import linking
+    import run_folder as rf
+
+    quads = list(linking.data_quads(rf.LINKS, rf.RUN_ID, linking.GraphCounts()))
+    lines = [f"{s} {p} {o} {g} .\n" for (s, p, o), g in quads]
+    table = rows(tmp_path, lines)
+    linked = sum(1 for r in rf.LINKS if r["status"] == "linked")
+    assert table[(WORK, "predicate", MO)] == linked

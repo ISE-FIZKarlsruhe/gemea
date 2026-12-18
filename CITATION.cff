@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use this resource, please cite it as below."
 type: software
 title: "GEMEA: German Memory Atlas"
-# TODO: version (release tag) and doi (Zenodo DOI of the release)
+version: "v2026.12.17"
+doi: "10.5281/zenodo.25364967"
 date-released: "2026-12-17"
 abstract: >
   GEMEA is a knowledge graph over approximately 27.5 million digitised objects

@@ -1,0 +1,14 @@
+# E1 batch 1, graph/ddbedm. CQ02-0019 "Which books are in Plattdeutsch?" (language)
+# Low German = ISO 639-2 nds: dcterms:language <http://id.loc.gov/vocabulary/iso639-2/nds>, or dc:language "nds"
+# (e1_cq02_batch_authorities_20261211.csv). Books = edm:type "TEXT", grouped so the share of non-text is visible.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?via ?etype (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { ?cho dcterms:language <http://id.loc.gov/vocabulary/iso639-2/nds> BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?l { "nds" "nds"@zxx "nds"@und } ?cho dc:language ?l BIND("literal" AS ?via) }
+    OPTIONAL { ?cho edm:type ?etype }
+  }
+} GROUP BY ?via ?etype

@@ -111,7 +111,7 @@ def test_handcheck_triples_for_one_path() -> None:
     assert (score, "<http://www.w3.org/ns/mls#hasValue>", '"0.9412"^^<http://www.w3.org/2001/XMLSchema#decimal>') in triples
     assert (score, f"<{PROVCRED}sampleSize>", '"85"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>') in triples
     assert (score, "<http://www.w3.org/ns/prov#wasAttributedTo>", f"<{ORCID}>") in triples
-    assert (f"<urn:gemea:precision-check:{'e' * 64}>", f"<{PROVCRED}refinementOrder>", '"2"^^<http://www.w3.org/2001/XMLSchema#integer>') in triples
+    assert (f"<urn:gemea:precision-check:{'e' * 64}>", f"<{PROVCRED}refinementOrder>", '"3"^^<http://www.w3.org/2001/XMLSchema#integer>') in triples
     assert len(triples) == 22
 
 

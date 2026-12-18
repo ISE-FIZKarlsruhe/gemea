@@ -1,0 +1,13 @@
+# Fixture for `CORTEX-08 space in URI`, conforming: record F3VJO6QILRI2YQ3WMZQBM6HXIIXERDQE
+# as it should look after the emitter fix (2026-12-12): the rest "118621041" dropped.
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+item:F3VJO6QILRI2YQ3WMZQBM6HXIIXERDQE a edm:ProvidedCHO ;
+    dc:subject <http://d-nb.info/gnd/118621041> ;
+    dcterms:subject <http://d-nb.info/gnd/118621041> .
+<http://d-nb.info/gnd/118621041> a edm:Agent ;
+    skos:prefLabel "EntwurfTaut, BrunoArchitekt, Stadtplaner11862104170131664118621041"@ger .

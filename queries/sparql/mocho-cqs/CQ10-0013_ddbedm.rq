@@ -1,0 +1,20 @@
+# E1 batch 3, graph/ddbedm. CQ10-0013 "Who is the previous owner of Cranach's "Der Jungbrunnen"?"
+# Records titled 'Der Jungbrunnen' (8) or '[Der Jungbrunnen; The fountain of youth]' (3) (e1_cq10_batch_authorities_20261212.csv); former owners
+# = participants of their provenance events (LIDO change of legal title / custody, provenance, gift). Creator rows tell
+# Cranach's painting from namesakes. Shared event nodes can add participants of other records.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?cho ?kind ?etype ?agent WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?t { "Der Jungbrunnen"@ger "[Der Jungbrunnen; The fountain of youth]" }
+      ?cho dc:title ?t ; dc:creator ?a BIND("creator" AS ?kind) }
+    UNION
+    { VALUES ?t { "Der Jungbrunnen"@ger "[Der Jungbrunnen; The fountain of youth]" }
+      VALUES ?etype { <http://terminology.lido-schema.org/lido00001> <http://terminology.lido-schema.org/eventType/acquisition> <http://terminology.lido-schema.org/lido00005> <http://terminology.lido-schema.org/eventType/transfer_of_custody> <http://terminology.lido-schema.org/lido00227> <http://terminology.lido-schema.org/lido01151> <http://terminology.lido-schema.org/lido01184> <http://terminology.lido-schema.org/lido00996> }
+      ?cho dc:title ?t ; edm:hasMet ?ev . ?ev edm:hasType ?etype ; crm:P11_had_participant ?a BIND("provenance" AS ?kind) }
+    OPTIONAL { ?a skos:prefLabel ?al }
+    BIND(COALESCE(?al, ?a) AS ?agent)
+  }
+} ORDER BY ?cho ?kind LIMIT 200

@@ -1,0 +1,36 @@
+# Fixture for `DDBEDM-15 one agent several nodes`.
+# Conforming: Goethe-Faust record 5ODCM46WL6NHP2ZVX2ELIOJW6R52P554, triples copied
+# from the passthrough output gemea output/transform/trace-faust-examples/faust-examples.nq.
+# Node IDs containing FIXTURE are made up; the obj_ids are real (quality/data CSVs).
+# Violating record J5CXT42Z375TBZRA4PKVJZTL3ZNS275J (s7, inventory row): two
+# Agent nodes "Schmidt-Wigger, Hans-Jörg" (subject) and "Hans-Jörg
+# Schmidt-Wigger" (participant). The shape reports the node with the smaller
+# IRI (FIXTURE15AGENTA) once per pair.
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- conforming -------------------------------------------------------------
+item:5ODCM46WL6NHP2ZVX2ELIOJW6R52P554 a edm:ProvidedCHO ;
+    dc:creator <http://d-nb.info/gnd/118540238> .
+<http://d-nb.info/gnd/118540238> a edm:Agent ;
+    skos:prefLabel "Goethe, Johann Wolfgang von"@zxx .
+<urn:ddbedm:W4LGLR4WNOBODTAZFPRSEZW5MYQXFBCE> a edm:Agent ;
+    skos:prefLabel "Cotta"@zxx .
+
+# --- violating --------------------------------------------------------------
+item:J5CXT42Z375TBZRA4PKVJZTL3ZNS275J a edm:ProvidedCHO ;
+    dcterms:subject <urn:ddbedm:FIXTURE15AGENTA> ;
+    edm:hasMet <urn:ddbedm:FIXTURE15EVENT> .
+<urn:ddbedm:FIXTURE15EVENT> a edm:Event ;
+    crm:P11_had_participant <urn:ddbedm:FIXTURE15AGENTB> .
+<urn:ddbedm:FIXTURE15AGENTA> a edm:Agent ;
+    skos:prefLabel "Schmidt-Wigger, Hans-Jörg"@zxx .
+<urn:ddbedm:FIXTURE15AGENTB> a edm:Agent ;
+    skos:prefLabel "Hans-Jörg Schmidt-Wigger"@zxx .

@@ -1,0 +1,36 @@
+# Fixture for `DDBEDM-14 parallel paths`. Concept case: record RVCQRS73KQAJQAJ2AQY62LS6BFGYUYXJ (s2), dc:type Wikidata Q193495 vs edm:hasType GND 4454906-4.
+# Hand-made, 2026-12-11: node IDs containing FIXTURE are made up; obj_ids from
+# the inventory row are real, but the triples are not copied from emitter output.
+# Unresolved values use the proposed base urn:ddbedm-unresolved: (shapes file).
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix gndo:    <https://d-nb.info/standards/elementset/gnd#> .
+@prefix ddbedm:  <http://www.deutsche-digitale-bibliothek.de/edm/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+# --- conforming: both agent paths name Goethe (name turned around) -----------
+item:FIXTURE14CHOOK a edm:ProvidedCHO ;
+    dc:creator "Goethe, Johann Wolfgang von" ;
+    edm:hasMet <urn:ddbedm:FIXTURE14EVENTOK> ;
+    dc:type <https://d-nb.info/gnd/4454906-4> ;
+    edm:hasType <https://d-nb.info/gnd/4454906-4> .
+<urn:ddbedm:FIXTURE14EVENTOK> a edm:Event ;
+    crm:P11_had_participant <urn:ddbedm:FIXTURE14AGENTOK> .
+<urn:ddbedm:FIXTURE14AGENTOK> a edm:Agent ; skos:prefLabel "Johann Wolfgang von Goethe"@zxx .
+# --- violating, agent case: the paths name different agents ------------------
+item:FIXTURE14CHOAGENT a edm:ProvidedCHO ;
+    dc:creator "Schiller, Friedrich" ;
+    edm:hasMet <urn:ddbedm:FIXTURE14EVENTBAD> .
+<urn:ddbedm:FIXTURE14EVENTBAD> a edm:Event ;
+    crm:P11_had_participant <urn:ddbedm:FIXTURE14AGENTBAD> .
+<urn:ddbedm:FIXTURE14AGENTBAD> a edm:Agent ; skos:prefLabel "Hess, Elfi"@zxx .
+# --- violating, concept case -------------------------------------------------
+item:RVCQRS73KQAJQAJ2AQY62LS6BFGYUYXJ a edm:ProvidedCHO ;
+    dc:type <http://www.wikidata.org/entity/Q193495> ;
+    edm:hasType <https://d-nb.info/gnd/4454906-4> .

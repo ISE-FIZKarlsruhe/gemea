@@ -1,0 +1,57 @@
+role_string,sector,kind,option,condition,lido_event_type,rda_member,rda_label,level,hub_fallback,mocho_version,tiebreak_by_event_type,source
+Fotograf,,role,1,,,rdaw:P10056,has photographer agent of work,Work,mocho:hasPhotographer,v1.1,no,manual role mapping
+Fotograf*in,,role,1,,,rdaw:P10056,has photographer agent of work,Work,mocho:hasPhotographer,v1.1,no,manual role mapping
+Fotograf/in,,role,1,,,rdaw:P10056,has photographer agent of work,Work,mocho:hasPhotographer,v1.1,no,manual role mapping
+Fotografin,,role,1,,,rdaw:P10056,has photographer agent of work,Work,mocho:hasPhotographer,v1.1,no,agent_role_hub_records map
+"Fotograf, Kunsthistoriker",,role,1,,,rdaw:P10056,has photographer agent of work,Work,mocho:hasPhotographer,v1.1,no,manual role mapping
+Fotografische Aufnahme,,activity,1,,lido01127,rdaw:P10056,has photographer agent of work,Work,mocho:hasPhotographer,v1.1,no,manual role mapping
+Aufnahme,,activity,1,"name without ""(Digitalisierung)""",lido01127,rdaw:P10056,has photographer agent of work,Work,mocho:hasPhotographer,v1.1,no,manual role mapping
+Digitalisierung,,activity,1,needs an Item node; scan linked by rdai:P40088 has electronic reproduction of item,lido00012,rdam:P30081,has producer agent of unpublished manifestation,Manifestation,,v1.1,no,manual role mapping
+Maler,,role,1,,,rdaw:P10058,has artist agent,Work,mocho:hasArtist,v1.1,no,manual role mapping
+Freskomaler,,role,1,,,rdaw:P10058,has artist agent,Work,mocho:hasArtist,v1.1,no,manual role mapping
+Künstler,,role,1,,,rdaw:P10058,has artist agent,Work,mocho:hasArtist,v1.1,no,manual role mapping
+Künstler/in,,role,1,,,rdaw:P10058,has artist agent,Work,mocho:hasArtist,v1.1,no,manual role mapping
+Sprüher- bzw. Crew-Pseudonym,,role,1,,,rdaw:P10058,has artist agent,Work,mocho:hasArtist,v1.1,no,manual role mapping
+Bildhauer,,role,1,,,rdaw:P10202,has sculptor agent,Work,mocho:hasSculptor,v1.1,no,manual role mapping
+"Bildhauer, Stukkateur",,role,1,,,rdaw:P10202,has sculptor agent,Work,mocho:hasSculptor,v1.1,no,manual role mapping
+Stukkateur,,role,1,,,rdaw:P10202,has sculptor agent,Work,mocho:hasSculptor,v1.1,no,manual role mapping
+Autor,,role,1,,,rdaw:P10061,has author agent,Work,mocho:hasAuthor,v1.1,no,manual role mapping
+Verfasser,,role,1,,,rdaw:P10061,has author agent,Work,mocho:hasAuthor,v1.1,no,agent_role_hub_records map
+Verfasser der Textvorlage,,role,1,,,rdaw:P10061,has author agent,Work,mocho:hasAuthor,v1.1,no,manual role mapping
+Urheber,,role,1,,,rdaw:P10065,has creator agent of work,Work,mocho:hasCreator,v1.1,no,manual role mapping
+Architekt,,role,1,,,rdaw:P10062,has architect agent,Work,mocho:hasArchitect,v1.1,no,manual role mapping
+Entwurf,,activity,1,,lido00224,rdaw:P10051,has designer agent,Work,mocho:hasDesigner,v1.1,no,manual role mapping
+Entwerfer,,role,1,,,rdaw:P10051,has designer agent,Work,mocho:hasDesigner,v1.1,no,manual role mapping
+Inventor,,role,1,,,rdaw:P10051,has designer agent,Work,mocho:hasDesigner,v1.1,no,amended 2026-12-02
+Auftrag,,activity,1,,lido00226,rdaw:P10287,has commissioning agent,Work,mocho:hasCommissioner,v1.1,no,manual role mapping
+Auftraggeber,,role,1,,,rdaw:P10287,has commissioning agent,Work,mocho:hasCommissioner,v1.1,no,agent_role_hub_records map
+Stifter,,role,1,same-agent event lido00226 Commissioning (s5),,rdaw:P10287,has commissioning agent,Work,mocho:hasCommissioner,v1.1,yes,manual role mapping
+Stifter,,role,2,same-agent event lido00001 Change of legal title (s6),,rdai:P40019,has former owner agent,Item,mocho:hasFormerOwner,v1.1,yes,manual role mapping
+Münzherr,,role,1,,,rdaw:P10046,has issuing agent,Work,mocho:hasIssuer,v1.1,no,manual role mapping
+Eigentümer/in,,role,1,,,rdai:P40021,has owner agent,Item,mocho:hasOwner,v1.1,no,manual role mapping
+Vorbesitzer,,role,1,,,rdai:P40019,has former owner agent,Item,mocho:hasFormerOwner,v1.1,no,agent_role_hub_records map
+Zeichner,,role,1,dc:type map word or htype_019 (agent_role_zeichner_map_signal),,rdaw:P10052,has cartographer agent of work,Work,mocho:hasCreator,v1.2,no,manual role mapping
+Zeichner,,role,2,no map signal,,,,,mocho:hasCreator,v1.1,no,manual role mapping
+Kartenzeichner,,role,1,,,rdaw:P10052,has cartographer agent of work,Work,mocho:hasCreator,v1.2,no,manual role mapping
+Kartograph,,role,1,,,rdaw:P10052,has cartographer agent of work,Work,mocho:hasCreator,v1.2,no,agent_role_hub_records map
+Herausgeber,,role,1,,,rdae:P20330,has editor agent,Expression,mocho:hasContributor,v1.2,no,agent_role_hub_records map
+HerausgeberIn,,role,1,,,rdae:P20330,has editor agent,Expression,mocho:hasContributor,v1.2,no,agent_role_hub_records map
+Widmungsempfänger,,role,1,,,rdaw:P10069,has dedicatee agent of work,Work,mocho:hasDedicatee,hold,no,manual role mapping; dedication on hold (2026-12-01)
+Dedikator,,role,1,,,rdaw:P10048,has dedicator agent,Work,mocho:hasDedicator,hold,no,dedication on hold (2026-12-01)
+Atelier/Verlag,,role,1,,,rdam:P30083,has publisher agent,Manifestation,,v1.1,no,manual role mapping
+"Verlag, Herausgeber",,role,1,,,rdam:P30083,has publisher agent,Manifestation,,v1.1,no,manual role mapping
+Lichtbildverlag,,role,1,,,rdam:P30083,has publisher agent,Manifestation,,v1.1,no,manual role mapping
+Verlag,,role,1,,,rdam:P30083,has publisher agent,Manifestation,,v1.1,no,manual role mapping
+Verleger,,role,1,,,rdam:P30083,has publisher agent,Manifestation,,v1.1,no,manual role mapping
+Veröffentlichung,,activity,1,,lido00228,rdam:P30083,has publisher agent,Manifestation,,v1.1,no,manual role mapping
+Hersteller,,role,1,,,rdam:P30081,has producer agent of unpublished manifestation,Manifestation,,v1.1,no,manual role mapping
+Münzmeister,,role,1,,,rdam:P30082,has manufacturer agent,Manifestation,,v1.1,no,manual role mapping
+Stecher,,role,1,,,rdam:P30070,has engraver agent,Manifestation,,v1.1,no,manual role mapping
+Formschneider,,role,1,,,rdam:P30070,has engraver agent,Manifestation,,v1.1,no,manual role mapping
+Drucker,,role,1,,,rdam:P30078,has printer agent,Manifestation,,v1.1,no,manual role mapping
+Mitarbeit / Kooperation,,role,1,no RDA element: dc:contributor,,,,,mocho:hasContributor,v1.1,no,manual role mapping
+Herstellung,,activity,1,predicate from the LIDO type,lido00007,,,,,v1.1,no,manual role mapping
+Production,,activity,1,predicate from the LIDO type,lido00007,,,,,v1.1,no,manual role mapping
+Geistige Schöpfung,,activity,1,predicate from the LIDO type,lido00012,,,,,v1.1,no,manual role mapping
+Ausführung,,activity,1,predicate from the LIDO type,lido00031,,,,,v1.1,no,manual role mapping
+Zugang,,activity,1,event only; the role Eigentümer/in decides the predicate,lido00001,,,,,v1.1,no,manual role mapping

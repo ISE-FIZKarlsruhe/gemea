@@ -1,0 +1,32 @@
+# Fixture for `DDBEDM-10 unlinked Events`.
+# Conforming: Goethe-Faust record 5ODCM46WL6NHP2ZVX2ELIOJW6R52P554, triples copied
+# from the passthrough output gemea output/transform/trace-faust-examples/faust-examples.nq.
+# Node IDs containing FIXTURE are made up; the obj_ids are real (quality/data CSVs).
+# Violating obj_id 222DHTXHHUADPHDAPF3YOB6AUNX633AS = example of s6, one hasMet
+# for two Events (hasmet_event_cardinality_20261129.csv; mapping 2.x/4.x link
+# only the last Event). FIXTURE10EVENTC has no property besides about and
+# must pass (the row does not count such nodes).
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- conforming -------------------------------------------------------------
+item:5ODCM46WL6NHP2ZVX2ELIOJW6R52P554 a edm:ProvidedCHO ;
+    edm:hasMet <urn:ddbedm:J6CH4JXNOUIRWNEIZUW63LHWCS76CQT7> .
+<urn:ddbedm:J6CH4JXNOUIRWNEIZUW63LHWCS76CQT7> a edm:Event ;
+    edm:hasType lido:lido00012 .
+
+# --- violating --------------------------------------------------------------
+item:222DHTXHHUADPHDAPF3YOB6AUNX633AS a edm:ProvidedCHO ;
+    edm:hasMet <urn:ddbedm:FIXTURE10EVENTB> .
+<urn:ddbedm:FIXTURE10EVENTA> a edm:Event ;          # unlinked: violation
+    edm:hasType lido:lido00007 .
+<urn:ddbedm:FIXTURE10EVENTB> a edm:Event ;          # linked: passes
+    edm:hasType lido:lido00001 .
+<urn:ddbedm:FIXTURE10EVENTC> a edm:Event .          # about only: passes

@@ -1,0 +1,34 @@
+# E1 batch 1, graph/ddbedm. CQ02-0011 "Which objects are recordings of German folk songs?" (subject; media-type)
+# Subject: Volkslied (GND 4063852-2) and the literal "Volkslied < deutsch >"; recordings = edm:type "SOUND" or "VIDEO".
+# "German" is in the label only for "Volkslied < deutsch >"; the reading reports which label answers.
+# Label branch: literal dc:subject values, and record-internal concepts (urn:ddbedm:<id>) under dcterms:subject with
+# their label; both matched by exact label in every language-tag variant seen in the Parquet (plain, de/ger/deu, zxx,
+# en/eng; und for tags the transform normalised). Counts below the Parquet's mean a missing variant, not missing data.
+# Lookups: data/processed/analysis/e1_cq02_batch_authorities_20261211.csv (IRIs), e1_cq02_batch_labels_20261211.csv
+# (exact labels and tags).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via ?etype (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?si { <http://d-nb.info/gnd/4063852-2> <https://d-nb.info/gnd/4063852-2> }
+      VALUES ?sp { dc:subject dcterms:subject }
+      ?cho ?sp ?si BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?sl { "Volkslied" "Volkslied"@de "Volkslied"@ger "Volkslied"@deu
+                "Volkslied"@zxx "Volkslied"@und "Volkslied"@en "Volkslied"@eng
+                "Volkslied < deutsch >" "Volkslied < deutsch >"@de "Volkslied < deutsch >"@ger "Volkslied < deutsch >"@deu
+                "Volkslied < deutsch >"@zxx "Volkslied < deutsch >"@und "Volkslied < deutsch >"@en "Volkslied < deutsch >"@eng }
+      ?cho dc:subject ?sl BIND("literal" AS ?via) }
+    UNION
+    { VALUES ?sl2 { "Volkslied" "Volkslied"@de "Volkslied"@ger "Volkslied"@deu
+                "Volkslied"@zxx "Volkslied"@und "Volkslied"@en "Volkslied"@eng
+                "Volkslied < deutsch >" "Volkslied < deutsch >"@de "Volkslied < deutsch >"@ger "Volkslied < deutsch >"@deu
+                "Volkslied < deutsch >"@zxx "Volkslied < deutsch >"@und "Volkslied < deutsch >"@en "Volkslied < deutsch >"@eng }
+      ?sc rdfs:label|skos:prefLabel ?sl2 . ?cho dcterms:subject ?sc BIND("concept" AS ?via) }
+    VALUES ?etype { "SOUND" "VIDEO" }
+    ?cho edm:type ?etype .
+  }
+} GROUP BY ?via ?etype

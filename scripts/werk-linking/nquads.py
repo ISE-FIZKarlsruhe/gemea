@@ -12,9 +12,15 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import sys
 from pathlib import Path
 from types import TracebackType
 from typing import IO
+
+# The MOCHO and EDM namespaces have one home, the transform constants (sprint-01 draft 19); the hyphenated
+# werk-linking folder is no package, so scripts/ goes on the path as in check_cortex_issues.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from transform.constants import EDM_NS, MOCHO_NS
 
 GEMEA = "https://gemea.ise.fiz-karlsruhe.de/"
 RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -24,11 +30,15 @@ XSD = "http://www.w3.org/2001/XMLSchema#"
 PROV = "http://www.w3.org/ns/prov#"
 PROVCRED = "https://prov-cred.org/ns/"
 MLS = "http://www.w3.org/ns/mls#"
-MOCHO = "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#"
+MOCHO = MOCHO_NS
+MO = "http://purl.org/ontology/mo/"
 RDAC = "http://rdaregistry.info/Elements/c/"
 SKOS = "http://www.w3.org/2004/02/skos/core#"
 VOID = "http://rdfs.org/ns/void#"
 DCTERMS = "http://purl.org/dc/terms/"
+CRM = "http://www.cidoc-crm.org/cidoc-crm/"
+LRMOO = "http://iflastandards.info/ns/lrm/lrmoo/"
+EDM = EDM_NS
 
 GRAPH_WORK = GEMEA + "graph/work"
 GRAPH_PROV = GEMEA + "graph/prov"

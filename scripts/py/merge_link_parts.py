@@ -6,17 +6,18 @@
 #                   --output data/processed/nerl-gnd/werk_links.csv \
 #                   [--input data/processed/nerl-gnd/werk_spans.jsonl] [--force] [--dry-run]
 # Inputs:       --parts  finished link_gnd_local.py outputs, in input order; each with its
-#                        <part>.parts/run.json (with an output entry), <stem>_status_by_group.csv
-#                        and <stem>_term_timing.csv next to it.
+#                        <part>.parts/run.json (with an output entry), <stem>_status_by_group.csv,
+#                        <stem>_term_timing.csv and <stem>_creator_is_work.csv next to it.
 #               --input  optional: the step 1 file the parts were split from; its line count must
 #                        equal the merged rows.
 # Outputs:      --output the links CSV (link_gnd_local.OUTPUT_COLUMNS), the parts in the order given.
 #               <stem>_status_by_group.csv and <stem>_term_timing.csv, as link_gnd_local.py writes
 #                   them: records and high-confidence links summed per type_group and status; per
 #                   term, records, names scored and seconds summed over the parts.
-#               <stem>_merge.json: the run ID and earliest start the parts share,
+#               <stem>_creator_is_work.csv: the parts' creator check rows joined in part order.
+#               <stem>_merge.json: the run ID and earliest start the parts share (werklink-D11),
 #                   each part's input, run settings and output checksum, and the merged output's
-#                   SHA-256, rows and status counts.
+#                   SHA-256, rows, status counts and creator check counts (werklink-D13).
 #               Exit codes: 0 success, 1 failure, 2 usage error.
 # Dependencies: link_gnd_local.py in the same folder (pyarrow, rapidfuzz).
 # Assumptions:  Every part ran with the same commit, code, GND tables and settings; the merge stops
@@ -40,9 +41,11 @@ from pathlib import Path
 from typing import Any
 
 from link_gnd_local import (
+    CREATOR_FLAG_COLUMNS,
     OUTPUT_COLUMNS,
     SUMMARY_COLUMNS,
     TIMING_COLUMNS,
+    creator_flag_path,
     git_state,
     sha256,
     side_outputs,
@@ -71,6 +74,8 @@ def part_state(part: Path) -> dict[str, Any]:
         die(f"{part} has not finished (no output entry in {state_path}); rerun its link_gnd_local.py command")
     if output["sha256"] != sha256(part):
         die(f"{part} differs from the SHA-256 in {state_path}; rerun that part with --restart")
+    if "creator_is_work" not in output:
+        die(f"{state_path} has no creator check counts: {part} ran before the check; rerun that part with --restart")
     return state
 
 
@@ -178,6 +183,16 @@ def merged_timing(parts: list[Path]) -> list[list[Any]]:
     return sorted(rows, key=lambda row: (-row[6], row[0]))
 
 
+def merged_creator_flags(parts: list[Path]) -> tuple[list[list[str]], dict[str, int]]:
+    """The parts' creator check rows in part order, and their record and value counts."""
+    rows = [
+        [row[c] for c in CREATOR_FLAG_COLUMNS]
+        for part in parts
+        for row in read_rows(creator_flag_path(part), CREATOR_FLAG_COLUMNS)
+    ]
+    return rows, {"records": len({row[0] for row in rows}), "values": len(rows)}
+
+
 def count_lines(path: Path) -> int:
     with open(path, "rb") as f:
         return sum(1 for line in f if line.strip())
@@ -188,7 +203,11 @@ def count_lines(path: Path) -> int:
 
 def outputs(output: Path) -> list[Path]:
     summary, timing = side_outputs(output)
-    return [output, summary, timing, output.with_name(f"{output.stem}_merge.json")]
+    return [output, summary, timing, creator_flag_path(output), merge_record_path(output)]
+
+
+def merge_record_path(output: Path) -> Path:
+    return output.with_name(f"{output.stem}_merge.json")
 
 
 def preflight(args: argparse.Namespace) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -243,9 +262,14 @@ def main(argv: list[str] | None = None) -> int:
             die(f"merged {rows} rows but the parts' run.json give {sum(part_rows)}; check the parts")
         if args.input is not None and count_lines(args.input) != rows:
             die(f"merged {rows} rows but {args.input} has {count_lines(args.input)} records; a part is missing")
+        flag_rows, flags = merged_creator_flags(args.parts)
+        expected_flags = sum(state["output"]["creator_is_work"]["values"] for state in states)
+        if flags["values"] != expected_flags:
+            die(f"the parts' creator check CSVs hold {flags['values']} rows, their run.json {expected_flags}; rerun the parts")
         summary_path, timing_path = side_outputs(args.output)
         write_csv_atomic(summary_path, SUMMARY_COLUMNS, merged_summary(args.parts))
         write_csv_atomic(timing_path, TIMING_COLUMNS, merged_timing(args.parts))
+        write_csv_atomic(creator_flag_path(args.output), CREATOR_FLAG_COLUMNS, flag_rows)
         commit, dirty = git_state()
         record = {
             "merged_by": {"script": "scripts/py/merge_link_parts.py", "commit": commit, "uncommitted_changes": dirty},
@@ -260,14 +284,18 @@ def main(argv: list[str] | None = None) -> int:
                 "sha256": sha256(temp),
                 "rows": rows,
                 "statuses": dict(sorted(statuses.items())),
+                "creator_is_work": flags,
                 "finished_at": datetime.now(timezone.utc).isoformat(),  # noqa: UP017 (3.9-compatible)
             },
         }
-        write_atomic(outputs(args.output)[3], json.dumps(record, indent=2, ensure_ascii=False))
+        write_atomic(merge_record_path(args.output), json.dumps(record, indent=2, ensure_ascii=False))
         os.replace(temp, args.output)
     finally:
         temp.unlink(missing_ok=True)
-    logger.info("Merged %d parts, %d rows -> %s; statuses %s", len(args.parts), rows, args.output, dict(statuses))
+    logger.info(
+        "Merged %d parts, %d rows -> %s; statuses %s; creator check %s",
+        len(args.parts), rows, args.output, dict(statuses), flags,
+    )  # fmt: skip
     return 0
 
 

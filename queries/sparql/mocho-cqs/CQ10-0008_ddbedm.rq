@@ -1,0 +1,10 @@
+# E1 batch 3, graph/ddbedm. CQ10-0008 "What is the identifier of "Faust (1925/1926) - Filmanfang"?"
+# No template fits. One record has this title (Media Library; e1_cq10_batch_authorities_20261212.csv).
+# Identifiers: the record IRI and its dc:identifier values.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT ?cho ?identifier WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    ?cho dc:title "Faust (1925/1926) - Filmanfang"@ger .
+    OPTIONAL { ?cho dc:identifier ?identifier }
+  }
+}

@@ -1,0 +1,16 @@
+# E1 batch 4, graph/ddbedm. CQ11-0001 "Which other archives have records of Goethe's Faust?"
+# Goethe's Faust = records with Goethe (GND 118540238, or his literal forms) as creator or contributor and Faust in
+# the title (e1_cq08_batch_authorities_20261211.csv); the title filter runs on Goethe's records only.
+# Grouped by data provider. graph/ddbedm has no sector, so which providers
+# are archives is read from the provider, not selected by the query.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?provider (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ai { <http://d-nb.info/gnd/118540238> <https://d-nb.info/gnd/118540238> } VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai ; dc:title ?t FILTER(CONTAINS(STR(?t), "Faust")) ?agg edm:aggregatedCHO ?cho ; edm:dataProvider ?provider FILTER(isIRI(?provider)) }
+    UNION
+    { VALUES ?al { "Goethe, Johann Wolfgang von"@zxx "Johann Wolfgang von Goethe (Geistige Schöpfung)"@zxx "Goethe, Johann Wolfgang"@zxx } VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?al ; dc:title ?t FILTER(CONTAINS(STR(?t), "Faust")) ?agg edm:aggregatedCHO ?cho ; edm:dataProvider ?provider FILTER(isIRI(?provider)) }
+  }
+} GROUP BY ?provider ORDER BY DESC(?records)

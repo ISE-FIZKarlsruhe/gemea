@@ -1,0 +1,8 @@
+# Which objects are about Ludwig II of Bavaria?
+# Counts the records in graph/mocho (the same records transformed to MOCHO v2.0) whose subject is his GND IRI (118574892).
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    ?cho dcterms:subject <https://d-nb.info/gnd/118574892> .
+  }
+}

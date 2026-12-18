@@ -1,0 +1,14 @@
+# E1 pilot, graph/ddbedm, revision 2 of CQ02-0009 (v1: HTTP 504 at 30 s, 2026-12-01).
+# Change: direct creator path only (event branch dropped, as for CQ02-0008 v2); OPTIONAL on dc:type replaced by
+# two plain counts in one row: all Münter records, and those typed Gemälde.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT ?typed (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?a { <http://d-nb.info/gnd/118585525> <https://d-nb.info/gnd/118585525> }
+    ?cho dc:creator ?a .
+    { BIND("all" AS ?typed) }
+    UNION
+    { VALUES ?ty { <http://vocab.getty.edu/aat/300033618> <http://d-nb.info/gnd/4122164-3> <https://d-nb.info/gnd/4122164-3> }
+      ?cho dc:type ?ty BIND("Gemälde" AS ?typed) }
+  }
+} GROUP BY ?typed

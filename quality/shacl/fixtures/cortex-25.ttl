@@ -1,0 +1,30 @@
+# Fixture for `CORTEX-25 internal IDs instead of URIs`.
+# All IDs real: Event PDGYVKM2ILW5475GDPUDW5ABOMPOTJNR (inventory row), Agent
+# KSWCWFQHAOH6LYB64RG22HO3QV3XU2PT 'Goethe, Johann Wolfgang von' and TimeSpan
+# /timeBeginEnd (goethe_faust_internal_id_reuse_20261129.csv, inventory row),
+# CHO 222NZKK63TNRLC2VETRV722VKBDSUVGL (goethe_faust_internal_ids_20261129.csv).
+# Conforming agents from faust-examples.nq. The node pairing is illustrative.
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- conforming -------------------------------------------------------------
+item:222NZKK63TNRLC2VETRV722VKBDSUVGL a edm:ProvidedCHO ;
+    dc:creator <http://d-nb.info/gnd/118540238> ;
+    edm:hasMet <urn:ddbedm:PDGYVKM2ILW5475GDPUDW5ABOMPOTJNR> .
+<http://d-nb.info/gnd/118540238> a edm:Agent .
+<http://www.deutsche-digitale-bibliothek.de/organization/PE423JPDSCU6C72BAC2PUBOHAINDRGFO> a edm:Agent .
+
+# --- violating --------------------------------------------------------------
+<urn:ddbedm:PDGYVKM2ILW5475GDPUDW5ABOMPOTJNR> a edm:Event ;
+    edm:occurredAt <urn:ddbedm:/timeBeginEnd> ;
+    crm:P11_had_participant <urn:ddbedm:KSWCWFQHAOH6LYB64RG22HO3QV3XU2PT> .
+<urn:ddbedm:/timeBeginEnd> a edm:TimeSpan .
+<urn:ddbedm:KSWCWFQHAOH6LYB64RG22HO3QV3XU2PT> a edm:Agent ;
+    skos:prefLabel "Goethe, Johann Wolfgang von" .

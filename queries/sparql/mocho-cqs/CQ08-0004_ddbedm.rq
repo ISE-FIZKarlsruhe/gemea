@@ -1,0 +1,21 @@
+# What are the works of Thomas Mann and the DDB objects associated with them?
+# DDB-EDM has no work level, so this counts records: the records in graph/ddbedm (the DDB-EDM records as DDB publishes them) with Thomas Mann as dc:creator or
+# dc:contributor, by his GND IRI (118577166, http and https) or by his name where the source gives no identifier,
+# split into top-level records and parts (dcterms:isPartOf; some parts point to a collection name, not a record).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?via ?isPart (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ai { <http://d-nb.info/gnd/118577166> <https://d-nb.info/gnd/118577166> }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?al { "Mann, Thomas"@zxx }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?al BIND("literal" AS ?via) }
+    OPTIONAL { ?cho dcterms:isPartOf ?parent }
+    BIND(BOUND(?parent) AS ?isPart)
+  }
+} GROUP BY ?via ?isPart

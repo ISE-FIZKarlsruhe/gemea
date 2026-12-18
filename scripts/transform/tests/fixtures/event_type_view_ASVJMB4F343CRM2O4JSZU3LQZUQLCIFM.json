@@ -1,0 +1,1456 @@
+{
+  "properties": {
+    "item-id": "ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM",
+    "dataset-id": "72505183840680216fdaQ",
+    "dataset-label": "Gesamtlieferung - Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte, Halle - LIDO",
+    "revision-id": "23",
+    "ingest-date": "2025-05-19T09:59:46+0200",
+    "cortex-type": "Kultur",
+    "mapping-version": "6.8",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte003",
+      "",
+      ""
+    ],
+    "provider-name": "Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte",
+    "provider-europeana-name": "",
+    "provider-parent-id": "",
+    "provider-facebook": "",
+    "provider-twitter": "",
+    "provider-uri": "http://archlsa.de/",
+    "provider-email": "sekretariat@lda.stk.sachsen-anhalt.de",
+    "provider-collection": "",
+    "provider-item-id": "DE-MUS-805310/316903",
+    "provider-item-id-type": "",
+    "provider-id": "oid1711551586073",
+    "provider-ddb-id": "NLKWUFAILTUTP6PAX27OY7ZFJPM534Q5",
+    "provider-isil": "http://ld.zdb-services.de/resource/organisations/DE-MUS-805310",
+    "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/oid1711551586073.png",
+    "provider-longitude": "11.9726512",
+    "provider-latitude": "51.48349889999999",
+    "provider-state": "Sachsen-Anhalt",
+    "provider-parents": {
+      "parents": null
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "JQVD3SBFYAVIRPNCFWTNRFVSBILKQJCS",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "http://www.kenom.de/id/record_DE-MUS-805310_kenom_316903",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": {
+          "resource": "https://www.kenom.de/iiif/image/record_DE-MUS-805310_kenom_316903/record_DE-MUS-805310_kenom_316903_vs.jpg/full/300,/0/default.jpg",
+          "lang": null,
+          "$": ""
+        },
+        "edmRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/NLKWUFAILTUTP6PAX27OY7ZFJPM534Q5",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": {
+          "resource": "https://www.kenom.de/iiif/image/record_DE-MUS-805310_kenom_316903/record_DE-MUS-805310_kenom_316903_vs.jpg/full/300,/0/default.jpg",
+          "lang": null,
+          "$": ""
+        },
+        "aggregator": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/organization/BX2EUQK6ZB7Z7Q7MV36K7QSFRLEP4WTY",
+          "lang": null,
+          "$": ""
+        },
+        "hasView": [
+          {
+            "resource": "https://www.kenom.de/iiif/image/record_DE-MUS-805310_kenom_316903/record_DE-MUS-805310_kenom_316903_rs.jpg/full/300,/0/default.jpg",
+            "$": ""
+          }
+        ]
+      },
+      "WebResource": [
+        {
+          "about": "http://www.kenom.de/id/record_DE-MUS-805310_kenom_316903",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": "LDA-Sachsen-Anhalt, O.S.C.A.R."
+        },
+        {
+          "about": "https://www.kenom.de/iiif/image/record_DE-MUS-805310_kenom_316903/record_DE-MUS-805310_kenom_316903_vs.jpg/full/300,/0/default.jpg",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": "LDA-Sachsen-Anhalt, O.S.C.A.R."
+        },
+        {
+          "about": "https://www.kenom.de/iiif/image/record_DE-MUS-805310_kenom_316903/record_DE-MUS-805310_kenom_316903_rs.jpg/full/300,/0/default.jpg",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt002",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": null,
+          "dcTermsRights": {
+            "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": "LDA-Sachsen-Anhalt, O.S.C.A.R."
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt002",
+          "notation": "mediatype_002",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte003",
+          "notation": "sec_03",
+          "prefLabel": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/4040629-5",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Münze"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/BX2EUQK6ZB7Z7Q7MV36K7QSFRLEP4WTY",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "KENOM - Virtuelles Münzkabinett"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/NLKWUFAILTUTP6PAX27OY7ZFJPM534Q5",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte003",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/1153559412",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Katholische Kirche. Diözese Münster (Westf)"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "ROT5X7VZ5KDBFXE56JSD64GBZ3QPRBNK",
+            "$": ""
+          }
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM",
+        "hasType": [
+          {
+            "resource": "http://d-nb.info/gnd/4040629-5",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hasMet": [
+          {
+            "resource": "ROT5X7VZ5KDBFXE56JSD64GBZ3QPRBNK",
+            "$": ""
+          }
+        ],
+        "edmType": "IMAGE",
+        "description": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Vorderseite: Umschrift umlaufend im Uhrzeigersinn: MON:CATHED:ECCLES:MONASTE:; unter dem Brustbild: S•P. Brustbild des heiligen Pauls frontal, in rechter Hand Schwert"
+          },
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Rückseite: im Feld: ✥IIII✥ / PFENNING / 1762. "
+          }
+        ],
+        "contributor": [
+          {
+            "resource": "http://d-nb.info/gnd/1153559412",
+            "lang": "zxx",
+            "$": "Katholische Kirche. Diözese Münster (Westf) (Münzstand)"
+          }
+        ],
+        "format": {
+          "resource": "http://d-nb.info/gnd/4323176-7",
+          "lang": "ger",
+          "$": "Walzenprägung (Material/Technik)"
+        },
+        "identifier": [
+          "8938:00105:110 (Inventarnummer)"
+        ],
+        "date": [
+          "1762 (Production Herstellung)"
+        ],
+        "dcType": [
+          {
+            "resource": "http://d-nb.info/gnd/4040629-5",
+            "lang": "ger",
+            "$": "Münze"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": "ger",
+          "$": "Münze, 4 Pfennig, 1762"
+        },
+        "spatial": [
+          {
+            "resource": "http://sws.geonames.org/2867543",
+            "lang": "ger",
+            "$": "Münster (Westf) (Münzstätte/Ausgabeort) (Herstellung)"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/1153559412",
+            "lang": "ger",
+            "$": "Katholische Kirche. Diözese Münster (Westf) (Domkapitel) (Herstellung)"
+          }
+        ],
+        "alternative": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "4 Pfennig, 1762\nKatholische Kirche. Diözese Münster (Westf)"
+          }
+        ],
+        "extent": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Durchmesserdiameter: 25.32 mm"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Gewichtweight: 3.54 g"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Stempelstellungorientation: 6 h"
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "ROT5X7VZ5KDBFXE56JSD64GBZ3QPRBNK",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00003",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": [
+            {
+              "resource": "http://sws.geonames.org/2867543https://sws.geonames.org/2867543",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/1153559412",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "occuredAt": [
+            {
+              "resource": "KRM3A63TB2UA5REI56XRUFP35YKIRE2X",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "P11_had_participant": [
+            {
+              "resource": "http://d-nb.info/gnd/1153559412",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        }
+      ],
+      "Place": [
+        {
+          "about": "http://sws.geonames.org/2867543https://sws.geonames.org/2867543",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Münster (Westf)"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/1153559412",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Katholische Kirche. Diözese Münster (Westf)"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": {
+        "about": "KRM3A63TB2UA5REI56XRUFP35YKIRE2X",
+        "begin": {
+          "lang": null,
+          "$": "1762-01-01"
+        },
+        "end": {
+          "lang": null,
+          "$": "1762-12-31"
+        }
+      }
+    }
+  },
+  "indexing-profile": {
+    "item-id": "ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Münster (Westf)"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Münster (Westf)"
+        ]
+      },
+      {
+        "name": "place_fct_normdata",
+        "value": [
+          "http://sws.geonames.org/2867543https://sws.geonames.org/2867543"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Katholische Kirche. Diözese Münster (Westf)"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Katholische Kirche. Diözese Münster (Westf)"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Katholische Kirche. Diözese Münster (Westf)",
+          "Katholische Kirche. Diözese Münster (Westf)_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Katholische Kirche. Diözese Münster (Westf)",
+          "Katholische Kirche. Diözese Münster (Westf)_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/1153559412"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_normdata",
+        "value": [
+          "http://d-nb.info/gnd/1153559412",
+          "http://d-nb.info/gnd/1153559412_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Münze"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Münze"
+        ]
+      },
+      {
+        "name": "keywords_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/4040629-5"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Münze"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Münze"
+        ]
+      },
+      {
+        "name": "objecttype_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/4040629-5"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_002"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "KENOM - Virtuelles Münzkabinett",
+          "Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "KENOM - Virtuelles Münzkabinett",
+          "Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/BX2EUQK6ZB7Z7Q7MV36K7QSFRLEP4WTY",
+          "http://www.deutsche-digitale-bibliothek.de/organization/NLKWUFAILTUTP6PAX27OY7ZFJPM534Q5"
+        ]
+      },
+      {
+        "name": "dataprovider_fct",
+        "value": [
+          "Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_autocomplete",
+        "value": [
+          "Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/NLKWUFAILTUTP6PAX27OY7ZFJPM534Q5"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_03"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2025-05-19T09:59:46+0200"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "image",
+    "type": "Kultur",
+    "title": "Münze, 4 Pfennig, 1762",
+    "subtitle": "Münze",
+    "thumbnail": {
+      "href": "197ed683-1690-436e-9007-797851f8350c"
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "DE-MUS-805310/316903",
+      "label": "Münze, 4 Pfennig, 1762",
+      "title": "Münze, 4 Pfennig, 1762",
+      "subtitle": "Münze",
+      "rights": "",
+      "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "http://www.kenom.de/id/record_DE-MUS-805310_kenom_316903",
+      "category": "Kultur",
+      "media": "image",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "institution": {
+        "id": "NLKWUFAILTUTP6PAX27OY7ZFJPM534Q5",
+        "url": "http://archlsa.de/",
+        "name": "Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte",
+        "logo-institution-ddbid": "NLKWUFAILTUTP6PAX27OY7ZFJPM534Q5"
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_mus_neu_015",
+              "name": "AlternativTitel",
+              "value": [
+                {
+                  "content": "4 Pfennig, 1762 Katholische Kirche. Diözese Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_020",
+              "name": "Objekt Bezeichnung",
+              "value": [
+                {
+                  "content": "Münze",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_050",
+              "name": "Objektbeschreibung",
+              "value": [
+                {
+                  "content": "Vorderseite: Umschrift umlaufend im Uhrzeigersinn: MON:CATHED:ECCLES:MONASTE:; unter dem Brustbild: S•P. Brustbild des heiligen Pauls frontal, in rechter Hand Schwert",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Rückseite: im Feld: ✥IIII✥ / PFENNING / 1762.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_060",
+              "name": "Material/Technik",
+              "value": [
+                {
+                  "content": "Kupfer; geprägt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_070",
+              "name": "Maße",
+              "value": [
+                {
+                  "content": "Durchmesser: 25.32 mm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Gewicht: 3.54 g",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Stempelstellung: 6 h",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Herstellung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf) (Münzstand)",
+                  "resource": "http://d-nb.info/gnd/1153559412",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_120",
+              "name": "(wo)",
+              "value": [
+                {
+                  "content": "Münster (Westf) (Münzstätte/Ausgabeort)",
+                  "resource": "http://d-nb.info/gnd/4040608-8",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf) (Domkapitel)",
+                  "resource": "http://d-nb.info/gnd/1153559412",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "1762",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_330",
+              "name": "Verwandtes Objekt/Literatur",
+              "value": [
+                {
+                  "content": "Literatur zum Typ: <a href=\"https://kxp.k10plus.de/DB=2.1/PPNSET?PPN=87283400X\">G. S. Cuhaj, „Standard catalog of world coins 1701-1800“. Krause Publications, a division of F+W Media, Inc., Iola, WI], 2013. (KM#439) Seite/Nr.: KM#439</a>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Vergleichssammlung Sammlung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_340",
+              "name": "Klassifikation",
+              "value": [
+                {
+                  "content": "4 Pfennig (Spezialklassifikation: Nominal)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Original (Spezialklassifikation: Authentizität)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_400",
+              "name": "Standort",
+              "value": [
+                {
+                  "content": "Landesmuseum für Vorgeschichte Halle",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_410",
+              "name": "Inventarnummer",
+              "value": [
+                {
+                  "content": "8938:00105:110",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Münze, 4 Pfennig, 1762",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_050",
+              "name": "description",
+              "value": [
+                {
+                  "content": "Vorderseite: Umschrift umlaufend im Uhrzeigersinn: MON:CATHED:ECCLES:MONASTE:; unter dem Brustbild: S•P. Brustbild des heiligen Pauls frontal, in rechter Hand Schwert",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Rückseite: im Feld: ✥IIII✥ / PFENNING / 1762.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "4 Pfennig (Spezialklassifikation: Nominal)Original (Spezialklassifikation: Authentizität)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Vorderseite: Umschrift umlaufend im Uhrzeigersinn: MON:CATHED:ECCLES:MONASTE:; unter dem Brustbild: S•P. Brustbild des heiligen Pauls frontal, in rechter Hand Schwert",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Rückseite: im Feld: ✥IIII✥ / PFENNING / 1762.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf) (Münzstand)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Diözese Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Diözese Münster",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diöcese Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Diöcese Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diöcese Münster",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Diöcese Münster",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Bistum Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bistum Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Bistum Münster",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bistum Münster",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Bisthum Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bisthum Münster (Westf)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Bisthum Münster",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Bisthum Münster",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Dioecesis Monasteriensis",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Dioecesis Monasteriensis",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Bischof",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Ordinariat",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Priesterrat",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Referat Landseelsorge",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Dezernat Schule und Erziehung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Hauptabteilung Seelsorge",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Pressestelle",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Dezernat für Seelsorge und Laienapostolat",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Referat Altenseelsorge",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Abteilung Schüler, Eltern, Lehrer",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Abteilung Religionspädagogik",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Referat Frauenseelsorge",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Abteilung Bauwesen",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Katholische Kirche. Diözese Münster (Westf). Bischöflicher Stuhl",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "begin_time",
+              "name": "Anfang",
+              "value": [
+                {
+                  "content": "643194",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "end_time",
+              "name": "Ende",
+              "value": [
+                {
+                  "content": "643558",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://creativecommons.org/publicdomain/zero/1.0/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_001",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "aggregator_id",
+              "name": "aggregator_id",
+              "value": [
+                {
+                  "content": "oid1525352926006",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "72505183840680216fdaQ",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "Gesamtlieferung - Landesamt für Denkmalpflege und Archäologie Sachsen-Anhalt - Landesmuseum für Vorgeschichte, Halle - LIDO",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "11480657338363700PfXX",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "oid1525352926006",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "6.8",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "lido",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://www.lido-schema.org/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM",
+      "record": {
+        "ref": "ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM",
+        "href": "/items/ASVJMB4F343CRM2O4JSZU3LQZUQLCIFM/source/record",
+        "type": "http://www.lido-schema.org/",
+        "id": null
+      }
+    }
+  },
+  "aggregator-info": {
+    "aggregator-domains": {
+      "aggregatorDomainList": [
+        "http://ddb.vocnet.org/sparte/sparte006",
+        "",
+        ""
+      ]
+    },
+    "aggregator-name": "KENOM - Virtuelles Münzkabinett",
+    "aggregator-europeana-name": null,
+    "aggregator-europeana-id": null,
+    "aggregator-parent-id": "",
+    "aggregator-facebook": null,
+    "aggregator-twitter": null,
+    "aggregator-uri": "https://www.kenom.de",
+    "aggregator-email": "duehrkohp@gbv.de",
+    "aggregator-collection": null,
+    "aggregator-item-id": null,
+    "aggregator-item-id-type": "",
+    "aggregator-id": "oid1525352926006",
+    "aggregator-ddb-id": "BX2EUQK6ZB7Z7Q7MV36K7QSFRLEP4WTY",
+    "aggregator-isil": null,
+    "aggregator-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/oid1525352926006.png",
+    "aggregator-longitude": "9.9358179",
+    "aggregator-latitude": "51.5400097",
+    "aggregator-state": null,
+    "aggregator-parents": null
+  },
+  "binaries": {
+    "binary": [
+      {
+        "ref": "197ed683-1690-436e-9007-797851f8350c",
+        "name": "Münze, 4 Pfennig, 1762",
+        "name2": "Fotograf*in: LDA-Sachsen-Anhalt, O.S.C.A.R.",
+        "name3": null,
+        "kind": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "https://www.kenom.de/iiif/image/record_DE-MUS-805310_kenom_316903/record_DE-MUS-805310_kenom_316903_vs.jpg/full/300,/0/default.jpg",
+        "license_group": "rights_001"
+      },
+      {
+        "ref": "dae3e606-573b-42ee-b4fd-8558913a82ec",
+        "name": "Münze, 4 Pfennig, 1762",
+        "name2": "Fotograf*in: LDA-Sachsen-Anhalt, O.S.C.A.R.",
+        "name3": null,
+        "kind": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "mimetype": "image/jpeg",
+        "position": 2,
+        "primary": false,
+        "local_pathname": "https://www.kenom.de/iiif/image/record_DE-MUS-805310_kenom_316903/record_DE-MUS-805310_kenom_316903_rs.jpg/full/300,/0/default.jpg",
+        "license_group": "rights_001"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

@@ -1,0 +1,1506 @@
+{
+  "properties": {
+    "item-id": "2PEVEVWFMEN4YI3NKB2734MAOH553SCN",
+    "dataset-id": "8214877930552945wTgL",
+    "dataset-label": "Gesamtlieferung: SLUB-Mediathek (AdS) - LIDO",
+    "revision-id": "11",
+    "ingest-date": "2025-05-05T11:02:09+0200",
+    "cortex-type": "Kultur",
+    "mapping-version": "6.3",
+    "automatically-translated": false
+  },
+  "provider-info": {
+    "domains": [
+      "http://ddb.vocnet.org/sparte/sparte005",
+      "",
+      ""
+    ],
+    "provider-name": "SLUB Dresden. Musik und AV-Medien",
+    "provider-europeana-name": "",
+    "provider-parent-id": "00014072",
+    "provider-facebook": "",
+    "provider-twitter": "https://twitter.com/slubdresden",
+    "provider-uri": "https://www.slub-dresden.de/sammlungen/av-medien-mediathek/",
+    "provider-email": "Mediathek@slub-dresden.de",
+    "provider-collection": "",
+    "provider-item-id": "DE-14_90000051_fon_snp_a_006953_01.mp3",
+    "provider-item-id-type": "",
+    "provider-id": "oid1470131600302",
+    "provider-ddb-id": "JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+    "provider-isil": "http://ld.zdb-services.de/resource/organisations/DE-14",
+    "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/oid1470131600302.jpg",
+    "provider-longitude": "13.73593",
+    "provider-latitude": "51.02874",
+    "provider-state": "Sachsen",
+    "provider-parents": {
+      "parents": [
+        {
+          "provider-name": "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden",
+          "domains": [
+            "http://ddb.vocnet.org/sparte/sparte002",
+            "",
+            ""
+          ],
+          "provider-parent-id": "",
+          "provider-uri": "http://www.slub-dresden.de",
+          "provider-email": "",
+          "provider-collection": "",
+          "provider-item-id-type": "",
+          "provider-id": "00014072",
+          "provider-ddb-id": "265BI7NE7QBS4NQMZCCGIVLFR73OCOSL",
+          "provider-logo": "https://registrierung.deutsche-digitale-bibliothek.de/logos/00014072.jpg",
+          "provider-longitude": "13.73593",
+          "provider-latitude": "51.02874",
+          "aggregator": false
+        }
+      ]
+    }
+  },
+  "edm": {
+    "RDF": {
+      "Aggregation": {
+        "about": "PBM3YHBNYB4VDO63HPU5KL7PGAYUGK22",
+        "aggregatedCHO": {
+          "resource": "http://www.deutsche-digitale-bibliothek.de/item/2PEVEVWFMEN4YI3NKB2734MAOH553SCN",
+          "lang": null,
+          "$": ""
+        },
+        "isShownAt": {
+          "resource": "http://mediathek.slub-dresden.de/ton90000051.html",
+          "lang": null,
+          "$": ""
+        },
+        "isShownBy": null,
+        "edmRights": {
+          "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "dcTermsRights": {
+          "resource": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "lang": null,
+          "$": ""
+        },
+        "provider": "Deutsche Digitale Bibliothek",
+        "dataProvider": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "SLUB Dresden. Musik und AV-Medien"
+          },
+          {
+            "resource": "http://www.deutsche-digitale-bibliothek.de/organization/JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "object": null,
+        "aggregator": null,
+        "hasView": null
+      },
+      "WebResource": [
+        {
+          "about": "http://mediathek.slub-dresden.de/ton90000051.html",
+          "type": {
+            "resource": "http://ddb.vocnet.org/medientyp/mt001",
+            "lang": null,
+            "$": ""
+          },
+          "edmRights": {
+            "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "dcTermsRights": {
+            "resource": "http://rightsstatements.org/vocab/InC/1.0/",
+            "lang": null,
+            "$": ""
+          },
+          "creator": null
+        }
+      ],
+      "Concept": [
+        {
+          "about": "http://ddb.vocnet.org/medientyp/mt001",
+          "notation": "mediatype_001",
+          "prefLabel": null
+        },
+        {
+          "about": "http://ddb.vocnet.org/sparte/sparte005",
+          "notation": "sec_05",
+          "prefLabel": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/4135113-7",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Schellackplatte"
+          }
+        },
+        {
+          "about": "V4UGTNVOOOFRV3TSHQ3AGXXD4XRNS626",
+          "notation": null,
+          "prefLabel": {
+            "resource": null,
+            "lang": "ger",
+            "$": "Sprechplatte & Sprachstudie & Sorbisch & Predigt"
+          }
+        }
+      ],
+      "Agent": [
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "SLUB Dresden. Musik und AV-Medien"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": {
+            "resource": "http://ddb.vocnet.org/sparte/sparte005",
+            "$": ""
+          },
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": [
+            {
+              "resource": "http://www.deutsche-digitale-bibliothek.de/organization/265BI7NE7QBS4NQMZCCGIVLFR73OCOSL",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://www.deutsche-digitale-bibliothek.de/organization/265BI7NE7QBS4NQMZCCGIVLFR73OCOSL",
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": null
+        },
+        {
+          "about": "http://d-nb.info/gnd/64251-4",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "OSD3KCCK2G6BUT46DEXVTAMMNOMMXOXB",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/10345365-9",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Carl Lindström GmbH. Kultur-Abteilung"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "OSD3KCCK2G6BUT46DEXVTAMMNOMMXOXB",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/64251-4",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "OSD3KCCK2G6BUT46DEXVTAMMNOMMXOXB",
+            "$": ""
+          }
+        },
+        {
+          "about": "http://d-nb.info/gnd/64251-4",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "OSD3KCCK2G6BUT46DEXVTAMMNOMMXOXB",
+            "$": ""
+          }
+        },
+        {
+          "about": "LWFTCN4EZE6OQIX5LG7LYX7ML5J5F723",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Hülle, H."
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "OSD3KCCK2G6BUT46DEXVTAMMNOMMXOXB",
+            "$": ""
+          }
+        },
+        {
+          "about": "RVSBGSLEXFPU4FLIYQI56NHQPPFWXWYO",
+          "prefLabel": [
+            {
+              "lang": "zxx",
+              "$": "Nowy, Wilhelm"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "date": null,
+          "type": null,
+          "identifier": null,
+          "hasPart": null,
+          "isPartOf": null,
+          "begin": null,
+          "end": null,
+          "hasMet": null,
+          "isRelatedTo": null,
+          "name": null,
+          "biographicalInformation": null,
+          "dateOfBirth": null,
+          "dateOfDeath": null,
+          "dateOfEstablishment": null,
+          "dateOfTermination": null,
+          "gender": null,
+          "placeOfBirth": null,
+          "placeOfDeath": null,
+          "professionOrOccupation": null,
+          "sameAs": null,
+          "wasPresentAt": {
+            "resource": "OSD3KCCK2G6BUT46DEXVTAMMNOMMXOXB",
+            "$": ""
+          }
+        }
+      ],
+      "PhysicalThing": null,
+      "ProvidedCHO": {
+        "about": "http://www.deutsche-digitale-bibliothek.de/item/2PEVEVWFMEN4YI3NKB2734MAOH553SCN",
+        "currentLocation": {
+          "resource": "http://vocab.getty.edu/tgn/7003721",
+          "lang": null,
+          "$": ""
+        },
+        "hasType": [
+          {
+            "resource": "http://d-nb.info/gnd/4135113-7",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "hasMet": [
+          {
+            "resource": "OSD3KCCK2G6BUT46DEXVTAMMNOMMXOXB",
+            "$": ""
+          }
+        ],
+        "edmType": "SOUND",
+        "description": [
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Interpreten: Sprecher: Wilhelm Nowy, Cottbus. Beteiligt: Prof. H. Hülle"
+          },
+          {
+            "resource": null,
+            "lang": null,
+            "$": "Bemerkung: Aufnahme: Berlin, 13.07.1931"
+          }
+        ],
+        "creator": [
+          {
+            "resource": "http://d-nb.info/gnd/64251-4",
+            "lang": "zxx",
+            "$": "Institut für Lautforschung <Berlin>"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/10345365-9",
+            "lang": "zxx",
+            "$": "Carl-Lindström-Aktiengesellschaft (Berlin). Kultur-Abteilung"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/64251-4",
+            "lang": "zxx",
+            "$": "Institut für Lautforschung <Berlin>"
+          },
+          {
+            "resource": "http://d-nb.info/gnd/64251-4",
+            "lang": "zxx",
+            "$": "Institut für Lautforschung <Berlin>"
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Hülle, H."
+          },
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Nowy, Wilhelm"
+          }
+        ],
+        "identifier": [
+          "LA 1193 (Matrizennummer)",
+          "Fon-SNP-A 6953 (Inventarnummer)"
+        ],
+        "language": "wen",
+        "dcType": {
+          "resource": "http://d-nb.info/gnd/4135113-7",
+          "lang": "ger",
+          "$": "Schellackplatte"
+        },
+        "dcSubject": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Sprechplatte & Sprachstudie & Sorbisch & Predigt"
+          }
+        ],
+        "title": {
+          "resource": null,
+          "lang": "ger",
+          "$": "Sprachaufnahme : Anfang einer Predigt"
+        },
+        "dcTermsSubject": [
+          {
+            "resource": "V4UGTNVOOOFRV3TSHQ3AGXXD4XRNS626",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "spatial": [
+          {
+            "resource": null,
+            "lang": "ger",
+            "$": "Erscheinungsort: Berlin (Production)"
+          }
+        ],
+        "dcTermsLanguage": [
+          {
+            "resource": "http://id.loc.gov/vocabulary/iso639-2/wen",
+            "lang": null,
+            "$": ""
+          }
+        ],
+        "extent": [
+          {
+            "resource": null,
+            "lang": "zxx",
+            "$": "Durchmesser: 30 cm"
+          }
+        ],
+        "dcTermSubject": [
+          {
+            "resource": "V4UGTNVOOOFRV3TSHQ3AGXXD4XRNS626",
+            "lang": null,
+            "$": ""
+          }
+        ]
+      },
+      "Event": [
+        {
+          "about": "OSD3KCCK2G6BUT46DEXVTAMMNOMMXOXB",
+          "hasType": {
+            "resource": "http://terminology.lido-schema.org/lido00007",
+            "lang": null,
+            "$": ""
+          },
+          "happenedAt": [
+            {
+              "resource": "NGJIT2DF3GF3UZSEDXRY44F4JHUDRNEC",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "occuredAt": [
+            {
+              "resource": "JBWNADVQYIKUSRVNBL5DYCMTYACMRM22",
+              "lang": null,
+              "$": ""
+            }
+          ],
+          "P11_had_participant": [
+            {
+              "resource": "http://d-nb.info/gnd/64251-4",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/10345365-9",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/64251-4",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "http://d-nb.info/gnd/64251-4",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "LWFTCN4EZE6OQIX5LG7LYX7ML5J5F723",
+              "lang": null,
+              "$": ""
+            },
+            {
+              "resource": "RVSBGSLEXFPU4FLIYQI56NHQPPFWXWYO",
+              "lang": null,
+              "$": ""
+            }
+          ]
+        }
+      ],
+      "Place": [
+        {
+          "about": "NGJIT2DF3GF3UZSEDXRY44F4JHUDRNEC",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": null,
+              "$": "Berlin"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        },
+        {
+          "about": "http://vocab.getty.edu/tgn/7003721",
+          "lat": null,
+          "long": null,
+          "alt": null,
+          "prefLabel": [
+            {
+              "lang": "ger",
+              "$": "Dresden"
+            }
+          ],
+          "altLabel": null,
+          "note": null,
+          "hasPart": null,
+          "isNextInSequence": null,
+          "sameAs": null,
+          "type": null,
+          "isPartOf": null
+        }
+      ],
+      "Organization": null,
+      "Address": null,
+      "TimeSpan": {
+        "about": "JBWNADVQYIKUSRVNBL5DYCMTYACMRM22",
+        "begin": {
+          "lang": null,
+          "$": "1931"
+        },
+        "end": {
+          "lang": null,
+          "$": "1931"
+        }
+      }
+    }
+  },
+  "indexing-profile": {
+    "item-id": "2PEVEVWFMEN4YI3NKB2734MAOH553SCN",
+    "facet": [
+      {
+        "name": "place_fct",
+        "value": [
+          "Berlin",
+          "Dresden"
+        ]
+      },
+      {
+        "name": "place_fct_autocomplete",
+        "value": [
+          "Berlin",
+          "Dresden"
+        ]
+      },
+      {
+        "name": "place_fct_normdata",
+        "value": [
+          "http://vocab.getty.edu/tgn/7003721"
+        ]
+      },
+      {
+        "name": "affiliate_fct",
+        "value": [
+          "Carl Lindström GmbH. Kultur-Abteilung",
+          "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung",
+          "Hülle, H.",
+          "Nowy, Wilhelm"
+        ]
+      },
+      {
+        "name": "affiliate_fct_autocomplete",
+        "value": [
+          "Carl Lindström GmbH. Kultur-Abteilung",
+          "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung",
+          "Hülle, H.",
+          "Nowy, Wilhelm"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role",
+        "value": [
+          "Carl Lindström GmbH. Kultur-Abteilung",
+          "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung",
+          "Hülle, H.",
+          "Nowy, Wilhelm",
+          "Carl Lindström GmbH. Kultur-Abteilung_1_affiliate_fct_involved",
+          "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung_1_affiliate_fct_involved",
+          "Hülle, H._1_affiliate_fct_involved",
+          "Nowy, Wilhelm_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_autocomplete",
+        "value": [
+          "Carl Lindström GmbH. Kultur-Abteilung",
+          "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung",
+          "Hülle, H.",
+          "Nowy, Wilhelm",
+          "Carl Lindström GmbH. Kultur-Abteilung_1_affiliate_fct_involved",
+          "Friedrich-Wilhelms-Universität Berlin. Institut für Lautforschung_1_affiliate_fct_involved",
+          "Hülle, H._1_affiliate_fct_involved",
+          "Nowy, Wilhelm_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "affiliate_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/10345365-9",
+          "http://d-nb.info/gnd/64251-4"
+        ]
+      },
+      {
+        "name": "affiliate_fct_role_normdata",
+        "value": [
+          "http://d-nb.info/gnd/10345365-9",
+          "http://d-nb.info/gnd/64251-4",
+          "http://d-nb.info/gnd/10345365-9_1_affiliate_fct_involved",
+          "http://d-nb.info/gnd/64251-4_1_affiliate_fct_involved"
+        ]
+      },
+      {
+        "name": "keywords_fct",
+        "value": [
+          "Schellackplatte",
+          "Sprechplatte & Sprachstudie & Sorbisch & Predigt"
+        ]
+      },
+      {
+        "name": "keywords_fct_autocomplete",
+        "value": [
+          "Schellackplatte",
+          "Sprechplatte & Sprachstudie & Sorbisch & Predigt"
+        ]
+      },
+      {
+        "name": "keywords_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/4135113-7"
+        ]
+      },
+      {
+        "name": "topic_fct",
+        "value": [
+          "Sprechplatte & Sprachstudie & Sorbisch & Predigt"
+        ]
+      },
+      {
+        "name": "topic_fct_autocomplete",
+        "value": [
+          "Sprechplatte & Sprachstudie & Sorbisch & Predigt"
+        ]
+      },
+      {
+        "name": "objecttype_fct",
+        "value": [
+          "Schellackplatte"
+        ]
+      },
+      {
+        "name": "objecttype_fct_autocomplete",
+        "value": [
+          "Schellackplatte"
+        ]
+      },
+      {
+        "name": "objecttype_fct_normdata",
+        "value": [
+          "http://d-nb.info/gnd/4135113-7"
+        ]
+      },
+      {
+        "name": "language_fct",
+        "value": [
+          "wen"
+        ]
+      },
+      {
+        "name": "type_fct",
+        "value": [
+          "mediatype_001"
+        ]
+      },
+      {
+        "name": "provider_fct",
+        "value": [
+          "SLUB Dresden. Musik und AV-Medien",
+          "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden"
+        ]
+      },
+      {
+        "name": "provider_fct_autocomplete",
+        "value": [
+          "SLUB Dresden. Musik und AV-Medien",
+          "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden"
+        ]
+      },
+      {
+        "name": "provider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+          "http://www.deutsche-digitale-bibliothek.de/organization/265BI7NE7QBS4NQMZCCGIVLFR73OCOSL"
+        ]
+      },
+      {
+        "name": "dataprovider_fct",
+        "value": [
+          "SLUB Dresden. Musik und AV-Medien"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_autocomplete",
+        "value": [
+          "SLUB Dresden. Musik und AV-Medien"
+        ]
+      },
+      {
+        "name": "dataprovider_fct_normdata",
+        "value": [
+          "http://www.deutsche-digitale-bibliothek.de/organization/JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK"
+        ]
+      },
+      {
+        "name": "apd_keywords_fct",
+        "value": [
+          "Sprechplatte & Sprachstudie & Sorbisch & Predigt"
+        ]
+      },
+      {
+        "name": "apd_keywords_fct_autocomplete",
+        "value": [
+          "Sprechplatte & Sprachstudie & Sorbisch & Predigt"
+        ]
+      },
+      {
+        "name": "sector_fct",
+        "value": [
+          "sec_05"
+        ]
+      },
+      {
+        "name": "last_update",
+        "value": [
+          "2025-05-05T11:02:09+0200"
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "media": "audio",
+    "type": "Kultur",
+    "title": "Sprachaufnahme : Anfang einer Predigt",
+    "subtitle": "Schellackplatte",
+    "thumbnail": {
+      "href": "d3a87880-8258-4d44-9003-2e119988fa71"
+    }
+  },
+  "view": {
+    "item": {
+      "identifier": "DE-14_90000051_fon_snp_a_006953_01.mp3",
+      "label": "Sprachaufnahme : Anfang einer Predigt",
+      "title": "Sprachaufnahme : Anfang einer Predigt",
+      "subtitle": "Schellackplatte",
+      "rights": "Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+      "metdata-rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "http://mediathek.slub-dresden.de/ton90000051.html",
+      "category": "Kultur",
+      "media": "audio",
+      "thumbnail": "",
+      "latitude": "",
+      "longitude": "",
+      "license": {
+        "resource": "http://rightsstatements.org/vocab/InC/1.0/"
+      },
+      "institution": {
+        "id": "JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK",
+        "url": "https://www.slub-dresden.de/sammlungen/av-medien-mediathek/",
+        "name": "SLUB Dresden. Musik und AV-Medien",
+        "logo-institution-ddbid": "JJUO42747XGNHECFH7ZFVLVQYPXS4ZBK"
+      },
+      "viewers": {
+        "viewer": []
+      },
+      "fields": [
+        {
+          "usage": "display",
+          "field": [
+            {
+              "id": "flex_mus_neu_020",
+              "name": "Objekt Bezeichnung",
+              "value": [
+                {
+                  "content": "Schellackplatte",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_050",
+              "name": "Objektbeschreibung",
+              "value": [
+                {
+                  "content": "Interpreten: Sprecher: Wilhelm Nowy, Cottbus. Beteiligt: Prof. H. Hülle",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_070",
+              "name": "Maße",
+              "value": [
+                {
+                  "content": "Durchmesser: 30 cm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_100",
+              "name": "Ereignis",
+              "value": [
+                {
+                  "content": "Herstellung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_110",
+              "name": "(wer)",
+              "value": [
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": "http://d-nb.info/gnd/64251-4",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Carl-Lindström-Aktiengesellschaft (Berlin). Kultur-Abteilung Name nach Vorlage: Kultur-Abteilung der Carl Lindström A.G.",
+                  "resource": "http://d-nb.info/gnd/10345365-9",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": "http://d-nb.info/gnd/64251-4",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": "http://d-nb.info/gnd/64251-4",
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Hülle, H.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Nowy, Wilhelm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_120",
+              "name": "(wo)",
+              "value": [
+                {
+                  "content": "Erscheinungsort: Berlin",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_130",
+              "name": "(wann)",
+              "value": [
+                {
+                  "content": "1931",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_210",
+              "name": "Bezug (was)",
+              "value": [
+                {
+                  "content": "Sprechplatte & Sprachstudie & Sorbisch & Predigt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_340",
+              "name": "Klassifikation",
+              "value": [
+                {
+                  "content": "Tonträger (Gattung)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_360",
+              "name": "Sprache",
+              "value": [
+                {
+                  "content": "Sorbisch",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_400",
+              "name": "Standort",
+              "value": [
+                {
+                  "content": "Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_410",
+              "name": "Inventarnummer",
+              "value": [
+                {
+                  "content": "Fon-SNP-A 6953",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_420",
+              "name": "Weitere Nummer(n)",
+              "value": [
+                {
+                  "content": "LA 1193 (Matrizennummer)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        },
+        {
+          "usage": "index",
+          "field": [
+            {
+              "id": "title",
+              "name": "Title",
+              "value": [
+                {
+                  "content": "Sprachaufnahme : Anfang einer Predigt",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "flex_mus_neu_050",
+              "name": "description",
+              "value": [
+                {
+                  "content": "Interpreten: Sprecher: Wilhelm Nowy, Cottbus. Beteiligt: Prof. H. Hülle",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "ranking",
+              "name": "Ranking",
+              "value": [
+                {
+                  "content": "Tonträger (Gattung)",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Interpreten: Sprecher: Wilhelm Nowy, Cottbus. Beteiligt: Prof. H. Hülle",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Carl-Lindström-Aktiengesellschaft (Berlin). Kultur-Abteilung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Name nach Vorlage: Kultur-Abteilung der Carl Lindström A.G.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Hülle, H.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Nowy, Wilhelm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Carl-Lindström-Aktiengesellschaft (Berlin). Kultur-Abteilung",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Kultur-Abteilung der Carl Lindström A.G.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Institut für Lautforschung <Berlin>",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Hülle, H.",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                },
+                {
+                  "content": "Nowy, Wilhelm",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "begin_time",
+              "name": "Anfang",
+              "value": [
+                {
+                  "content": "704919",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "end_time",
+              "name": "Ende",
+              "value": [
+                {
+                  "content": "705283",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license",
+              "name": "Lizenz",
+              "value": [
+                {
+                  "content": "http://rightsstatements.org/vocab/InC/1.0/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "license_group",
+              "name": "Lizenzstatus",
+              "value": [
+                {
+                  "content": "rights_003",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "digitalisat",
+              "name": "digitalisat",
+              "value": [
+                {
+                  "content": "true",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_id",
+              "name": "dataset_id",
+              "value": [
+                {
+                  "content": "8214877930552945wTgL",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "dataset_label",
+              "name": "dataset_label",
+              "value": [
+                {
+                  "content": "Gesamtlieferung: SLUB-Mediathek (AdS) - LIDO",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "delivery_id",
+              "name": "delivery_id",
+              "value": [
+                {
+                  "content": "67843950356308590RMhn",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "supplier_id",
+              "name": "supplier_id",
+              "value": [
+                {
+                  "content": "oid1470131600302",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "mapping_version",
+              "name": "mapping_version",
+              "value": [
+                {
+                  "content": "6.3",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "md_format",
+              "name": "Metadata Format",
+              "value": [
+                {
+                  "content": "lido",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            },
+            {
+              "id": "source_format",
+              "name": "source_format",
+              "value": [
+                {
+                  "content": "http://www.lido-schema.org/",
+                  "resource": null,
+                  "rightsinfo": null,
+                  "rightsholder": null,
+                  "creditline": null
+                }
+              ],
+              "georeference": null
+            }
+          ]
+        }
+      ]
+    },
+    "cortex-institution": null
+  },
+  "source": {
+    "description": {
+      "id": "2PEVEVWFMEN4YI3NKB2734MAOH553SCN",
+      "record": {
+        "ref": "2PEVEVWFMEN4YI3NKB2734MAOH553SCN",
+        "href": "/items/2PEVEVWFMEN4YI3NKB2734MAOH553SCN/source/record",
+        "type": "http://www.lido-schema.org/",
+        "id": null
+      }
+    }
+  },
+  "aggregator-info": null,
+  "binaries": {
+    "binary": [
+      {
+        "ref": "0a18370d-7177-4309-b74e-dc915a1fcda7",
+        "name": "Sprachaufnahme : Anfang einer Predigt",
+        "name2": "Urheber*in: Institut für Lautforschung <Berlin>; Carl-Lindström-Aktiengesellschaft (Berlin). Kultur-Abteilung; Institut für Lautforschung <Berlin>; Institut für Lautforschung <Berlin>; Hülle, H.; Nowy, Wilhelm / Rechtewahrnehmung: Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+        "name3": "Digitalisierung: Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+        "kind": "http://rightsstatements.org/vocab/InC/1.0/",
+        "mimetype": "audio/mpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "http://media.slub-dresden.de/fon/snp/a/006953/fon_snp_a_006953_01.mp3",
+        "license_group": "rights_003"
+      },
+      {
+        "ref": "d3a87880-8258-4d44-9003-2e119988fa71",
+        "name": "",
+        "name2": null,
+        "name3": null,
+        "kind": "http://rightsstatements.org/vocab/InC/1.0/",
+        "mimetype": "image/jpeg",
+        "position": 1,
+        "primary": true,
+        "local_pathname": "http://media.slub-dresden.de/fon/snp/a/006953/fon_snp_a_006953_01.jpg",
+        "license_group": "rights_003"
+      }
+    ]
+  },
+  "wgs84-position": null,
+  "ddbObject": null
+}

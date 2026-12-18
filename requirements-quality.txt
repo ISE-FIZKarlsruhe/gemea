@@ -1,0 +1,3 @@
+# SHACL shapes and their runners (quality/shacl/); the graphs v2.0 reports used pyshacl 0.40.2 with rdflib 7.6.0
+rdflib>=7
+pyshacl>=0.40

@@ -3,6 +3,8 @@
 Metadata for 115,432 Deutsche Digitale Bibliothek (DDB) objects retrieved via the keywords *Goethe* and *Faust*.
 This corpus serves as the reference implementation corpus for the [GeMeA](https://github.com/ISE-FIZKarlsruhe/gemea) knowledge graph — the alignment and class dispatch logic were developed and validated here before scaling to the full 26.8M-object DDB collection.
 
+The outputs in this folder predate MOCHO v2.0: some use DoCO classes and `dc:type`, which MOCHO v2.0 no longer does. The v2.0 build of this corpus is in [`../releases/graphs-v2.0-goethe-faust/`](../releases/graphs-v2.0-goethe-faust/).
+
 ## Corpus overview
 
 | Metric | Value |

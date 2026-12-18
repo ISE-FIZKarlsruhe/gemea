@@ -1,0 +1,12 @@
+# E1, graph/mocho (provisional), revision 2 of CQ02-0010 (v1: 0 rows, 2026-12-02).
+# v1 assumed the dc:type value sits under one of the transform's type predicates; config/transform/lookup_dctype_to_class.csv
+# maps "Reisebericht" (GND 4076645-7) to fabio "Travelog" with no class IRI, so where the value ends up is unknown.
+# Change: data-driven on both sides: any predicate pointing to the Reisebericht IRI (?tp), and any literal on the same
+# node with a 1600-1699 year (?dp); grouped by both.
+SELECT ?tp ?dp (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    VALUES ?ty { <http://d-nb.info/gnd/4076645-7> <https://d-nb.info/gnd/4076645-7> }
+    ?cho ?tp ?ty ; ?dp ?d .
+    FILTER(isLiteral(?d) && REGEX(STR(?d), "(^|\\D)16\\d\\d(\\D|$)"))
+  }
+} GROUP BY ?tp ?dp

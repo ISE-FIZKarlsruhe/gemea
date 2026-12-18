@@ -1,0 +1,17 @@
+# E1 batch 2, graph/ddbedm. CQ08-0012 "How many objects in the DDB are recordings of Arias?"
+# ddbkg CQ12: MusicalItem with a subject label matching 'arie'. Here: subject Arie (GND 4143006-2) or Opernarie
+# (GND 4391994-7) as IRI, or the literal Arie; grouped by edm:type, recordings = SOUND / VIDEO. Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?via ?etype (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?si { <http://d-nb.info/gnd/4143006-2> <https://d-nb.info/gnd/4143006-2> <http://d-nb.info/gnd/4391994-7> <https://d-nb.info/gnd/4391994-7> }
+      VALUES ?sp { dc:subject dcterms:subject }
+      ?cho ?sp ?si BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?sl { "Arie"@ger "Arie"@zxx "Arie" }
+      ?cho dc:subject ?sl BIND("literal" AS ?via) }
+    OPTIONAL { ?cho edm:type ?etype }
+  }
+} GROUP BY ?via ?etype

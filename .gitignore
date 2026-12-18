@@ -1,7 +1,11 @@
-i# Add below lines to exclude OS settings and caches
+# OS settings and caches
 .trash/
 .DS_Store
 
+# Python virtual environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
 
 # Local settings for docker compose (may contain paths)
 config.env

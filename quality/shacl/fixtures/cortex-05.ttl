@@ -1,0 +1,39 @@
+# Fixture for `CORTEX-05 concatenated URIs`.
+# Conforming: Goethe-Faust record 5ODCM46WL6NHP2ZVX2ELIOJW6R52P554, triples copied
+# from the passthrough output gemea output/transform/trace-faust-examples/faust-examples.nq.
+# Node IDs containing FIXTURE are made up; the obj_ids are real (quality/data CSVs).
+# Violating values from the inventory description (cortex-inventory.csv);
+# obj_id 2226DOU65XGEDUS7HVSHCBZ5KGF7QIG3 = example_obj of CORTEX-05 in
+# cortex_issue_records_20261130.csv. The value-to-record pairing is illustrative.
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm:     <http://www.europeana.eu/schemas/edm/> .
+@prefix ore:     <http://www.openarchives.org/ore/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix lido:    <http://terminology.lido-schema.org/> .
+@prefix item:    <http://www.deutsche-digitale-bibliothek.de/item/> .
+
+# --- conforming -------------------------------------------------------------
+item:5ODCM46WL6NHP2ZVX2ELIOJW6R52P554 a edm:ProvidedCHO ;
+    edm:currentLocation <http://d-nb.info/gnd/4127793-4> ;
+    edm:hasType <https://d-nb.info/gnd/4059596-1> ;
+    dc:creator <http://d-nb.info/gnd/118540238> .
+<urn:ddbedm:XOV5X7LNZWLHFG6UN22BSBROAZKBUUO3> a ore:Aggregation ;
+    edm:aggregatedCHO item:5ODCM46WL6NHP2ZVX2ELIOJW6R52P554 ;
+    edm:isShownAt <http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00088087-3> ;
+    edm:isShownBy <http://daten.digitale-sammlungen.de/~de/0008/bsb00088087/images/bsb00088087_00001.jpg> .
+# synthetic edge case: an archive URL that embeds a URL after "/" must pass
+<urn:ddbedm:FIXTURE05AGGOK> a ore:Aggregation ;
+    edm:isShownAt <https://web.archive.org/web/2020/http://www.example.org/object/1> .
+
+# --- violating --------------------------------------------------------------
+item:2226DOU65XGEDUS7HVSHCBZ5KGF7QIG3 a edm:ProvidedCHO ;
+    dc:contributor <http://d-nb.info/gnd/4005728-8http://d-nb.info/gnd/4011882-4> .
+<urn:ddbedm:FIXTURE05EVENT> a edm:Event ;
+    edm:happenedAt <http://sws.geonames.org/2918752https://sws.geonames.org/2918752> .
+# space-separated isShownAt as the emitter writes it after the split (warning)
+<urn:ddbedm:FIXTURE05AGG> a ore:Aggregation ;
+    edm:aggregatedCHO item:2226DOU65XGEDUS7HVSHCBZ5KGF7QIG3 ;
+    edm:isShownAt <http://www.example.org/object/1>, <http://www.example.org/object/1/view> .

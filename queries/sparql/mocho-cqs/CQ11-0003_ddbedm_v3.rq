@@ -1,0 +1,27 @@
+# Which images are linked to Goethe's Faust?
+# Goethe's Faust = the records in graph/ddbedm (the DDB-EDM records as DDB publishes them) with Goethe (GND 118540238, or his name) as dc:creator or dc:contributor and
+# "Faust" in the title. Counts the images (edm:type "IMAGE") that are part of such a record, that the record is part
+# of, or that share a parent record with it (parents as IRIs only; some dcterms:isPartOf values are collection names).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+SELECT ?link (COUNT(DISTINCT ?img) AS ?images) (COUNT(DISTINCT ?cho) AS ?faust_records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ai { <http://d-nb.info/gnd/118540238> <https://d-nb.info/gnd/118540238> "Goethe, Johann Wolfgang von"@zxx "Johann Wolfgang von Goethe (Geistige Schöpfung)"@zxx "Goethe, Johann Wolfgang"@zxx }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai ; dc:title ?t FILTER(CONTAINS(STR(?t), "Faust"))
+      ?img dcterms:isPartOf ?cho ; edm:type "IMAGE" BIND("part of the record" AS ?link) }
+    UNION
+    { VALUES ?ai { <http://d-nb.info/gnd/118540238> <https://d-nb.info/gnd/118540238> "Goethe, Johann Wolfgang von"@zxx "Johann Wolfgang von Goethe (Geistige Schöpfung)"@zxx "Goethe, Johann Wolfgang"@zxx }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai ; dc:title ?t FILTER(CONTAINS(STR(?t), "Faust"))
+      ?cho dcterms:isPartOf ?img . ?img edm:type "IMAGE" BIND("parent of the record" AS ?link) }
+    UNION
+    { VALUES ?ai { <http://d-nb.info/gnd/118540238> <https://d-nb.info/gnd/118540238> "Goethe, Johann Wolfgang von"@zxx "Johann Wolfgang von Goethe (Geistige Schöpfung)"@zxx "Goethe, Johann Wolfgang"@zxx }
+      VALUES ?ap { dc:creator dc:contributor }
+      ?cho ?ap ?ai ; dc:title ?t FILTER(CONTAINS(STR(?t), "Faust"))
+      ?cho dcterms:isPartOf ?parent . FILTER(isIRI(?parent))
+      ?img dcterms:isPartOf ?parent ; edm:type "IMAGE" FILTER(?img != ?cho)
+      BIND("same parent" AS ?link) }
+  }
+} GROUP BY ?link

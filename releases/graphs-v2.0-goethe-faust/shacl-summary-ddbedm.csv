@@ -1,0 +1,26 @@
+row_id,graph,status,records_checked,records_targeted,records_with_result,results,violations,warnings,infos,transform_commit,shapes_commit
+CORTEX-01,ddbedm,not applicable,115432,0,0,0,0,0,0,859b083,f0c73c2
+CORTEX-03,ddbedm,not applicable,115432,0,0,0,0,0,0,859b083,f0c73c2
+CORTEX-05,ddbedm,checked,115432,115432,449,483,136,347,0,859b083,f0c73c2
+CORTEX-07,ddbedm,checked,115432,115432,76,76,76,0,0,859b083,f0c73c2
+CORTEX-08,ddbedm,checked,115432,115432,4,4,0,4,0,859b083,f0c73c2
+CORTEX-09,ddbedm,not applicable,115432,0,0,0,0,0,0,859b083,f0c73c2
+CORTEX-11,ddbedm,checked,115432,115432,12442,27110,0,27110,0,859b083,f0c73c2
+CORTEX-12,ddbedm,checked,115432,115432,226,226,0,226,0,859b083,f0c73c2
+CORTEX-13,ddbedm,checked,115432,115432,2791,4058,0,4058,0,859b083,f0c73c2
+CORTEX-18,ddbedm,checked,115432,110059,16245,22195,0,22195,0,859b083,f0c73c2
+CORTEX-20,ddbedm,checked,115432,115432,1,1,0,1,0,859b083,f0c73c2
+CORTEX-21,ddbedm,deactivated,115432,110059,0,0,0,0,0,859b083,f0c73c2
+CORTEX-22,ddbedm,checked,115432,115432,0,0,0,0,0,859b083,f0c73c2
+CORTEX-24,ddbedm,deactivated,115432,0,0,0,0,0,0,859b083,f0c73c2
+CORTEX-25,ddbedm,checked,115432,115432,115407,791145,0,791145,0,859b083,f0c73c2
+DDBEDM-02,ddbedm,checked,115432,109948,0,0,0,0,0,859b083,f0c73c2
+DDBEDM-04,ddbedm,checked,115432,115432,0,0,0,0,0,859b083,f0c73c2
+DDBEDM-06,ddbedm,checked,115432,110059,0,0,0,0,0,859b083,f0c73c2
+DDBEDM-10,ddbedm,checked,115432,110059,0,0,0,0,0,859b083,f0c73c2
+DDBEDM-14,ddbedm,checked,115432,115432,3062,3062,0,34,3028,859b083,f0c73c2
+DDBEDM-15,ddbedm,checked,115432,115432,1853,2352,0,2352,0,859b083,f0c73c2
+DDBEDM-16,ddbedm,checked,115432,115432,0,0,0,0,0,859b083,f0c73c2
+DDBEDM-17,ddbedm,checked,115432,98858,2344,4201,4201,0,0,859b083,f0c73c2
+DDBEDM-19,ddbedm,checked,115432,115432,0,0,0,0,0,859b083,f0c73c2
+DDBEDM-23,ddbedm,checked,115432,110059,8,8,0,8,0,859b083,f0c73c2

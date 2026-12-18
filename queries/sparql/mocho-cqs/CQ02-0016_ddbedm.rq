@@ -1,0 +1,24 @@
+# E1 batch 1, graph/ddbedm. CQ02-0016 "Is there poetry by English authors?" (agent[mocho:hasCreator])
+# Poetry: edm:hasType / dc:type Lyrik (GND 4036774-5) or the labels Lyrik, Gedicht, Gedichte (literal dc:type, or a
+# record-internal concept with that skos:prefLabel); lookup e1_cq02_batch_authorities_20261211.csv.
+# "English author" has no direct path: DDB-EDM agents carry no nationality or place (Agent: prefLabel, wasPresentAt,
+# type, isPartOf). The query reports the language of the poetry records instead (dc:language / dcterms:language);
+# English-language poetry is a proxy, so the verdict is at most partial.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via ?lang (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?ty { <http://d-nb.info/gnd/4036774-5> <https://d-nb.info/gnd/4036774-5> }
+      ?cho edm:hasType|dc:type ?ty BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?l { "Lyrik" "Lyrik"@de "Lyrik"@ger "Lyrik"@deu "Lyrik"@zxx "Lyrik"@und
+                  "Gedicht" "Gedicht"@de "Gedicht"@ger "Gedicht"@deu "Gedicht"@zxx "Gedicht"@und
+                  "Gedichte" "Gedichte"@de "Gedichte"@ger "Gedichte"@deu "Gedichte"@zxx "Gedichte"@und }
+      { ?cho dc:type ?l BIND("literal" AS ?via) }
+      UNION
+      { ?c skos:prefLabel ?l . ?cho edm:hasType|dc:type ?c BIND("concept" AS ?via) } }
+    OPTIONAL { ?cho dcterms:language|dc:language ?lang }
+  }
+} GROUP BY ?via ?lang ORDER BY DESC(?records)

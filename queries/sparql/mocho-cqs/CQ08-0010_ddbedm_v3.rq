@@ -1,0 +1,25 @@
+# E1 batch 2, graph/ddbedm, revision 3. CQ08-0010 "Look for items by other authors belonging to the same literary movement as Friedrich Schiller"
+# v1: HTTP 500 (DBpedia http redirect); v2 (https): HTTP 504 cold and warm, since DBpedia names had to be joined on
+# every agent label and then through shared event nodes. v3 leaves ddbkg's DBpedia name join: DBpedia carries no
+# GND id, Wikidata does. Movement from Wikidata (P135 of Q22670 Friedrich Schiller), the other members' GND id (P227),
+# joined as GND IRI (http and https) on dc:creator / dc:contributor: the direct path, no names, no events.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?movementLabel ?otherAuthors (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  SERVICE <https://query.wikidata.org/sparql> {
+      wd:Q22670 wdt:P135 ?movement .
+      ?other wdt:P135 ?movement ;
+             wdt:P227 ?gnd ;
+             rdfs:label ?otherAuthors FILTER(LANG(?otherAuthors) = "de") .
+      ?movement rdfs:label ?movementLabel FILTER(LANG(?movementLabel) = "de") .
+      FILTER(?other != wd:Q22670)
+  }
+  VALUES ?scheme { "http" "https" }
+  BIND(IRI(CONCAT(?scheme, "://d-nb.info/gnd/", ?gnd)) AS ?a)
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?ap { dc:creator dc:contributor }
+    ?cho ?ap ?a .
+  }
+} GROUP BY ?movementLabel ?otherAuthors ORDER BY DESC(?records)

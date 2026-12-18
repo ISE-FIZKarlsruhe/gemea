@@ -1,0 +1,4 @@
+# The N-Quads are too large for git (see README); SHA256SUMS and MANIFEST.json pin them.
+*.nq.gz
+*.nq.gz.tmp
+*.ttl.gz

@@ -1,0 +1,18 @@
+# CQ08-0004 "Which records have author A as creator or contributor?", with A = Thomas Mann (GND 118577166).
+# Counts the records in graph/mocho that name him as creator (mocho:hasCreator) or contributor (dcterms:contributor)
+# by his GND IRI, or by the name literal where the source gives no identifier, split into top-level records and
+# parts of another record.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX mocho: <https://w3id.org/mocho#>
+PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?via ?isPart (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> {
+    { ?cho (mocho:hasCreator|dcterms:contributor) <https://d-nb.info/gnd/118577166> BIND("iri" AS ?via) }
+    UNION
+    { ?cho (dc:creator|dc:contributor) "Mann, Thomas"@zxx BIND("literal" AS ?via) }
+    OPTIONAL { ?cho (<http://rdaregistry.info/Elements/m/object/P30020>|rico:isDirectlyIncludedIn|dcterms:isPartOf) ?parent }
+    BIND(BOUND(?parent) AS ?isPart)
+  }
+} GROUP BY ?via ?isPart

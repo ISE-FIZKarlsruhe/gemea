@@ -9,17 +9,24 @@
 #                   [--chunk-size 1000] [--run-id ID] [--restart] [--keep-going] [--allow-dirty] [--dry-run]
 #               Resumes by default. Rerunning a finished run does nothing.
 # Inputs:       --input JSONL from extract_werk_spans.py, one record per line: obj_id, type_group,
-#                   title_spans, span_sources, persons, ddb_creators, ddb_contributors. Only obj_id is
-#                   required; span_sources, if present, must be as long as title_spans.
+#                   title_spans, span_sources, persons, ddb_creators, ddb_contributors, has_type,
+#                   dc_issued, dc_date. Only
+#                   obj_id is required; span_sources, if present, must be as long as title_spans.
 #               --gnd-dir the four tables and manifest.json; each table's SHA-256 must equal the
 #                   manifest's.
 # Outputs:      --output CSV, one row per input record (OUTPUT_COLUMNS: the twelve columns of
-#                   link_gnd_bikidata.py plus matched_span and matched_span_source).
+#                   link_gnd_bikidata.py plus matched_span and matched_span_source, werklink-D34, and
+#                   link_kind: performance for a playbill by edm:hasType, else manifestation; then
+#                   dc_issued and dc_date, passed on from step 1 as JSON arrays, "[]" when absent).
 #               <stem>_status_by_group.csv: records per type_group and status, and how many are
 #                   high confidence (linked, score 1.0, author_match yes).
 #               <stem>_term_timing.csv: per search term the records using it, its candidate Works,
 #                   names scored, truncated, and the seconds spent looking it up and scoring it.
-#               <output>.parts/ keeps run.json (commit, checksums, settings; the
+#               <stem>_creator_is_work.csv: creator check, one row per record and staged
+#                   ddb_creators or ddb_contributors GND ID that is a Work in gnd_work_names.parquet
+#                   (obj_id, field, gnd_id), in input order; flag only, the links are unchanged.
+#                   Its records and values also go into run.json's output entry.
+#               <output>.parts/ keeps run.json (werklink-D13: commit, checksums, settings; the
 #                   output's SHA-256, rows and status counts once finished), manifest.jsonl, part
 #                   files, failed.txt, terms.sqlite (the term table and the
 #                   per-chunk term statistics) and run-id.json (run ID and UTC start;
@@ -85,6 +92,7 @@ from werk_link_rules import (
     die,
     gnd_id,
     keep_classes,
+    link_kind,
     load_done_chunks,
     log_peak_memory,
     normalize_title,
@@ -111,7 +119,9 @@ TABLES = {
     "gnd_work_creators.parquet": ["gnd_id", "creator_id"],
     "gnd_creator_names.parquet": ["gnd_id", "entity", "name"],
 }
-# The twelve columns of link_gnd_bikidata.py, then the matched span and its source.
+# The twelve columns of link_gnd_bikidata.py, then the matched span and its source (werklink-D34),
+# then which link the writer makes (werk_link_rules.link_kind), then the record's dcterms:issued and
+# dc:date values, passed on unused.
 OUTPUT_COLUMNS = [
     "obj_id",
     "status",
@@ -127,8 +137,16 @@ OUTPUT_COLUMNS = [
     "type_group",
     "matched_span",
     "matched_span_source",
+    "link_kind",
+    "dc_issued",
+    "dc_date",
 ]
+# Written as JSON arrays: lossless for values as delivered, unlike the " | " join of search_terms.
+DATE_COLUMNS = ["dc_issued", "dc_date"]
 SUMMARY_COLUMNS = ["type_group", "status", "records", "high_confidence"]
+CREATOR_FLAG_COLUMNS = ["obj_id", "field", "gnd_id"]
+# Step 1 field -> the DDB element it holds, as written in the field column of the creator check.
+AGENT_FIELDS = {"ddb_creators": "dc_creator", "ddb_contributors": "dc_contributor"}
 TIMING_COLUMNS = ["term", "records", "candidates", "names_scored", "truncated", "lookup_seconds", "score_seconds"]
 DEFAULT_MAX_MEMORY_MB = 4096
 # Recently used terms are kept parsed in memory, so a common term is not read back from disk per record.
@@ -217,6 +235,8 @@ class GndIndex:
         self.work_creators: dict[str, list[str]] = defaultdict(list)
         self.creator_names: dict[str, list[str]] = defaultdict(list)
         self.creator_entity: dict[str, str] = {}
+        # Every Work ID of gnd_work_names.parquet, also those with an empty name (creator check).
+        self.work_ids: set[str] = set()
         # Name number -> its Work; token -> the numbers of the names holding it.
         self.name_work: list[str] = []
         self.postings: dict[str, list[int]] = defaultdict(list)
@@ -265,6 +285,7 @@ def load_index(gnd_dir: Path) -> GndIndex:
     started = time.monotonic()
     index = GndIndex()
     for work_id, name in iter_rows(gnd_dir / "gnd_work_names.parquet", TABLES["gnd_work_names.parquet"]):
+        index.work_ids.add(work_id)
         if name:
             index.add_name(work_id, name)
     for work_id, gnd_class in iter_rows(gnd_dir / "gnd_work_classes.parquet", TABLES["gnd_work_classes.parquet"]):
@@ -473,6 +494,9 @@ def link_record(
     """Link one step 1 record and return its output row."""
     row: dict[str, Any] = dict.fromkeys(OUTPUT_COLUMNS, "")
     row.update(obj_id=record["obj_id"], candidate_count=0, truncated=False, type_group=record.get("type_group") or "")
+    row["link_kind"] = link_kind(record)
+    for column in DATE_COLUMNS:
+        row[column] = json.dumps(list(record.get(column) or []), ensure_ascii=False)
     allowed = GROUP_CLASSES.get(record.get("type_group") or "")
     spans = [(span, source) for span, source in span_pairs(record) if span and span.strip()]
     if not spans:
@@ -599,12 +623,56 @@ def prepare_parts(parts_dir: Path, settings: dict[str, Any]) -> None:
         die(f"input, code, GND tables or settings differ from {state_path}; pass --restart to start over")
 
 
+def creator_flag_path(output: Path) -> Path:
+    """The creator check CSV, next to the output."""
+    return output.with_name(f"{output.stem}_creator_is_work.csv")
+
+
 def side_outputs(output: Path) -> tuple[Path, Path]:
     """The status summary and the per-term timing CSV, next to the output."""
     return (
         output.with_name(f"{output.stem}_status_by_group.csv"),
         output.with_name(f"{output.stem}_term_timing.csv"),
     )
+
+
+# --- Creator check ---
+
+
+def creator_work_ids(record: dict[str, Any], work_ids: set[str]) -> list[tuple[str, str]]:
+    """The (field, GND ID) pairs of the record's staged creators and contributors that are GND Works."""
+    pairs = set()
+    for key, field_name in AGENT_FIELDS.items():
+        for entry in record.get(key) or []:
+            if not isinstance(entry, dict):
+                continue
+            found = gnd_id(entry.get("uri") or "")
+            if found in work_ids:
+                pairs.add((field_name, found))
+    return sorted(pairs)
+
+
+def creator_flag_rows(input_path: Path, limit: int | None, work_ids: set[str]) -> Iterator[list[str]]:
+    """One row per flagged (record, field, GND ID), in input order; streams the input once more."""
+    for record in itertools.islice(read_checked_records(input_path), limit):
+        for field_name, found in creator_work_ids(record, work_ids):
+            yield [record["obj_id"], field_name, found]
+
+
+def write_creator_flags(path: Path, input_path: Path, limit: int | None, work_ids: set[str]) -> dict[str, int]:
+    """Write the creator check CSV; return its record and value counts for run.json."""
+    records: set[str] = set()
+    values = 0
+
+    def counted() -> Iterator[list[str]]:
+        nonlocal values
+        for row in creator_flag_rows(input_path, limit, work_ids):
+            records.add(row[0])
+            values += 1
+            yield row
+
+    write_csv_atomic(path, CREATOR_FLAG_COLUMNS, counted())
+    return {"records": len(records), "values": values}
 
 
 # --- Chunks and merge ---
@@ -647,8 +715,10 @@ def write_csv_atomic(path: Path, header: list[str], rows: Iterator[Any] | list[A
         temp.unlink(missing_ok=True)
 
 
-def merge_parts(parts_dir: Path, chunk_count: int, total: int, output: Path, terms: TermTable) -> None:
-    """Merge the parts, write the summary and timing CSVs, record the output in run.json, then rename the output.
+def merge_parts(
+    parts_dir: Path, chunk_count: int, total: int, output: Path, terms: TermTable, args: argparse.Namespace
+) -> None:
+    """Merge the parts, write the summary, timing and creator check CSVs, record the output in run.json, then rename it.
 
     As link_gnd_bikidata.merge_parts: checks the row count and that each obj_id appears once.
     """
@@ -684,7 +754,9 @@ def merge_parts(parts_dir: Path, chunk_count: int, total: int, output: Path, ter
         summary_path, timing_path = side_outputs(output)
         write_csv_atomic(summary_path, SUMMARY_COLUMNS, summary_rows(groups, high))
         write_csv_atomic(timing_path, TIMING_COLUMNS, terms.timing_rows(chunk_count))
-        record_output(parts_dir, temp, rows, groups)
+        flags = write_creator_flags(creator_flag_path(output), args.input, args.limit, terms.index.work_ids)
+        logger.info("Creator check: %d records with %d staged agent IDs that are GND Works", flags["records"], flags["values"])
+        record_output(parts_dir, temp, rows, groups, flags)
         os.replace(temp, output)
     finally:
         seen.close()
@@ -704,8 +776,10 @@ def summary_rows(groups: Counter[tuple[str, str]], high: Counter[tuple[str, str]
     return rows
 
 
-def record_output(parts_dir: Path, output: Path, rows: int, groups: Counter[tuple[str, str]]) -> None:
-    """Add the output's SHA-256, row count and status counts to run.json."""
+def record_output(
+    parts_dir: Path, output: Path, rows: int, groups: Counter[tuple[str, str]], flags: dict[str, int]
+) -> None:
+    """Add the output's SHA-256, row count, status counts and creator check counts to run.json."""
     state_path = parts_dir / "run.json"
     state = json.loads(state_path.read_text(encoding="utf-8"))
     statuses: Counter[str] = Counter()
@@ -715,6 +789,7 @@ def record_output(parts_dir: Path, output: Path, rows: int, groups: Counter[tupl
         "sha256": sha256(output),
         "rows": rows,
         "statuses": dict(sorted(statuses.items())),
+        "creator_is_work": flags,
         "finished_at": datetime.now(timezone.utc).isoformat(),  # noqa: UP017 (3.9-compatible)
     }
     write_atomic(state_path, json.dumps(state, indent=2, ensure_ascii=False))
@@ -761,7 +836,7 @@ def run(args: argparse.Namespace, index: GndIndex, total: int, parts_dir: Path) 
         if failed:
             logger.error("%d chunks failed, listed in %s; rerun to retry them", len(failed), failed_path)
             return 1
-        merge_parts(parts_dir, chunk_count, total, args.output, terms)
+        merge_parts(parts_dir, chunk_count, total, args.output, terms, args)
     except KeyboardInterrupt:
         logger.warning("Interrupted; last finished chunk: %s. Rerun the same command to resume.", last_done)
         return 130
@@ -769,7 +844,8 @@ def run(args: argparse.Namespace, index: GndIndex, total: int, parts_dir: Path) 
         terms.close()
         log_peak_memory(args.max_memory_mb)
 
-    logger.info("Wrote %d rows -> %s, with %s and %s", total, args.output, *(p.name for p in side_outputs(args.output)))
+    side_names = [p.name for p in (*side_outputs(args.output), creator_flag_path(args.output))]
+    logger.info("Wrote %d rows -> %s, with %s", total, args.output, ", ".join(side_names))
     return 0
 
 
@@ -840,7 +916,7 @@ def main() -> int:
         die(f"output folder {output_dir} is missing or not writable; create it or choose another --output")
     if args.restart:
         shutil.rmtree(parts_dir, ignore_errors=True)
-        for path in (args.output, *side_outputs(args.output)):
+        for path in (args.output, *side_outputs(args.output), creator_flag_path(args.output)):
             path.unlink(missing_ok=True)
     elif args.output.exists() and not parts_dir.exists():
         die(f"output {args.output} exists but is not from this script's run; move it, or pass --restart to replace it")

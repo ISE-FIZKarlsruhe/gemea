@@ -1,0 +1,16 @@
+# E1 batch 2, graph/ddbedm. CQ08-0013 "How many objects in the DDB are recordings of animal sounds?"
+# ddbkg CQ13: AudioItem with a subject label matching 'tierstimme'. The only such subject in the Parquet is the literal
+# 'Tierstimme animal voice animal sound recording' (13,752 records), also kept as an internal concept. Lookup: data/processed/analysis/e1_cq08_batch_authorities_20261211.csv.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via ?etype (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    VALUES ?sl { "Tierstimme animal voice animal sound recording"@ger "Tierstimme animal voice animal sound recording" }
+    { ?cho dc:subject ?sl BIND("literal" AS ?via) }
+    UNION
+    { ?c skos:prefLabel ?sl . ?cho dcterms:subject ?c BIND("concept" AS ?via) }
+    OPTIONAL { ?cho edm:type ?etype }
+  }
+} GROUP BY ?via ?etype

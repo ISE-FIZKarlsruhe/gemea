@@ -1,5 +1,4 @@
-# Purpose:      The hand check of a Werk linking run as PROV-CRED triples:
-#               per path graph with a labelled sample, a
+# Purpose:      The hand check of a Werk linking run as PROV-CRED triples (werklink-D40): per path graph with a labelled sample, a
 #               provcred:HumanEnrichment activity, the sample, the evaluator and the measured
 #               strict precision with its sample size.
 # Usage:        not run itself; imported by write_werk_rdf.py.
@@ -90,7 +89,7 @@ def handcheck_triples(rows: list[PathPrecision], run_id: str, evaluator: str) ->
         triples += [
             (check, ner.A, ner.NAMED_INDIVIDUAL),
             (check, ner.A, iri(PROVCRED + "HumanEnrichment")),
-            (check, iri(PROVCRED + "refinementOrder"), integer(2)),
+            (check, iri(PROVCRED + "refinementOrder"), integer(3)),  # global chain: transform 0, spans 1, linking 2
             (check, iri(PROV + "wasInformedBy"), run),
             (check, iri(PROV + "used"), graph),
             (check, iri(PROV + "used"), sample),

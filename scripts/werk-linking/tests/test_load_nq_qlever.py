@@ -63,6 +63,25 @@ def test_batches_split_by_graph_and_size() -> None:
     assert result == [(G1, 2), (G1, 1), (G2, 1)]
 
 
+def test_batches_group_interleaved_graphs() -> None:
+    interleaved = [QUADS[0], QUADS[3], QUADS[1], QUADS[3].replace("<http://x/e>", "<http://x/f>"), QUADS[2]]
+
+    result = [(graph, len(triples)) for graph, triples in loader.batches(interleaved, 5)]
+
+    assert result == [(G1, 3), (G2, 2)]
+
+
+def test_main_interleaved_file_sends_one_update_per_graph(tmp_path: Path) -> None:
+    interleaved = [QUADS[0], QUADS[3], QUADS[1], QUADS[3].replace("<http://x/e>", "<http://x/f>"), QUADS[2]]
+    server = FakeServer()
+
+    assert loader.main(["--input", str(write_nq(tmp_path, interleaved))], send=server.send) == 0
+
+    updates = [text for kind, text in server.requests if kind == "update"]
+    assert len(updates) == 2
+    assert len(server.graphs[G1]) == 3 and len(server.graphs[G2]) == 2
+
+
 def test_insert_update_wraps_triples_in_their_graph() -> None:
     update = loader.insert_update(G1, ["<a> <b> <c>", '<a> <b> "d"'])
 

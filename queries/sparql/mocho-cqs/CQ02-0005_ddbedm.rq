@@ -1,0 +1,43 @@
+# E1 batch 1, graph/ddbedm. CQ02-0005 "Which objects are series of images about the life of Saint Francis of Assisi?" (media-type; agent[rdaw:P10319])
+# Subject: Franz von Assisi (GND 118534963) and its label forms; images = edm:type "IMAGE".
+# "Series" is reported, not filtered: whether the image is part of another record (dcterms:isPartOf).
+# Label branch: literal dc:subject values, and record-internal concepts (urn:ddbedm:<id>) under dcterms:subject with
+# their label; both matched by exact label in every language-tag variant seen in the Parquet (plain, de/ger/deu, zxx,
+# en/eng; und for tags the transform normalised). Counts below the Parquet's mean a missing variant, not missing data.
+# Lookups: data/processed/analysis/e1_cq02_batch_authorities_20261211.csv (IRIs), e1_cq02_batch_labels_20261211.csv
+# (exact labels and tags).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?via ?inSeries (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?si { <http://d-nb.info/gnd/118534963> <https://d-nb.info/gnd/118534963> }
+      VALUES ?sp { dc:subject dcterms:subject }
+      ?cho ?sp ?si BIND("iri" AS ?via) }
+    UNION
+    { VALUES ?sl { "Franz von Assisi (Heiliger)" "Franz von Assisi (Heiliger)"@de "Franz von Assisi (Heiliger)"@ger "Franz von Assisi (Heiliger)"@deu
+                "Franz von Assisi (Heiliger)"@zxx "Franz von Assisi (Heiliger)"@und "Franz von Assisi (Heiliger)"@en "Franz von Assisi (Heiliger)"@eng
+                "Franz, von Assisi, Heiliger" "Franz, von Assisi, Heiliger"@de "Franz, von Assisi, Heiliger"@ger "Franz, von Assisi, Heiliger"@deu
+                "Franz, von Assisi, Heiliger"@zxx "Franz, von Assisi, Heiliger"@und "Franz, von Assisi, Heiliger"@en "Franz, von Assisi, Heiliger"@eng
+                "Franz (von Assisi, Heiliger)" "Franz (von Assisi, Heiliger)"@de "Franz (von Assisi, Heiliger)"@ger "Franz (von Assisi, Heiliger)"@deu
+                "Franz (von Assisi, Heiliger)"@zxx "Franz (von Assisi, Heiliger)"@und "Franz (von Assisi, Heiliger)"@en "Franz (von Assisi, Heiliger)"@eng
+                "Franz von Assisi <Heiliger>" "Franz von Assisi <Heiliger>"@de "Franz von Assisi <Heiliger>"@ger "Franz von Assisi <Heiliger>"@deu
+                "Franz von Assisi <Heiliger>"@zxx "Franz von Assisi <Heiliger>"@und "Franz von Assisi <Heiliger>"@en "Franz von Assisi <Heiliger>"@eng }
+      ?cho dc:subject ?sl BIND("literal" AS ?via) }
+    UNION
+    { VALUES ?sl2 { "Franz von Assisi (Heiliger)" "Franz von Assisi (Heiliger)"@de "Franz von Assisi (Heiliger)"@ger "Franz von Assisi (Heiliger)"@deu
+                "Franz von Assisi (Heiliger)"@zxx "Franz von Assisi (Heiliger)"@und "Franz von Assisi (Heiliger)"@en "Franz von Assisi (Heiliger)"@eng
+                "Franz, von Assisi, Heiliger" "Franz, von Assisi, Heiliger"@de "Franz, von Assisi, Heiliger"@ger "Franz, von Assisi, Heiliger"@deu
+                "Franz, von Assisi, Heiliger"@zxx "Franz, von Assisi, Heiliger"@und "Franz, von Assisi, Heiliger"@en "Franz, von Assisi, Heiliger"@eng
+                "Franz (von Assisi, Heiliger)" "Franz (von Assisi, Heiliger)"@de "Franz (von Assisi, Heiliger)"@ger "Franz (von Assisi, Heiliger)"@deu
+                "Franz (von Assisi, Heiliger)"@zxx "Franz (von Assisi, Heiliger)"@und "Franz (von Assisi, Heiliger)"@en "Franz (von Assisi, Heiliger)"@eng
+                "Franz von Assisi <Heiliger>" "Franz von Assisi <Heiliger>"@de "Franz von Assisi <Heiliger>"@ger "Franz von Assisi <Heiliger>"@deu
+                "Franz von Assisi <Heiliger>"@zxx "Franz von Assisi <Heiliger>"@und "Franz von Assisi <Heiliger>"@en "Franz von Assisi <Heiliger>"@eng }
+      ?sc rdfs:label|skos:prefLabel ?sl2 . ?cho dcterms:subject ?sc BIND("concept" AS ?via) }
+    ?cho edm:type "IMAGE" .
+    OPTIONAL { ?cho dcterms:isPartOf ?parent }
+    BIND(BOUND(?parent) AS ?inSeries)
+  }
+} GROUP BY ?via ?inSeries

@@ -1,0 +1,39 @@
+# E1 batch 1, graph/ddbedm. CQ02-0014 "Are there objects about the history of Munich?" (subject; place)
+# Read as subject München (GND 4127793-4, 4040574-6; GeoNames 2867714, 6559171 in sws/www, with and without slash;
+# also dcterms:spatial) and subject Geschichte (GND 4020517-4, 4025097-0, 4156971-4) on one record.
+# München first (the more selective term); Geschichte then checked on the same record.
+# Label branch: literal dc:subject values, and record-internal concepts (urn:ddbedm:<id>) under dcterms:subject with
+# their label; both matched by exact label in every language-tag variant seen in the Parquet (plain, de/ger/deu, zxx,
+# en/eng; und for tags the transform normalised). Counts below the Parquet's mean a missing variant, not missing data.
+# Lookups: data/processed/analysis/e1_cq02_batch_authorities_20261211.csv (IRIs), e1_cq02_batch_labels_20261211.csv
+# (exact labels and tags).
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?viaM ?viaG (COUNT(DISTINCT ?cho) AS ?records) WHERE {
+  GRAPH <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> {
+    { VALUES ?mi { <http://d-nb.info/gnd/4127793-4> <https://d-nb.info/gnd/4127793-4> <http://d-nb.info/gnd/4040574-6> <https://d-nb.info/gnd/4040574-6>
+                  <http://sws.geonames.org/2867714> <http://sws.geonames.org/2867714/> <https://sws.geonames.org/2867714>
+                  <http://www.geonames.org/2867714> <http://sws.geonames.org/6559171/> <http://sws.geonames.org/6559171> }
+      VALUES ?mp { dc:subject dcterms:subject dcterms:spatial }
+      ?cho ?mp ?mi BIND("iri" AS ?viaM) }
+    UNION
+    { VALUES ?ml { "München" "München"@de "München"@ger "München"@deu
+                "München"@zxx "München"@und "München"@en "München"@eng }
+      VALUES ?mp2 { dc:subject dcterms:spatial }
+      ?cho ?mp2 ?ml BIND("literal" AS ?viaM) }
+    { { VALUES ?gi { <http://d-nb.info/gnd/4020517-4> <https://d-nb.info/gnd/4020517-4> <http://d-nb.info/gnd/4025097-0> <https://d-nb.info/gnd/4025097-0> <http://d-nb.info/gnd/4156971-4> <https://d-nb.info/gnd/4156971-4> }
+      VALUES ?gp { dc:subject dcterms:subject }
+      ?cho ?gp ?gi BIND("iri" AS ?viaG) }
+    UNION
+    { VALUES ?gl { "Geschichte" "Geschichte"@de "Geschichte"@ger "Geschichte"@deu
+                "Geschichte"@zxx "Geschichte"@und "Geschichte"@en "Geschichte"@eng }
+      ?cho dc:subject ?gl BIND("literal" AS ?viaG) }
+    UNION
+    { VALUES ?gl2 { "Geschichte" "Geschichte"@de "Geschichte"@ger "Geschichte"@deu
+                "Geschichte"@zxx "Geschichte"@und "Geschichte"@en "Geschichte"@eng }
+      ?gc rdfs:label|skos:prefLabel ?gl2 . ?cho dcterms:subject ?gc BIND("concept" AS ?viaG) } }
+  }
+} GROUP BY ?viaM ?viaG

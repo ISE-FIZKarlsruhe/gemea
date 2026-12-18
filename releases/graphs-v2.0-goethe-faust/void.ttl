@@ -1,0 +1,93 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#release> a void:Dataset, dcat:Dataset ;
+    dcterms:title "GeMeA graphs v2.0 (Goethe-Faust corpus, MOCHO v2.0)"@en ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <https://www.deutsche-digitale-bibliothek.de/> ;
+    dcterms:conformsTo <https://w3id.org/mocho/releases/2.0/mocho.owl> ;
+    void:vocabulary <https://w3id.org/mocho#> ;
+    void:triples 11683261 ;
+    dcterms:hasVersion "859b083" ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/mocho> ;
+    void:subset <https://gemea.ise.fiz-karlsruhe.de/graph/prov> ;
+    dcat:distribution <#gemea-ddbedm.nq.gz> ;
+    dcat:distribution <#gemea-mocho.nq.gz> ;
+    dcat:distribution <#gemea-prov.nq.gz> ;
+    dcat:distribution <#gemea-ids.txt.gz> ;
+    dcat:distribution <#shacl-report-ddbedm.ttl.gz> ;
+    dcat:distribution <#shacl-report-mocho.ttl.gz> .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/ddbedm> a void:Dataset ;
+    void:triples 6482545 .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/mocho> a void:Dataset ;
+    void:triples 3829878 .
+
+<https://gemea.ise.fiz-karlsruhe.de/graph/prov> a void:Dataset ;
+    void:triples 1370838 .
+
+<#gemea-ddbedm.nq.gz> a dcat:Distribution ;
+    dcterms:title "gemea-ddbedm.nq.gz" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/gemea-ddbedm.nq.gz> ;
+    dcat:byteSize "112532844"^^xsd:nonNegativeInteger ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "bd4dd6282eb5d93d78409c36bba4313166dc774ef32695a87cb411f5c4dad047"^^xsd:hexBinary ] .
+
+<#gemea-mocho.nq.gz> a dcat:Distribution ;
+    dcterms:title "gemea-mocho.nq.gz" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/gemea-mocho.nq.gz> ;
+    dcat:byteSize "77639740"^^xsd:nonNegativeInteger ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "806409c2abb724844fa7a23eeee78a1c4197c5d23ca104c7c894aa670a4e5cb2"^^xsd:hexBinary ] .
+
+<#gemea-prov.nq.gz> a dcat:Distribution ;
+    dcterms:title "gemea-prov.nq.gz" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/gemea-prov.nq.gz> ;
+    dcat:byteSize "23847944"^^xsd:nonNegativeInteger ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "8f0ca398d7061e8ee6bdccf1d078f79a1f95da899073decf8e4bb8006722c81c"^^xsd:hexBinary ] .
+
+<#gemea-ids.txt.gz> a dcat:Distribution ;
+    dcterms:title "gemea-ids.txt.gz" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/plain> ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/gemea-ids.txt.gz> ;
+    dcat:byteSize "2469931"^^xsd:nonNegativeInteger ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "ddaec6ce648ffed896e95d6d1fe8896ee5a2e349bf6533353531f0c264a0537a"^^xsd:hexBinary ] .
+
+<#shacl-report-ddbedm.ttl.gz> a dcat:Distribution ;
+    dcterms:title "shacl-report-ddbedm.ttl.gz" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/shacl-report-ddbedm.ttl.gz> ;
+    dcat:byteSize "73912610"^^xsd:nonNegativeInteger ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "dec860f01f691580a72f205ccaffd268a5faf70dbe14f9f89554ebcdeffe1a4a"^^xsd:hexBinary ] .
+
+<#shacl-report-mocho.ttl.gz> a dcat:Distribution ;
+    dcterms:title "shacl-report-mocho.ttl.gz" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <https://gemea.ise.fiz-karlsruhe.de/downloads/goethe-faust/shacl-report-mocho.ttl.gz> ;
+    dcat:byteSize "32210"^^xsd:nonNegativeInteger ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "bdb92e30443f77017f9374c81b0ef0450b044a9e7568b721bd673747bcdaa723"^^xsd:hexBinary ] .

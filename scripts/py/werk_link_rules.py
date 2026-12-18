@@ -48,7 +48,13 @@ GROUP_CLASSES = {
     "multivolume": {"Work", "Collection"},
     "work": {"Work"},
 }
-# A truncated search that ends without a link gets its own status.
+# cls-D70 playbill performance link: records with one of
+# these edm:hasType labels, matched exactly, in any sector, are playbills, which document a performance of
+# the Work, so their link is not mocho:manifests. Playbills without such a label stay on mocho:manifests.
+# "Zettel" is not one of them: in the DDB it marks relic slips, leaflets, notes and a letter
+# (queries/sql/analysis/hastype_zettel_labels.sql).
+PERFORMANCE_HAS_TYPES = frozenset({"Theaterzettel", "Programmzettel"})
+# werklink-D25: a truncated search that ends without a link gets its own status.
 GENERIC_TITLE_STATUSES = {"no_candidate", "below_threshold", "author_unconfirmed", "ambiguous"}
 GND_ID_RE = re.compile(r"^<?https?://d-nb\.info/gnd/([0-9A-Za-z-]+)>?$")
 
@@ -177,6 +183,11 @@ def names_match(left: str, right: str, threshold: float) -> bool:
 def any_name_matches(literals: Iterable[str], names: Iterable[str], threshold: float) -> bool:
     names = list(names)
     return any(names_match(literal, name, threshold) for literal in literals for name in names)
+
+
+def link_kind(record: dict[str, Any]) -> str:
+    """'performance' for a record whose edm:hasType marks it as a playbill, in any sector, else 'manifestation'."""
+    return "performance" if PERFORMANCE_HAS_TYPES & set(record.get("has_type") or []) else "manifestation"
 
 
 def gnd_id(uri: str) -> str | None:

@@ -18,7 +18,8 @@
 #               nothing, so a run that broke off is simply run again. --drop-graph removes a whole
 #               graph first and cannot be undone without the persisted update file or a rebuild.
 #               Lines must end in " <graph> ." as write_werk_rdf.py writes them; default-graph
-#               triples stop the run. Not tested against QLever b7623f before its first use.
+#               triples stop the run. Memory: at most --batch-size triples per graph in the files
+#               (a few graphs here). First used on the v2.0 server on 2026-12-17 (mocho:hasCreator patch).
 
 from __future__ import annotations
 
@@ -58,9 +59,13 @@ def split_quad(line: str) -> tuple[str, str]:
 
 
 def batches(lines: Iterable[str], size: int) -> Iterator[tuple[str, list[str]]]:
-    """Runs of at most `size` triples that share a graph, in file order."""
-    current: str | None = None
-    triples: list[str] = []
+    """Batches of at most `size` triples of one graph, however the graphs are interleaved in the file.
+
+    One buffer per graph: a buffer is sent when it is full, the rest at the end in the order the graphs
+    first appear. write_werk_rdf.py writes each link's graph/work and path-graph quads side by side, so
+    cutting at every change of graph sent one request per link (137,756 for run 20261217T110820Z).
+    """
+    buffers: dict[str, list[str]] = {}
     for number, line in enumerate(lines, start=1):
         if not line.strip():
             continue
@@ -68,14 +73,14 @@ def batches(lines: Iterable[str], size: int) -> Iterator[tuple[str, list[str]]]:
             triple, graph = split_quad(line)
         except ValueError as e:
             raise ValueError(f"line {number}: {e}") from None
-        if triples and (graph != current or len(triples) >= size):
-            assert current is not None
-            yield current, triples
-            triples = []
-        current = graph
-        triples.append(triple)
-    if triples and current is not None:
-        yield current, triples
+        buffer = buffers.setdefault(graph, [])
+        buffer.append(triple)
+        if len(buffer) >= size:
+            yield graph, buffer
+            buffers[graph] = []
+    for graph, buffer in buffers.items():
+        if buffer:
+            yield graph, buffer
 
 
 def insert_update(graph: str, triples: list[str]) -> str:
