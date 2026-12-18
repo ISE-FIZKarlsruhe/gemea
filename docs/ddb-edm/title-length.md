@@ -1,6 +1,6 @@
 ---
 title: "Title Length, 1500–2024"
-nav_order: 42
+nav_order: 20
 ---
 # DDB as a Mirror of the German Book Trade: Bibliographic Title Length, 1500–2024
 

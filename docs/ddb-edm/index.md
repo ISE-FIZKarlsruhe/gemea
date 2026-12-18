@@ -46,7 +46,7 @@ The object links directly to the descriptions of its creator, place, subject and
 The same information often appears twice, once in a Dublin Core property and once in an EDM or DC Terms property:
 
 - **Subject:** `dc:subject` and `dcterms:subject` both point to the GND concept *Porträt*.
-- **Type:** `dc:type` and `edm:hasType` both point to the AAT concept *Porträt*; [Types in DDB-EDM](/02-types) compares the two fields across the DDB.
+- **Type:** `dc:type` and `edm:hasType` both point to the AAT concept *Porträt*; [Types in DDB-EDM](/ddb-edm/types) compares the two fields across the DDB.
 - **Place:** `dcterms:spatial` points to Berlin in GeoNames, where the engraving was made; `edm:currentLocation`, where it is held, points to a place described only in the record.
 - **Agent:** `dc:contributor` names the engraver, Auguste Hüssener, by her GND IRI; the same person is also the participant of the event (§3).
 

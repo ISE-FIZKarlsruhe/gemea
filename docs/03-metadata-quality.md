@@ -1,12 +1,20 @@
 ---
 title: "Metadata Quality"
-nav_order: 60
+nav_order: 50
 ---
 # Metadata Quality
 
 GEMEA turns DDB cortex records into Linked Data in three pipeline steps, and each step can repair, keep or expose a defect in the metadata it receives.
 This page describes the defects found in the DDB source, at which pipeline step they matter, how they are counted, and what GEMEA v2.0 does about them.
-The defect tables, with one example record per defect, are on the [Quality Inventory](/08-quality-inventory) page.
+The defect tables, with one example record per defect, are on the [Defect Inventory](/08-quality-inventory) page.
+
+The defects are classified with the Linked Data quality dimensions of Zaveri et al. [4]: 18 dimensions in four categories, accessibility, intrinsic, contextual and representation (Figure 1).
+The defects found so far fall into seven of them, framed in colour: interpretability, interoperability, syntactic validity, semantic accuracy, consistency, conciseness and completeness.
+The dimensions are not ordered by pipeline step; the step is assigned per defect (§1).
+
+![The 18 Linked Data quality dimensions of Zaveri et al. in four categories; the seven with a defect on this page are framed in colour](/images/zaveri-dimensions.svg)
+
+**Figure 1.** The 18 Linked Data quality dimensions in four categories, after Zaveri et al. [4], Fig. 2 (p. 84). A line joins two related dimensions; * marks the dimensions specific to Linked Data.
 
 ## 1. Quality per pipeline step
 

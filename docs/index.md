@@ -135,26 +135,26 @@ The first presentation of GEMEA:
 **Data**: what the DDB records contain
 
 - [Heterogeneous Metadata](/00-heterogeneous-metadata)
-- [DDB-EDM](/01-ddb-edm)
-  - [Types in DDB-EDM](/02-types)
-  - [Languages and Dates Across Sectors](/04-lang-by-year-write-up)
-  - [Title Length, 1500–2024](/09-title-length)
+- [DDB-EDM](/ddb-edm/)
+  - [Types in DDB-EDM](/ddb-edm/types)
+  - [Title Length, 1500–2024](/ddb-edm/title-length)
+  - [Languages and Dates Across Sectors](/ddb-edm/languages-and-dates)
 
 **Model and quality**: how GEMEA represents them
 
 - [DDB-EDM to MOCHO Alignment](/05-alignment)
-- [Metadata Quality](/03-metadata-quality), with the [Quality Inventory](/08-quality-inventory)
 - [Competency Questions](/07-competency-questions)
-- [Provenance](/06-provenance)
+- [Metadata Quality](/03-metadata-quality), with the [Defect Inventory](/08-quality-inventory)
+- [Provenance](/provenance)
 
 **Data Story**
 
-- [📖 How to Become Immortal](/99-german-writers-EN)
+- [📖 How to Become Immortal](/data-story/how-to-become-immortal)
 
 **Use**
 
 - [Using this site](#using-this-site)
-- [SWIB26 slides](https://doi.org/10.5281/zenodo.24348224)
+- [SWIB26 slides](https://zenodo.org/records/24348224)
 - [GitHub](https://github.com/ISE-FIZKarlsruhe/gemea)
 
 [^ruehle2014]: Rühle, S., Schulze, F., Büchner, M.: Applying a linked data compliant model: The usage of the Europeana Data Model by the Deutsche Digitale Bibliothek. In: Proceedings of the International Conference on Dublin Core and Metadata Applications. Dublin Core Conference, Dublin Core Metadata Initiative, Dublin, OH, USA (2014). [https://doi.org/10.23106/dcmi.952136503](https://doi.org/10.23106/dcmi.952136503)

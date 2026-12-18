@@ -1,6 +1,6 @@
 ---
 title: "Types in DDB-EDM"
-nav_order: 30
+nav_order: 10
 ---
 # Types in DDB-EDM
 
