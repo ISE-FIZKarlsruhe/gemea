@@ -137,6 +137,7 @@ The first presentation of GEMEA:
 - [DDB-EDM](/01-ddb-edm)
   - [Types in DDB-EDM](/02-types)
   - [Languages and Dates Across Sectors](/04-lang-by-year-write-up)
+  - [Title Length, 1500–2024](/09-title-length)
 
 **Model and quality**: how GEMEA represents them
 
