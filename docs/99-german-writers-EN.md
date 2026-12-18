@@ -1,3 +1,6 @@
+---
+nav_order: 990
+---
 # 📖 Data Story: How to Become Immortal
 
 *A true story, measured in 3.15 billion triples, told by a knowledge graph that doesn't know who's famous — and gives it away anyway.*
