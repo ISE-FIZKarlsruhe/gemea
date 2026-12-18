@@ -126,7 +126,8 @@ The first presentation of GEMEA:
   month        = nov,
   title        = {{GEMEA: Germany's Cultural Memory as a Linked Knowledge Graph}},
   howpublished = {{Presentation at SWIB26: Semantic Web in Libraries, online, 18 November 2026}},
-  url          = {https://gemea.ise.fiz-karlsruhe.de/}
+  doi          = {10.5281/zenodo.24348224},
+  url          = {https://zenodo.org/records/24348224}
 }
 ```
 
