@@ -1,6 +1,6 @@
 ---
 title: "📖 How to Become Immortal"
-nav_order: 10
+nav_order: 90
 ---
 # 📖 How to Become Immortal
 

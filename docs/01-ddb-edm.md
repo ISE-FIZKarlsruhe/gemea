@@ -46,7 +46,7 @@ The object links directly to the descriptions of its creator, place, subject and
 The same information often appears twice, once in a Dublin Core property and once in an EDM or DC Terms property:
 
 - **Subject:** `dc:subject` and `dcterms:subject` both point to the GND concept *Porträt*.
-- **Type:** `dc:type` and `edm:hasType` both point to the AAT concept *Porträt*; [Types in DDB-EDM](/ddb-edm/types) compares the two fields across the DDB.
+- **Type:** `dc:type` and `edm:hasType` both point to the AAT concept *Porträt*; [Types in DDB-EDM](/02-types) compares the two fields across the DDB.
 - **Place:** `dcterms:spatial` points to Berlin in GeoNames, where the engraving was made; `edm:currentLocation`, where it is held, points to a place described only in the record.
 - **Agent:** `dc:contributor` names the engraver, Auguste Hüssener, by her GND IRI; the same person is also the participant of the event (§3).
 
@@ -61,7 +61,7 @@ The object reaches who, where and when through its event (`edm:hasMet`):
 - **Who:** `crm:P11_had_participant` links the event to Auguste Hüssener, and `edm:wasPresentAt` links the agent back to the event.
 - **Where:** `edm:happenedAt` links it to Berlin.
 - **When:** `edm:occurredAt` links it to a time span with `edm:begin` and `edm:end`, both 1858.
-- **What kind:** `edm:hasType` gives the LIDO event type. Here it is *unknown event*, although the date the provider wrote says "Herstellung" (production); [Metadata Quality](/metadata-quality) counts this as `CORTEX-21 event type lost`.
+- **What kind:** `edm:hasType` gives the LIDO event type. Here it is *unknown event*, although the date the provider wrote says "Herstellung" (production); [Metadata Quality](/03-metadata-quality) counts this as `CORTEX-21 event type lost`.
 
 The `ore:Aggregation` links the object to its data provider, the Stiftung Stadtmuseum Berlin, which is typed by its DDB sector, *Museum*.
 It also links to two web resources: the object's page at the provider (`edm:isShownAt`) and an image (`edm:hasView`), which carries the DDB media type *Image* and a rights statement, here the Public Domain Mark.

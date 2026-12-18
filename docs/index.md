@@ -7,7 +7,7 @@ title: "GEMEA: German Memory Atlas"
 
 **GEMEA** /ɡəˈmeɪ.jə/ (German Memory Atlas) is an open knowledge graph over approximately 27.5 million digitised records from the [German Digital Library](https://www.deutsche-digitale-bibliothek.de/) (DDB). The corpus spans seven cultural heritage sectors (archives, libraries, monument preservation, research, media libraries, museums and others) and is aligned to the [MOCHO](https://ise-fizkarlsruhe.github.io/mocho/) mid-level ontology for interoperability.
 The name is written both GEMEA and GeMeA; the two spellings are used interchangeably.
-The alignment is documented in [DDB-EDM to MOCHO Alignment](/mocho-alignment).
+The alignment is documented in [DDB-EDM to MOCHO Alignment](/05-alignment).
 
 The graph is indexed in [QLever](https://github.com/ad-freiburg/qlever) for high-performance SPARQL querying and published through [SHMARQL](https://github.com/epoz/shmarql) as a dereferenceable Linked Data browser. AI agents can query it directly through [mcp-server-qlever](https://github.com/xorwell/mcp-server-qlever), a Model Context Protocol server.
 
@@ -22,7 +22,7 @@ GEMEA asks how this information can be kept when the records are aggregated as d
 GEMEA migrates the records alongside their source rather than replacing it.
 Its pipeline runs in three steps, and each step writes its own named graph over the same records: the DDB-EDM records as delivered, their alignment to MOCHO, and their links to Works in the German Integrated Authority File (GND).
 Because every step keeps the same records, the quality of the metadata can be assessed before and after each step, and each quality issue traced to the step where it appears.
-The quality issues found in the DDB's cortex records, the form in which the DDB stores each object after mapping it (see [Heterogeneous Metadata](/heterogeneous-metadata)), are collected in [an inventory](/quality-inventory) that can inform the DDB.
+The quality issues found in the DDB's cortex records, the form in which the DDB stores each object after mapping it (see [Heterogeneous Metadata](/00-heterogeneous-metadata)), are collected in [an inventory](/08-quality-inventory) that can inform the DDB.
 
 GEMEA is released in versions and can be queried through a SPARQL endpoint, explored in a Linked Data browser, or used by AI agents through the Model Context Protocol.
 
@@ -133,21 +133,21 @@ The first presentation of GEMEA:
 
 **Data**: what the DDB records contain
 
-- [Heterogeneous Metadata](/heterogeneous-metadata)
-- [DDB-EDM](/ddb-edm/)
-  - [Types in DDB-EDM](/ddb-edm/types)
-  - [Languages and Dates Across Sectors](/ddb-edm/languages-and-dates)
+- [Heterogeneous Metadata](/00-heterogeneous-metadata)
+- [DDB-EDM](/01-ddb-edm)
+  - [Types in DDB-EDM](/02-types)
+  - [Languages and Dates Across Sectors](/04-lang-by-year-write-up)
 
 **Model and quality**: how GEMEA represents them
 
-- [DDB-EDM to MOCHO Alignment](/mocho-alignment)
-- [Metadata Quality](/metadata-quality), with the [Quality Inventory](/quality-inventory)
-- [Competency Questions](/competency-questions)
-- [Provenance](/provenance)
+- [DDB-EDM to MOCHO Alignment](/05-alignment)
+- [Metadata Quality](/03-metadata-quality), with the [Quality Inventory](/08-quality-inventory)
+- [Competency Questions](/07-competency-questions)
+- [Provenance](/06-provenance)
 
 **Data Story**
 
-- [📖 How to Become Immortal](/data-story/how-to-become-immortal)
+- [📖 How to Become Immortal](/99-german-writers-EN)
 
 **Use**
 

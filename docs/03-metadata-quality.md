@@ -1,12 +1,12 @@
 ---
 title: "Metadata Quality"
-nav_order: 40
+nav_order: 60
 ---
 # Metadata Quality
 
 GEMEA turns DDB cortex records into Linked Data in three pipeline steps, and each step can repair, keep or expose a defect in the metadata it receives.
 This page describes the defects found in the DDB source, at which pipeline step they matter, how they are counted, and what GEMEA v2.0 does about them.
-The defect tables, with one example record per defect, are on the [Quality Inventory](/quality-inventory) page.
+The defect tables, with one example record per defect, are on the [Quality Inventory](/08-quality-inventory) page.
 
 ## 1. Quality per pipeline step
 

@@ -23,7 +23,7 @@ These values are not noise: they encode cataloguing conventions.
 GEMEA keeps them and asks how the dataset itself can be aggregated without losing them.
 
 The metadata is heterogeneous: it comes from hundreds of providers in seven sectors, in nine source formats, through mappings the DDB has revised over the years.
-This page shows where that heterogeneity comes from. [DDB-EDM](/ddb-edm/) shows how a DDB record is connected, and [Types in DDB-EDM](/ddb-edm/types) shows one consequence in detail.
+This page shows where that heterogeneity comes from. [DDB-EDM](/01-ddb-edm) shows how a DDB record is connected, and [Types in DDB-EDM](/02-types) shows one consequence in detail.
 
 All counts are for the 27,526,560 digitised DDB records in GEMEA v2.0. "Digitised" is the DDB's own flag; 100,807 of these records have the media type No Digital Representation. Hover over a chart to see the numbers.
 
@@ -82,11 +82,11 @@ What GEMEA finds in the data, including the values on unexpected properties, the
 All records arrive in GEMEA as DDB-EDM [[1]](#ref-1), the DDB's extension of the Europeana Data Model (EDM).
 
 - It adds DDB properties for object hierarchies (`ddb:hierarchyType`, `ddb:hierarchyPosition`, `ddb:aggregationEntity`) and for the aggregator (`ddb:aggregator`).
-- Every object is an `edm:ProvidedCHO`; what kind of object it is sits in four type fields (see [Types in DDB-EDM](/ddb-edm/types)).
+- Every object is an `edm:ProvidedCHO`; what kind of object it is sits in four type fields (see [Types in DDB-EDM](/02-types)).
 - The DDB mapping sends *refers to*, *is about* and *depicts* to one property, `dcterms:subject`, which is enough to separate what an object is about from its lifecycle, as the portal's search facets require [[1]](#ref-1).
 - In the data, many agent names under `dc:creator` or `dc:contributor` carry the agent's role in brackets, e.g. "Name (Fotograf)".
 
-GEMEA keeps DDB-EDM as delivered in graph/ddbedm, and aligns it to [MOCHO](/mocho-alignment) in graph/mocho, where each object gets a specific class and agent roles written in the name become typed links.
+GEMEA keeps DDB-EDM as delivered in graph/ddbedm, and aligns it to [MOCHO](/05-alignment) in graph/mocho, where each object gets a specific class and agent roles written in the name become typed links.
 
 ## 5. Acknowledgement
 
