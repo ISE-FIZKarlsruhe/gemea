@@ -1,29 +1,25 @@
 ---
-title: "Title Length, 1500–2024"
+title: "Title Length in DDB Library Records"
 nav_order: 20
 ---
-# DDB as a Mirror of the German Book Trade: Bibliographic Title Length, 1500–2024
+# Title Length in DDB Library Records
 
 The titles of the DDB's library records are long in the early modern period and short from the Enlightenment on.
 This page shows how title length changes across five centuries, and which changes come from publishing conventions and which from cataloguing.
 
-## 0. In brief
+1. The chart shows **8.67 million dated DDB library titles** as a **shelf of books**, one book per **25-year period** from 1500 to 2049: a book's height is the number of records, and its bands show the share of short, medium and long titles (the last period holds 2,506 records).
+2. The **corpus** is the **Library sector** of the DDB, restricted to content-level records whose `dc:language` is German, Middle High German, Low German or Latin.
+3. **Short** (≤ 3 words), **medium** (4–12 words) and **long** (≥ 13 words) titles are set near the **corpus quartiles** (p25 ≈ 3, p75 ≈ 13), so the thresholds come from the data rather than from convention.
+4. Each band is **shaded** by how far its share departs from the average of the plotted titles: **darker** means over-represented in the period, **lighter** under-represented.
+5. **Long titles** make up more than 60 % of each period from 1525 to 1749 and then fall within fifty years. Much of the fall comes from the rising share of **periodical issues**, whose titles are shorter; among **monographs**, the long share declines gradually, and the **decline of Latin** explains little of it (§4.3).
+6. Two **counter-movements** have different likely causes: the increase in **volume in 1775–1799** coincides with the growth of the Enlightenment book market (§4.3), and the **return to longer titles after 2000** with the near absence of periodical issues among that period's records (§4.7).
+7. The above-average share of **medium titles in 1975–1999** coincides with a high share of **articles**; free-standing **ISBD separators**, which count as words, are rarer in this period than before, so they explain little of it (§4.6).
 
-1. The chart shows 8.67 million dated DDB library titles (of 9.21 million) as a shelf of books, one book per 25-year period from 1500 to 2049: a book's height is the number of records, and its bands show the share of short, medium and long titles (the last period holds 2,506 records).
-2. The corpus is the digitised Library sector of the DDB, restricted to content-level records whose `dc:language` is German, Middle High German, Low German or Latin.
-3. Short (≤ 3 words), medium (4–12 words) and long (≥ 13 words) titles are set near the corpus quartiles (p25 ≈ 3, p75 ≈ 13), so the thresholds come from the data rather than from convention.
-4. Each band is shaded by how far its share departs from the average of the plotted titles: darker means over-represented in the period, lighter under-represented.
-5. Long titles make up more than 60 % of each period from 1525 to 1749 and then fall within fifty years. Much of the fall comes from the rising share of periodical issues, whose titles are shorter; among monographs, the long share declines gradually, and the decline of Latin explains little of it (§4.3).
-6. Two counter-movements have different likely causes: the increase in volume in 1775–1799 coincides with the growth of the Enlightenment book market (§4.3), and the return to longer titles after 2000 with the near absence of periodical issues among that period's records (§4.7).
-7. The above-average share of medium titles in 1975–1999 coincides with a high share of articles; free-standing ISBD separators, which count as words, are rarer in this period than before, so they explain little of it (§4.6).
+## 1. Title length per 25-year period
 
-## 1. What the chart shows
-
-The chart renders 8,674,676 dated library titles from the DDB as a row of books on a shelf, one book per 25-year period from 1500 to 2049.
-Each book encodes two quantities:
-
-- **Height:** the number of DDB records dated to that period. Books grow taller as the number of digitised records increases.
-- **Band shade:** how the period's distribution of short, medium and long titles compares to the average of the plotted titles. Each of the three stacked bands (bottom: short, ≤ 3 words; middle: medium, 4–12 words; top: long, ≥ 13 words) is shaded darker when its share exceeds the average of the plotted titles for that band, and lighter when it falls below.
+Figure 1 groups the 8,674,676 dated titles by 25-year period, from 1500 to 2049, and draws each period as a book.
+The height of a book is the number of records in the period; the three bands give the shares of short, medium and long titles, from bottom to top, and their shade gives the deviation of each share from the average of the plotted titles (§3.2).
+In 1575–1599, for example, 70.3 % of the titles are long, the largest share of any period, so the long band of that book is the darkest in the figure.
 
 <iframe src="/images/fig_title_lengths.html" title="DDB title lengths per 25-year period, 1500–2049" style="width:100%;height:640px;border:0;" loading="lazy"></iframe>
 

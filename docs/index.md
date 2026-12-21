@@ -148,7 +148,7 @@ The first presentation of GEMEA:
 - [Heterogeneous Metadata](/00-heterogeneous-metadata)
 - [DDB-EDM](/ddb-edm/)
   - [Types in DDB-EDM](/ddb-edm/types)
-  - [Title Length, 1500–2024](/ddb-edm/title-length)
+  - [Title Length in DDB Library Records](/ddb-edm/title-length)
   - [Languages and Dates Across Sectors](/ddb-edm/languages-and-dates)
 
 **Model and quality**: how GEMEA represents them
