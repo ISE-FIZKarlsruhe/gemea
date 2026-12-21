@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap">
   <style>
     body { margin: 0; background: #f6f8fa; display: flex; flex-direction: column; align-items: center; padding: 40px 0; }
+    #root { width: 100%; box-sizing: border-box; padding: 0 8px; display: flex; justify-content: center; }
     details.writeup-section { width: 1144px; margin-top: 24px; }
     details.writeup-section summary { cursor: pointer; color: #0969da; font-size: 13px; padding: 6px 0; list-style: none; }
     details.writeup-section summary::-webkit-details-marker { display:none; }
@@ -339,9 +340,9 @@
 
 
       return (
-        <div ref={containerRef} style={{ position: 'relative', display: 'inline-block', background: T.bg }}>
-          <svg width={SVG_W} height={SVG_H} viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-               style={{ display: 'block' }}>
+        <div ref={containerRef} style={{ position: 'relative', display: 'block', width: '100%', maxWidth: SVG_W, background: T.bg }}>
+          <svg width="100%" viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+               style={{ display: 'block', height: 'auto' }}>
             <defs>
               {T.wallGradient && (
                 <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
@@ -490,7 +491,7 @@
             <text x={SVG_W / 2} y={36} fill={T.titleFill} fontSize="14"
                   fontFamily={T.font} fontWeight={T.titleWeight}
                   textAnchor="middle" letterSpacing="3">
-              DDB as a Mirror of the German Book Trade: Bibliographic Title Length, 1500–2024
+              Title Length in DDB Library Records, 1500–2049
             </text>
             <text x={SVG_W / 2} y={54} fill={T.subtitleFill} fontSize="9"
                   fontFamily={T.font} textAnchor="middle" letterSpacing="1">

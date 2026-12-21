@@ -69,7 +69,7 @@ The shading is therefore relative: a period with 30 % long titles has a darker l
 
 Dashed vertical lines mark events from Luther's theses (1517) to the Second World War (1939), among them the first Frankfurt *Messkatalog* (1564).
 The marker at 1765, Nicolai's *Allgemeine deutsche Bibliothek*, stands for the commercial shift of the Aufklärung rather than for its start, which lies roughly in the 1680s–1720s.
-Three Latin shares from Wittmann (1999, p. 122) are annotated at 1740, 1770 and 1800 (§4.2).
+Three Latin shares from Wittmann [[1]](#ref-1) (p. 122) are annotated at 1740, 1770 and 1800 (§4.2).
 
 ## 4. Title length by period
 
@@ -98,7 +98,7 @@ These shares come from a separate check that dates each record by its earliest p
 
 Three further explanations are possible:
 
-1. **Latin displacement.** Wittmann (1999, p. 122) documents the decline of Latin among the Leipzig *Meßnovitäten*: 27.7 % in 1740, 14.3 % in 1770 and 4.0 % in 1800. In the DDB records, however, Latin titles are not longer than German ones in 1725–1749 (60.2 % against 59.0 % long), and the decline occurs mainly among the German titles (59.0 % → 38.3 % long). With the Latin share held at its 1725–1749 level (35.6 %), the long share of 1750–1774 in the check would be about 44.6 % instead of 41.8 %, so the change in language accounts for about 3 of the 18 points.
+1. **Latin displacement.** Wittmann [[1]](#ref-1) (p. 122) documents the decline of Latin among the Leipzig *Meßnovitäten*: 27.7 % in 1740, 14.3 % in 1770 and 4.0 % in 1800. In the DDB records, however, Latin titles are not longer than German ones in 1725–1749 (60.2 % against 59.0 % long), and the decline occurs mainly among the German titles (59.0 % → 38.3 % long). With the Latin share held at its 1725–1749 level (35.6 %), the long share of 1750–1774 in the check would be about 44.6 % instead of 41.8 %, so the change in language accounts for about 3 of the 18 points.
 2. **Vernacular publishing norms.** The Aufklärung and the Sturm und Drang may have favoured short vernacular titles, such as Goethe's *Die Leiden des jungen Werthers* (1774; 5 words in the DDB record). This is not tested here.
 3. **Commercial expansion.** The rise of the Leipzig Book Fair over Frankfurt and the growth of commission trade widened the reading public beyond scholars and clergy, and almanacs, *Lesebücher* and moral weeklies carry shorter titles than dissertations and sermons. The rising share of periodical issues is consistent with this explanation.
 
@@ -147,4 +147,4 @@ The records of this period come mainly from one provider, the Deutsche Nationalb
 
 ## 6. References
 
-- Wittmann, R.: Geschichte des deutschen Buchhandels. 2nd edn. C.H. Beck, München (1999). ISBN 3-406-42104-0
+<a id="ref-1"></a>[1] Reinhard Wittmann. 1999. *Geschichte des deutschen Buchhandels*. 2nd edn. C.H. Beck, München. ISBN 3-406-42104-0
