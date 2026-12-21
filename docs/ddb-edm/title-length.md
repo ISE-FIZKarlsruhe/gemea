@@ -19,7 +19,7 @@ Figure 1 groups the dated titles (§2.1) by 25-year period, from 1500 to 2049, a
 The height of a book is the number of records in the period, and its three bands give the shares of short, medium and long titles, shaded by their deviation from the average (§3).
 In 1575–1599, for example, 70.3 % of the titles are long, the largest share of any period, so the long band of that book is the darkest in the figure.
 
-<iframe src="/images/fig_title_lengths.html" title="DDB title lengths per 25-year period, 1500–2049" style="width:100%;height:640px;border:0;" loading="lazy"></iframe>
+<iframe src="/images/fig_title_lengths.html?v=2" title="DDB title lengths per 25-year period, 1500–2049" style="width:100%;height:640px;border:0;" loading="lazy"></iframe>
 
 **Figure 1.** Title length of the dated DDB library titles per 25-year period, 1500–2049. Height: number of records; bands: short, medium and long titles, shaded by their deviation from the average. Hover over a book to see its numbers.
 
